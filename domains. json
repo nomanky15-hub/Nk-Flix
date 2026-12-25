@@ -1,0 +1,20 @@
+[
+{ "name": "", "base": "https://jqke4b.movielinkbd.cx", "path": "/search?q=", "type": "wp", "cat": "bengali" },
+{ "name": "RogMovies", "base": "https://rogmovies.beauty", "path": "/?s=", "type": "wp", "cat": "hindi" },
+{ "name": "YoMovies", "base": "https://yomovies.org.im", "path": "/?s=", "type": "wp", "cat": "bollywood" },
+{ "name": "PRMovies", "base": "https://prmovies.style", "path": "/?s=", "type": "wp", "cat": "indian" },
+{ "name": "Cinevood", "base": "https://new4.cinevood.plus", "path": "/search.html?q=", "type": "wp", "cat": "new" }
+{ "name": "HDPlay4u", "base": "https://hdplay4u.tv", "path": "/?q=", "type": "wp", "cat": "action" },
+{ "name": "CinoTV", "base": "https://www.cinotv.online", "path": "/#/search/", "type": "ott", "cat": "trending" },
+{ "name": "MwsGuy", "base": "https://v4-mwsguy.blogspot.com", "path": "/p/search.html#", "type": "wp", "cat": "series" },
+{ "name": "HiStream", "base": "https://histream.lol", "path": "/search?q=", "type": "ott", "cat": "histream" },
+{ "name": "Ghostflix", "base": "https://ghostflix.st", "path": "/browse?q=", "type": "ott", "cat": "action" },
+{ "name": "Chillflix", "base": "https://www.chillflix.lol", "path": "/search?q=", "type": "ott", "cat": "trending" },
+{ "name": "FlyStream", "base": "https://flystream.net", "path": "/search?q=", "type": "ott", "cat": "scifi" },
+{ "name": "Zoryva X", "base": "https://zoryva.me", "path": "/search?q=", "type": "ott", "cat": "adventure" },
+{ "name": "CinemaOS", "base": "https://cinemaos.me", "path": "/search?q=", "type": "ott", "cat": "series" },
+{ "name": "SonixHub", "base": "https://sonixhub.net", "path": "/search?q=", "type": "ott", "cat": "drama" },
+{ "name": "Yoflix", "base": "https://yupflix.org", "path": "/search?q=", "type": "ott", "cat": "comedy" },
+{ "name": "Movy", "base": "https://www.movy.sc", "path": "", "type": "copy", "cat": "top" },
+{ "name": "Cinejoy", "base": "https://cinejoy.pk", "path": "/search?q=", "type": "ott", "cat": "new" }
+]
