@@ -50,18 +50,21 @@ jobs:
                   try:
                       req = urllib.request.Request(u, headers=headers)
                       with urllib.request.urlopen(req, timeout=15) as resp:
-                      p = urllib.parse.urlparse(resp.geturl())
+                          p = urllib.parse.urlparse(resp.geturl())
                           nb = f"{p.scheme}://{p.netloc}"
                           if nb != base and p.netloc and "cloudflare" not in p.netloc.lower():
                               site["base"] = nb + "/"
                               updated = True
                               break
-                  except: pass
+                  except:
+                      pass
 
           if updated:
               with open(target, "w", encoding="utf-8") as f:
                   json.dump(sites, f, indent=2)
               print("UPDATED")
+          else:
+              print("NO CHANGE")
           PY
 
       - name: Commit
