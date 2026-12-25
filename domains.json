@@ -1,74 +1,164 @@
 [
   {
-    "name": "Source 01",
-    "base": "https://jqke4b.movielinkbd.cx/"
+    "name": "",
+    "base": "https://jqke4b.movielinkbd.cx",
+    "path": "/search?q=",
+    "type": "wp",
+    "cat": "bengali",
+    "status": "ok",
+    "checkedAt": 1798209492
   },
   {
-    "name": "Source 02",
-    "base": "https://rogmovies.hair/"
+    "name": "RogMovies",
+    "base": "https://rogmovies.beauty",
+    "path": "/?s=",
+    "type": "wp",
+    "cat": "hindi",
+    "status": "ok",
+    "checkedAt": 1798209491
   },
   {
-    "name": "Source 03",
-    "base": "https://yomovies.org.im/"
+    "name": "YoMovies",
+    "base": "https://yomovies.org.im",
+    "path": "/?s=",
+    "type": "wp",
+    "cat": "bollywood",
+    "status": "ok",
+    "checkedAt": 1798209491
   },
   {
-    "name": "Source 04",
-    "base": "https://prmovies.style/"
+    "name": "PRMovies",
+    "base": "https://prmovies.style",
+    "path": "/?s=",
+    "type": "wp",
+    "cat": "indian",
+    "status": "ok",
+    "checkedAt": 1798209491
   },
   {
-    "name": "Source 05",
-    "base": "https://new4.cinevood.plus/"
+    "name": "Cinevood",
+    "base": "https://new4.cinevood.plus",
+    "path": "/search.html?q=",
+    "type": "wp",
+    "cat": "new",
+    "status": "ok",
+    "checkedAt": 1798209491
   },
   {
-    "name": "Source 06",
-    "base": "https://hdplay4u.net/"
+    "name": "HDPlay4u",
+    "base": "https://hdplay4u.tv",
+    "path": "/?q=",
+    "type": "wp",
+    "cat": "action",
+    "status": "ok",
+    "checkedAt": 1798209491
   },
   {
-    "name": "Source 07",
-    "base": "https://www.cinotv.online/"
+    "name": "CinoTV",
+    "base": "https://www.cinotv.online",
+    "path": "/#/search/",
+    "type": "ott",
+    "cat": "trending",
+    "status": "ok",
+    "checkedAt": 1798209491
   },
   {
-    "name": "Source 08",
-    "base": "https://v4-mwsguy.blogspot.com/"
+    "name": "MwsGuy",
+    "base": "https://v4-mwsguy.blogspot.com",
+    "path": "/p/search.html#",
+    "type": "wp",
+    "cat": "series",
+    "status": "ok",
+    "checkedAt": 1798209493
   },
   {
-    "name": "Source 09",
-    "base": "https://histream.app/"
+    "name": "HiStream",
+    "base": "https://histream.lol",
+    "path": "/search?q=",
+    "type": "ott",
+    "cat": "histream",
+    "status": "ok",
+    "checkedAt": 1798209492
   },
   {
-    "name": "Source 10",
-    "base": "https://ghostflix.st/"
+    "name": "Ghostflix",
+    "base": "https://ghostflix.st",
+    "path": "/browse?q=",
+    "type": "ott",
+    "cat": "action",
+    "status": "ok",
+    "checkedAt": 1798209492
   },
   {
-    "name": "Source 11",
-    "base": "https://www.chillflix.lol/"
+    "name": "Chillflix",
+    "base": "https://www.chillflix.lol",
+    "path": "/search?q=",
+    "type": "ott",
+    "cat": "trending",
+    "status": "ok",
+    "checkedAt": 1798209491
   },
   {
-    "name": "Source 12",
-    "base": "https://flystream.net/"
+    "name": "FlyStream",
+    "base": "https://flystream.net",
+    "path": "/search?q=",
+    "type": "ott",
+    "cat": "scifi",
+    "status": "ok",
+    "checkedAt": 1798209492
   },
   {
-    "name": "Source 13",
-    "base": "https://zoryva.me/"
+    "name": "Zoryva X",
+    "base": "https://zoryva.me",
+    "path": "/search?q=",
+    "type": "ott",
+    "cat": "adventure",
+    "status": "ok",
+    "checkedAt": 1798209502
   },
   {
-    "name": "Source 14",
-    "base": "https://cinemaos.me/"
+    "name": "CinemaOS",
+    "base": "https://cinemaos.me",
+    "path": "/search?q=",
+    "type": "ott",
+    "cat": "series",
+    "status": "ok",
+    "checkedAt": 1798209491
   },
   {
-    "name": "Source 15",
-    "base": "https://sonixhub.net/"
+    "name": "SonixHub",
+    "base": "https://sonixhub.net",
+    "path": "/search?q=",
+    "type": "ott",
+    "cat": "drama",
+    "status": "ok",
+    "checkedAt": 1798209492
   },
   {
-    "name": "Source 16",
-    "base": "https://yupflix.com/"
+    "name": "Yoflix",
+    "base": "https://yupflix.org",
+    "path": "/search?q=",
+    "type": "ott",
+    "cat": "comedy",
+    "status": "ok",
+    "checkedAt": 1798209493
   },
   {
-    "name": "Source 17",
-    "base": "https://www.movy.sx/"
+    "name": "Movy",
+    "base": "https://www.movy.sc",
+    "path": "",
+    "type": "copy",
+    "cat": "top",
+    "status": "ok",
+    "checkedAt": 1798209492
   },
   {
-    "name": "Source 18",
-    "base": "https://www.cinejoy.pk/"
+    "name": "Cinejoy",
+    "base": "https://cinejoy.pk",
+    "path": "/search?q=",
+    "type": "ott",
+    "cat": "new",
+    "status": "ok",
+    "checkedAt": 1798209493
   }
 ]
