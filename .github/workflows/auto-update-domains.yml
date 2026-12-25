@@ -2,7 +2,7 @@ name: Auto Update Domains
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,29 +13,79 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  update-domains:
+  update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-- name: Set up Python
-        uses: actions/setup-python@v5
+- uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
 - name: Update domains
-        run: python3 scripts/update_domains.py
+        run: |
+          python3 - <<'PYEOF'
+          import json, re, time, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+
+FILE = "domains.json"
+          UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+
+def ok(url):
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": UA})
+                  with urllib.request.urlopen(req, timeout=12) as r:
+                      if r.status >= 400:
+                          return False
+                      head = r.read(8192).decode("utf-8", "ignore")
+                      if re.search(r"Just a moment|Performing security verification", head, re.I):
+                          return False
+                      if re.search(r"domain (is )?for sale|buy this domain|parked", head, re.I):
+                          return False
+                      return True
+              except Exception:
+                  return False
+
+data = json.load(open(FILE, encoding="utf-8"))
+          if isinstance(data, dict):
+              data = data.get("sites") or data.get("domains") or []
+
+def check(e):
+              e = dict(e)
+              if not (e.get("path") or "").strip():
+                  e["status"] = "manual"
+                  return e
+              cands = [e.get("base")] + list(e.get("mirrors") or [])
+              for u in [c for c in cands if c]:
+                  u = u.rstrip("/")
+                  if ok(u) or ok(u + "/?s=movie"):
+                      e["status"] = "ok"
+                      e["checkedAt"] = int(time.time())
+                      print("OK  ", e.get("name"), "->", u)
+                      return e
+              e["status"] = "unknown"
+              e["checkedAt"] = int(time.time())
+              print("FAIL", e.get("name"), "-> kept", e.get("base"))
+              return e
+
+with ThreadPoolExecutor(max_workers=8) as ex:
+              out = list(ex.map(check, data))
+
+txt = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
+          json.loads(txt)
+          open(FILE, "w", encoding="utf-8").write(txt)
+          print("saved", len(out), "sites")
+          PYEOF
 
 - name: Commit changes
         run: |
-          git config user.name  "nkflix-bot"
+          git config user.name "nkflix-bot"
           git config user.email "bot@users.noreply.github.com"
-          if git diff --quiet -- domains.json; then
-            echo "No domain changes"
-            exit 0
-          fi
           git add domains.json
-          git commit -m "chore: auto update domains.json"
-          git push
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: auto update domains.json"
+            git push
+          fi
