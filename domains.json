@@ -21,7 +21,7 @@
   },
   {
     "name": "Source 06",
-    "base": "https://hdplay4u.net/"
+    "base": "https://www.hdplay4u.net/"
   },
   {
     "name": "Source 07",
@@ -61,7 +61,7 @@
   },
   {
     "name": "Source 16",
-    "base": "https://yupflix.com/"
+    "base": "https://www.yupflix.com/"
   },
   {
     "name": "Source 17",
@@ -69,6 +69,6 @@
   },
   {
     "name": "Source 18",
-    "base": "https://www.cinejoy.pk/"
+    "base": "https://cinejoy.pk/"
   }
 ]
