@@ -12,86 +12,30 @@ jobs:
   auto-update:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Verify files
+      - name: Update Domains
         run: |
-          echo "Repo files:"
-          ls -la
-          find . -maxdepth 3 -name "domains.json"
+          python3 -c "import json,urllib.request,urllib.parse; f=open('domains.json'); s=json.load(f); f.close(); h={'User-Agent':'Mozilla/5.0'}; u=False
+          for x in s:
+            b=x.get('base','').rstrip('/')
+            if not b: continue
+            t=[b, b.replace('://www.','://') if '://www.' in b else b.replace('://','://www.')]
+            for url in t:
+              try:
+                r=urllib.request.urlopen(urllib.request.Request(url,headers=h),timeout=15)
+                p=urllib.parse.urlparse(r.geturl())
+                nb=p.scheme+'://'+p.netloc
+                if nb!=b and p.netloc and 'cloudflare' not in p.netloc.lower():
+                  x['base']=nb+'/'; u=True; break
+              except: pass
+          if u: json.dump(s,open('domains.json','w'),indent=2)
+          print('UPDATED' if u else 'NO CHANGES')"
 
-      - name: Update domains
+      - name: Commit
         run: |
-          python3 - <<'PY'
-          import json, urllib.request, urllib.parse, os, sys
-
-          target = "domains.json"
-          if not os.path.isfile(target):
-              for root, dirs, files in os.walk("."):
-                  if ".git" in root.split(os.sep):
-                      continue
-                  if target in files:
-                      target = os.path.join(root, target)
-                      break
-
-          if not os.path.isfile(target):
-              print("ERROR: domains.json not found!")
-              sys.exit(1)
-
-          print("Found:", target)
-          with open(target, "r", encoding="utf-8") as f:
-              sites = json.load(f)
-
-          updated = False
-          headers = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36"}
-
-          for site in sites:
-              base = site.get("base", "").rstrip("/")
-              if not base:
-                  continue
-
-              urls = [base]
-              if "://www." in base:
-                  urls.append(base.replace("://www.", "://"))
-              else:
-                  urls.append(base.replace("://", "://www."))
-
-              for u in urls:
-                  try:
-                      req = urllib.request.Request(u, headers=headers)
-                      with urllib.request.urlopen(req, timeout=15) as resp:
-                          final = resp.geturl()
-                          p = urllib.parse.urlparse(final)
-                          new_base = f"{p.scheme}://{p.netloc}"
-                          if (
-                              new_base != base
-                              and p.netloc
-                              and "cloudflare" not in p.netloc.lower()
-                          ):
-                              print(f"UPDATED: {base} -> {new_base}")
-                              site["base"] = new_base + "/"
-                              updated = True
-                              break
-                  except Exception as e:
-                      print(f"SKIP {u}: {e}")
-
-          if updated:
-              with open(target, "w", encoding="utf-8") as f:
-                  json.dump(sites, f, indent=2, ensure_ascii=False)
-              print("domains.json UPDATED.")
-          else:
-              print("No changes.")
-          PY
-
-      - name: Commit changes
-        run: |
-          git config user.name "NK Auto Bot"
+          git config user.name "Bot"
           git config user.email "bot@github.com"
           git add -A
-          if git diff --quiet && git diff --staged --quiet; then
-            echo "No changes to commit."
-          else
-            git commit -m "Auto-update domains"
-            git push
-          fi
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update" && git push)
