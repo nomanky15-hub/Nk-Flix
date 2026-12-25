@@ -1,74 +1,20 @@
 [
-  {
-    "name": "Source 01",
-    "base": "https://jqke4b.movielinkbd.cx/"
-  },
-  {
-    "name": "Source 02",
-    "base": "https://rogmovies.hair/"
-  },
-  {
-    "name": "Source 03",
-    "base": "https://yomovies.org.im/"
-  },
-  {
-    "name": "Source 04",
-    "base": "https://prmovies.style/"
-  },
-  {
-    "name": "Source 05",
-    "base": "https://new4.cinevood.plus/"
-  },
-  {
-    "name": "Source 06",
-    "base": "https://hdplay4u.net/"
-  },
-  {
-    "name": "Source 07",
-    "base": "https://www.cinotv.online/"
-  },
-  {
-    "name": "Source 08",
-    "base": "https://v4-mwsguy.blogspot.com/"
-  },
-  {
-    "name": "Source 09",
-    "base": "https://histream.app/"
-  },
-  {
-    "name": "Source 10",
-    "base": "https://ghostflix.st/"
-  },
-  {
-    "name": "Source 11",
-    "base": "https://www.chillflix.lol/"
-  },
-  {
-    "name": "Source 12",
-    "base": "https://flystream.net/"
-  },
-  {
-    "name": "Source 13",
-    "base": "https://zoryva.me/"
-  },
-  {
-    "name": "Source 14",
-    "base": "https://cinemaos.me/"
-  },
-  {
-    "name": "Source 15",
-    "base": "https://sonixhub.net/"
-  },
-  {
-    "name": "Source 16",
-    "base": "https://yupflix.com/"
-  },
-  {
-    "name": "Source 17",
-    "base": "https://www.movy.sx/"
-  },
-  {
-    "name": "Source 18",
-    "base": "https://www.cinejoy.pk/"
-  }
+  { "name": "Source 01", "base": "https://jqke4b.movielinkbd.cx/" },
+  { "name": "Source 02", "base": "https://rogmovies.beauty/" },
+  { "name": "Source 03", "base": "https://yomovies.org.im/" },
+  { "name": "Source 04", "base": "https://prmovies.style/" },
+  { "name": "Source 05", "base": "https://new3.cinevood.plus/" },
+  { "name": "Source 06", "base": "https://hdplay4u.tv/" },
+  { "name": "Source 07", "base": "https://www.cinotv.online/" },
+  { "name": "Source 08", "base": "https://v4-mwsguy.blogspot.com/" },
+  { "name": "Source 09", "base": "https://histream.lol/" },
+  { "name": "Source 10", "base": "https://ghostflix.st/" },
+  { "name": "Source 11", "base": "https://www.chillflix.lol/" },
+  { "name": "Source 12", "base": "https://flystream.net/" },
+  { "name": "Source 13", "base": "https://zoryva.me/" },
+  { "name": "Source 14", "base": "https://cinemaos.me/" },
+  { "name": "Source 15", "base": "https://sonixhub.net/" },
+  { "name": "Source 16", "base": "https://yupflix.org/" },
+  { "name": "Source 17", "base": "https://www.movy.sx/" },
+  { "name": "Source 18", "base": "https://cinejoy.pk/" }
 ]
