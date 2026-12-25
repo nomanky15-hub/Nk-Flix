@@ -1,0 +1,41 @@
+name: Auto Update Domains
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-update-domains
+  cancel-in-progress: true
+
+jobs:
+  update-domains:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+- name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+- name: Update domains
+        run: python3 scripts/update_domains.py
+
+- name: Commit changes
+        run: |
+          git config user.name  "nkflix-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if git diff --quiet -- domains.json; then
+            echo "No domain changes"
+            exit 0
+          fi
+          git add domains.json
+          git commit -m "chore: auto update domains.json"
+          git push
