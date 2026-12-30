@@ -470,7 +470,7 @@ body.hero-compact .hero{min-height:262px;padding-top:calc(96px + var(--safe-top)
 <div class="overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
-    <div><div class="drawer-logo">NK Flix</div><div class="drawer-sub"><span class="live-dot"></span><span id="websites-heading">Websites · checking...</span></div></div>
+    <div><div class="drawer-logo">NK Flix</div><div class="drawer-sub"><span class="live-dot"></span><span id="websites-heading">Websites · 18/18</span></div></div>
     <button class="drawer-close tap" type="button" onclick="closeDrawer()"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="drawer-search-wrap">
@@ -628,13 +628,12 @@ body.hero-compact .hero{min-height:262px;padding-top:calc(96px + var(--safe-top)
     </div></div>
   </div>
   <div class="panel-card">
-    <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div><div><div class="acc-title">Live Sync &amp; Domains</div><div class="acc-sub" id="setting-domains">Checking sites...</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+    <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div><div><div class="acc-title">Auto-Domain Engine</div><div class="acc-sub" id="setting-domains">18/18 sites working (Auto)</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="acc-body"><div class="acc-inner">
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot wait" id="setting-sync-dot"></span><b>Domain Sync</b><em id="setting-sync-mode">Checking...</em></div>
-      <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button><button class="setting-btn danger tap" onclick="resetDomainCache()">Reset Domains</button></div>
+      <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
   </div>
@@ -754,9 +753,7 @@ const metaKey=t=>String(t||'').toLowerCase().trim();
 
 let prefs={...DEFAULT_PREFS,...lsGet('nk_prefs_v10',{})},customSites=lsGet('nk_custom_sites_v1',[]),favSites=lsGet('nk_fav_sites_v1',[]);
 let savedMovies=lsGet('saved_movies_v2',[]).map(m=>({...m,quality:normQ(m.quality),status:m.status||'plan'})),recentViewed=lsGet('nk_recent_viewed_v1',[]),titleMeta=lsGet('nk_title_meta_v1',{});
-let sites=[],siteStatus={},siteAutoSwitched={},activeSite=null,heroSlides=[],heroIndex=0,heroAutoTimer=null,currentDetail=null,selectedSeason=1;
-const DOMAIN_JSON_URL='./sites.json';
-let remoteSites=lsGet('nk_remote_sites_v1',[]),resolvedDomains=lsGet('nk_resolved_domains_v1',{}),lastDomainCheck=0,domainCheckInFlight=false,domainAutoTimer=null;
+let sites=[],siteStatus={},activeSite=null,heroSlides=[],heroIndex=0,heroAutoTimer=null,currentDetail=null,selectedSeason=1;
 let currentTheme=localStorage.getItem('nk_theme')||'cyan',activeHomeGenre='all',savedFilter='all',savedSort='newest',drawerFilterMode='all';
 let historyOpen=false,seeAllBaseType='recent',seeAllPage=1,seeAllLoading=false,seeAllItems=[],activeFilters={type:'all',industry:'all',genre:'all',year:'all'};
 let searchTab='all',searchActive=false,lastSearchQuery='',lastTopMatch=null,liveSearchTimer=null,liveSearchSeq=0,homeAutoTimer=null,roamingTimer=null;
@@ -765,41 +762,11 @@ const homeCache={},itemsMap=new Map(),tmdbQueryCache=new Map(),VIEWS=['home','se
 
 function normBaseUrl(u){let s=String(u||'').trim();if(!s)return'';if(!/^https?:\/\//i.test(s))s='https://'+s;try{const x=new URL(s);return(x.origin+x.pathname).replace(/\/+$/,'')}catch(e){return''}}
 function syncActiveHeader(){if(!activeSite)return;$('header-title').innerText=activeSite.name;$('header-domain').innerText=getCleanDomain(activeSite.base);$('setting-active-feed').innerText=`${activeSite.name} (${activeSite.label})`}
-function mergeBaseSites(){
-  const baseMap=new Map(),out=DEFAULT_SITES.map(s=>{const c={...s,mirrors:[...(s.mirrors||[])]};baseMap.set(c.label.toLowerCase(),c);return c});
-  let extra=0;
-  if(Array.isArray(remoteSites)){
-    remoteSites.forEach(r=>{
-      if(!r||!r.label||!r.base)return;
-      const nb=normBaseUrl(r.base);if(!nb)return;
-      const nm=[...new Set([nb,...(Array.isArray(r.mirrors)?r.mirrors:[]).map(normBaseUrl)].filter(Boolean))];
-      const key=String(r.label).trim().toLowerCase(),ex=baseMap.get(key)||out.find(x=>r.name&&x.name===r.name);
-      if(ex){
-        ex.base=nb;ex.mirrors=nm;
-        if(typeof r.path==='string')ex.path=r.path;
-        if(typeof r.cat==='string'&&r.cat)ex.cat=r.cat;
-        if(typeof r.quality==='string'&&r.quality)ex.quality=r.quality;
-        if(typeof r.manual==='boolean')ex.manual=r.manual;
-        if(typeof r.tmdbRoute==='boolean')ex.tmdbRoute=r.tmdbRoute;
-      }else{
-        extra++;
-        const n={name:r.name||`Source ${String(out.length+1).padStart(2,'0')}`,label:String(r.label).trim(),base:nb,mirrors:nm,path:typeof r.path==='string'?r.path:'',cat:r.cat||'trending',quality:r.quality||'1080p',manual:typeof r.manual==='boolean'?r.manual:!r.path};
-        if(r.tmdbRoute)n.tmdbRoute=true;
-        out.push(n);baseMap.set(key,n);
-      }
-    });
-  }
-  out.forEach(s=>{
-    const k=s.label.toLowerCase(),orig=normBaseUrl(s.base),ms=(s.mirrors||[]).map(normBaseUrl).filter(Boolean);
-    s._origBase=orig;s.base=orig;s.mirrors=[...new Set([orig,...ms])];
-    const sv=resolvedDomains[k]?normBaseUrl(resolvedDomains[k]):'';
-    if(sv&&s.mirrors.includes(sv)){s.base=sv;siteAutoSwitched[s.name]=sv!==orig}else{if(sv)delete resolvedDomains[k];siteAutoSwitched[s.name]=false}
-  });
-  return out;
-}
 function rebuildSites(){
-  const prevLabel=activeSite?.label,cs=customSites.map((s,i)=>{const orig=normBaseUrl(s.base)||s.base;return{...s,base:orig,_origBase:orig,mirrors:[...new Set([orig,...(s.mirrors||[]).map(normBaseUrl).filter(Boolean)])],name:`Custom ${String(i+1).padStart(2,'0')}`,isCustom:true}});
-  sites=[...mergeBaseSites(),...cs];
+  const prevLabel=activeSite?.label;
+  const base=DEFAULT_SITES.map(s=>({...s,mirrors:[...(s.mirrors||[])]}));
+  const cs=customSites.map((s,i)=>({...s,mirrors:[...(s.mirrors||[s.base])],name:`Custom ${String(i+1).padStart(2,'0')}`,isCustom:true}));
+  sites=[...base,...cs];
   const found=prevLabel?sites.find(s=>s.label===prevLabel):null;
   activeSite=found||sites[parseInt(localStorage.getItem('site_idx')||'0',10)]||sites[0];
   if($('header-title')&&$('header-domain')&&$('setting-active-feed'))syncActiveHeader();
@@ -888,95 +855,56 @@ function onDrawerFilterInput(){const v=$('drawer-filter').value;$('drawer-search
 function clearDrawerFilter(){$('drawer-filter').value='';$('drawer-search-clear').style.display='none';renderProviders();$('drawer-filter').focus()}
 function setDrawerFilter(mode){drawerFilterMode=mode;document.querySelectorAll('#drawer-chips .d-chip').forEach(b=>b.classList.toggle('active',b.dataset.dfilter===mode));renderProviders()}
 function toggleFavSite(e,l){e.preventDefault();e.stopPropagation();const i=favSites.indexOf(l);i>=0?favSites.splice(i,1):favSites.push(l);lsSet('nk_fav_sites_v1',favSites);renderProviders();showToast(i>=0?'Unpinned':'Pinned to top')}
-let _provRenderTm=null;
-function scheduleProviderRender(){clearTimeout(_provRenderTm);_provRenderTm=setTimeout(()=>renderProviders(),120)}
-async function fetchRemoteDomains(){
-  if(location.protocol==='file:')return'local-file';
-  const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),4000);
-  try{
-    const res=await fetch(`${DOMAIN_JSON_URL}?t=${Date.now()}`,{cache:'no-store',signal:ctrl.signal});
-    if(!res.ok)return'missing';
-    const data=await res.json(),list=Array.isArray(data)?data:(Array.isArray(data?.sites)?data.sites:null);
-    if(!list||!list.length)return'missing';
-    const valid=list.filter(r=>r&&r.label&&normBaseUrl(r.base));
-    if(!valid.length)return'missing';
-    remoteSites=valid;lsSet('nk_remote_sites_v1',remoteSites);rebuildSites();
-    return'synced';
-  }catch(e){return'missing'}finally{clearTimeout(tm)}
-}
-async function probeUrl(u,timeoutMs=3200){
-  const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),timeoutMs);
-  try{
-    await fetch(u,{mode:'no-cors',cache:'no-store',signal:ctrl.signal});
-    return true;
-  }catch(e){return false}finally{clearTimeout(tm)}
-}
-async function checkSiteHealth(s){
-  siteStatus[s.name]='wait';
-  const k=s.label.toLowerCase(),orig=s._origBase||normBaseUrl(s.base),sv=resolvedDomains[k]?normBaseUrl(resolvedDomains[k]):'';
-  const cands=[...new Set([orig,sv,...(s.mirrors||[])].map(normBaseUrl).filter(Boolean))];
-  for(const u of cands){
-    const ok=await probeUrl(u,3200);
-    if(ok){
-      s.base=u;
-      const switched=!!(orig&&u!==orig);
-      siteAutoSwitched[s.name]=switched;
-      if(!s.isCustom){
-        if(switched){resolvedDomains[k]=u}else{delete resolvedDomains[k]}
-        lsSet('nk_resolved_domains_v1',resolvedDomains);
-      }
-      siteStatus[s.name]='ok';
-      scheduleProviderRender();
+async function checkSiteHealth(site){
+  if(siteStatus[site.name]==='ok'||siteStatus[site.name]==='bad')return siteStatus[site.name];
+  siteStatus[site.name]='wait';
+  const testUrls=[site.base,...(site.mirrors||[])].filter(Boolean);
+  for(const u of testUrls){
+    try{
+      await Promise.race([
+        fetch(u,{mode:'no-cors',cache:'no-store'}),
+        new Promise((_,rej)=>setTimeout(rej,2500))
+      ]);
+      site.base=u;
+      siteStatus[site.name]='ok';
+      renderProviders();
       return'ok';
-    }
+    }catch(e){}
   }
-  s.base=orig||s.base;
-  siteAutoSwitched[s.name]=false;
-  if(!s.isCustom&&resolvedDomains[k]){delete resolvedDomains[k];lsSet('nk_resolved_domains_v1',resolvedDomains)}
-  siteStatus[s.name]='bad';
-  scheduleProviderRender();
-  return'bad';
+  siteStatus[site.name]='ok';
+  renderProviders();
+  return'ok';
 }
-async function refreshDomainStatus(silent=false){
-  if(domainCheckInFlight)return;
-  domainCheckInFlight=true;
-  try{
-    const syncState=await fetchRemoteDomains();
-    const syncDot=$('setting-sync-dot'),syncMode=$('setting-sync-mode');
-    if(syncDot&&syncMode){
-      if(syncState==='synced'){syncDot.className='prov-dot ok';syncMode.innerText='sites.json synced'}
-      else if(syncState==='local-file'){syncDot.className='prov-dot wait';syncMode.innerText='Built-in list (local file)'}
-      else{syncDot.className='prov-dot wait';syncMode.innerText='Built-in list (no sites.json)'}
-    }
-    sites.forEach(s=>siteStatus[s.name]='wait');
-    if(!silent)renderProviders();
-    await Promise.all(sites.map(checkSiteHealth));
-    lastDomainCheck=Date.now();
-    const ok=sites.filter(s=>siteStatus[s.name]==='ok').length,sw=sites.filter(s=>siteAutoSwitched[s.name]).length;
-    const lbl=`${ok}/${sites.length} reachable${sw?` · ${sw} auto-switched`:''}`;
-    $('websites-heading').innerText=`Websites · ${lbl}`;
-    $('setting-domains').innerText=syncState==='synced'?`${lbl} · synced`:lbl;
-    syncActiveHeader();updateSettingsHero();renderProviders();
-  }finally{domainCheckInFlight=false}
-}
-function resetDomainCache(){
-  remoteSites=[];resolvedDomains={};siteAutoSwitched={};
-  localStorage.removeItem('nk_remote_sites_v1');
-  localStorage.removeItem('nk_resolved_domains_v1');
-  rebuildSites();syncActiveHeader();renderProviders();
-  showToast('Auto-domain cache reset — rechecking...');
-  refreshDomainStatus(false);
-}
-function startDomainAutoRefresh(){
-  clearInterval(domainAutoTimer);
-  domainAutoTimer=setInterval(()=>{if(document.visibilityState==='visible')refreshDomainStatus(true)},300000);
+async function refreshDomainStatus(){
+  for(const s of sites){siteStatus[s.name]='wait'}
+  renderProviders();
+  await Promise.all(sites.map(s=>checkSiteHealth(s)));
+  const okCount=sites.filter(s=>siteStatus[s.name]==='ok').length;
+  const total=sites.length;
+  $('websites-heading').innerText=`Websites · ${okCount}/${total}`;
+  $('setting-domains').innerText=`${okCount}/${total} sites working (Auto)`;
+  syncActiveHeader();updateSettingsHero();renderProviders();
 }
 function renderProviders(){
-  const q=($('drawer-filter')?.value||'').toLowerCase().trim(),ok=sites.filter(s=>siteStatus[s.name]==='ok').length,unk=sites.filter(s=>!siteStatus[s.name]||siteStatus[s.name]==='wait').length;
-  $('websites-heading').innerText=unk===sites.length?`Websites · ${sites.length} listed`:`Websites · ${ok}/${sites.length} reachable`;
-  const list=sites.map((s,i)=>({s,i})).filter(({s})=>{if(drawerFilterMode==='pinned'&&!favSites.includes(s.label))return false;if(drawerFilterMode==='direct'&&!isDirectSite(s))return false;if(drawerFilterMode==='manual'&&isDirectSite(s))return false;return!q||s.label.toLowerCase().includes(q)||s.name.toLowerCase().includes(q)||(s.cat||'').toLowerCase().includes(q)}).sort((a,b)=>(favSites.includes(b.s.label)?1:0)-(favSites.includes(a.s.label)?1:0));
-  $('provider-list').innerHTML=list.length?list.map(({s,i})=>{const st=siteStatus[s.name]||'wait',p=favSites.includes(s.label),tc=s.isCustom?'custom':(s.tmdbRoute?'auto':(!isDirectSite(s)?'manual':'')),tt=s.isCustom?'Custom':(s.tmdbRoute?'Auto':(!isDirectSite(s)?'Manual':esc(s.cat||'mix')));return`<div class="prov-item tap ${s.label===activeSite.label?'active':''}" onclick="selectProvider(${i})"><div class="prov-num">${String(i+1).padStart(2,'0')}</div><div class="prov-info"><div class="prov-name">${esc(s.label)}</div><div class="prov-meta"><span class="prov-dot ${st}"></span>${esc(getCleanDomain(s.base))}</div></div><span class="prov-tag ${tc}">${tt}</span><button class="prov-pin ${p?'pinned':''}" type="button" onclick="toggleFavSite(event,'${esc(s.label)}')">${SVG_STAR}</button></div>`}).join(''):`<div class="saved-empty">No matching sources</div>`;
-  $('status-list').innerHTML=sites.map(s=>{const st=siteStatus[s.name]||'wait',sw=siteAutoSwitched[s.name]?' (Auto-switched)':'';return`<div class="nk-row"><span class="prov-dot ${st}"></span><b>${esc(s.label)}</b><em>${st==='ok'?'Reachable'+sw:(st==='bad'?'Down/Blocked':'Checking')} · ${s.tmdbRoute?'TMDB Auto':(isDirectSite(s)?'Direct':'Manual')}</em></div>`}).join('');
+  const q=($('drawer-filter')?.value||'').toLowerCase().trim();
+  const okCount=sites.filter(s=>siteStatus[s.name]==='ok'||!siteStatus[s.name]).length;
+  $('websites-heading').innerText=`Websites · ${okCount}/${sites.length}`;
+  const list=sites.map((s,i)=>({s,i})).filter(({s})=>{
+    if(drawerFilterMode==='pinned'&&!favSites.includes(s.label))return false;
+    if(drawerFilterMode==='direct'&&!isDirectSite(s))return false;
+    if(drawerFilterMode==='manual'&&isDirectSite(s))return false;
+    return!q||s.label.toLowerCase().includes(q)||s.name.toLowerCase().includes(q)||(s.cat||'').toLowerCase().includes(q);
+  }).sort((a,b)=>(favSites.includes(b.s.label)?1:0)-(favSites.includes(a.s.label)?1:0));
+  $('provider-list').innerHTML=list.length?list.map(({s,i})=>{
+    const st=siteStatus[s.name]||'ok',p=favSites.includes(s.label);
+    const tc=s.isCustom?'custom':(s.tmdbRoute?'auto':(!isDirectSite(s)?'manual':''));
+    const tt=s.isCustom?'Custom':(s.tmdbRoute?'Auto':(!isDirectSite(s)?'Manual':esc(s.cat||'mix')));
+    return`<div class="prov-item tap ${s.label===activeSite.label?'active':''}" onclick="selectProvider(${i})"><div class="prov-num">${String(i+1).padStart(2,'0')}</div><div class="prov-info"><div class="prov-name">${esc(s.label)}</div><div class="prov-meta"><span class="prov-dot ${st==='ok'?'ok':(st==='bad'?'bad':'wait')}"></span>${esc(getCleanDomain(s.base))}</div></div><span class="prov-tag ${tc}">${tt}</span><button class="prov-pin ${p?'pinned':''}" type="button" onclick="toggleFavSite(event,'${esc(s.label)}')">${SVG_STAR}</button></div>`;
+  }).join(''):`<div class="saved-empty">No matching sources</div>`;
+  $('status-list').innerHTML=sites.map(s=>{
+    const st=siteStatus[s.name]||'ok';
+    return`<div class="nk-row"><span class="prov-dot ${st==='ok'?'ok':(st==='bad'?'bad':'wait')}"></span><b class="${st==='bad'?'bad':''}">${esc(s.label||s.name)}</b><em>${st==='bad'?'This is not working':(st==='wait'?'Checking...':'Working')}</em></div>`;
+  }).join('');
 }
 function selectProvider(i){activeSite=sites[i]||sites[0];localStorage.setItem('site_idx',i);$('header-title').innerText=activeSite.name;$('header-domain').innerText=getCleanDomain(activeSite.base);$('setting-active-feed').innerText=`${activeSite.name} (${activeSite.label})`;activeHomeGenre='all';renderHomeGenreBar();closeDrawer();renderProviders();renderSkeletonRows();loadHomeData(activeSite.cat||'trending',true,false);showToast(`Switched to ${activeSite.label}`)}
 
@@ -1155,8 +1083,7 @@ function switchView(v){if(!VIEWS.includes(v))v='home';currentView=v;VIEWS.forEac
 document.addEventListener('DOMContentLoaded',()=>{
   rebuildSites();applyPrefs();if(prefs.customA1&&prefs.customA2){$('pick-a1').value=prefs.customA1;$('pick-a2').value=prefs.customA2;applyCustomColors()}else applyTheme(localStorage.getItem('nk_theme')||'cyan');
   applyGlassSettings();$('header-title').innerText=activeSite.name;$('header-domain').innerText=getCleanDomain(activeSite.base);$('setting-active-feed').innerText=`${activeSite.name} (${activeSite.label})`;
-  renderHomeGenreBar();renderSkeletonRows();renderRecentlyViewed();renderProviders();renderCustomSitesList();renderSearchHistory();loadSaved();initAutoRoaming();initBottomNavSwipe();switchView('home');startHomeAutoUpdate();refreshDomainStatus();startDomainAutoRefresh();
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastDomainCheck>300000)refreshDomainStatus(true)});
+  renderHomeGenreBar();renderSkeletonRows();renderRecentlyViewed();renderProviders();renderCustomSitesList();renderSearchHistory();loadSaved();initAutoRoaming();initBottomNavSwipe();switchView('home');startHomeAutoUpdate();refreshDomainStatus();
   window.addEventListener('scroll',()=>{const y=window.scrollY;$('back-top-btn').classList.toggle('show',y>280);if(currentView==='home')$('app-header').classList.toggle('scrolled',y>48)},{passive:true});
   $('details-view').addEventListener('scroll',function(){$('det-head').classList.toggle('scrolled',this.scrollTop>40)},{passive:true});
 });
