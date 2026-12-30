@@ -681,10 +681,6 @@ body.hero-compact .hero{min-height:262px;padding-top:calc(96px + var(--safe-top)
       <button class="det-action tap" type="button" onclick="searchFromDetail()"><span class="det-action-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span>Search</span></button>
       <button class="det-action tap" type="button" id="det-save-btn" onclick="toggleSaveCurrentDetail()"><span class="det-action-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span id="det-save-label">Save</span></button>
     </div>
-    <div class="det-card" id="det-sources-card">
-      <div class="det-card-label"><span>Quick Open On</span><span id="det-cur-src-lbl" style="color:#a8f0ff;text-transform:none"></span></div>
-      <div class="det-src-row" id="det-src-row"></div>
-    </div>
     <div class="det-card" id="det-season-card" style="display:none">
       <div class="det-card-label"><span>Seasons &amp; Progress</span><span id="det-season-lbl" style="color:#a8f0ff;text-transform:none">S1 Selected</span></div>
       <div class="det-season-row" id="det-season-row"></div>
@@ -914,8 +910,6 @@ function openHeroDetails(){if(heroSlides[heroIndex])openDetails(heroSlides[heroI
 
 function initAutoRoaming(){const rows=[$('list-recent'),$('list-movies'),$('list-series')];rows.forEach(r=>{r.addEventListener('touchstart',()=>roamingPauseUntil=Date.now()+4500,{passive:true});r.addEventListener('mousedown',()=>roamingPauseUntil=Date.now()+4500)});clearInterval(roamingTimer);roamingTimer=setInterval(()=>{if(!prefs.roaming||prefs.reducedMotion||Date.now()<roamingPauseUntil||document.visibilityState!=='visible'||!$('view-home').classList.contains('active')||$('details-view').classList.contains('open')||$('drawer').classList.contains('open')||$('seeall-view').classList.contains('open'))return;rows.forEach(r=>{const mx=r.scrollWidth-r.clientWidth;if(mx<=6)return;if(r.scrollLeft>=mx-2)roamingDir=-1;else if(r.scrollLeft<=2)roamingDir=1;r.scrollLeft+=roamingDir*0.65})},32)}
 
-function renderDetailSources(){const pin=sites.filter(s=>favSites.includes(s.label)),picks=[activeSite,...pin,...sites.slice(0,5),sites.find(s=>s.tmdbRoute)].filter(Boolean),seen=new Set(),uniq=picks.filter(s=>!seen.has(s.label)&&seen.add(s.label)).slice(0,7);$('det-cur-src-lbl').innerText=activeSite.label;$('det-src-row').innerHTML=uniq.map(s=>`<button class="det-src-pill tap ${s.label===activeSite.label?'active':''}" type="button" onclick="openDetailOnSite(${sites.indexOf(s)})">${favSites.includes(s.label)?'★ ':''}${esc(s.label)}</button>`).join('')}
-function openDetailOnSite(idx){const s=sites[idx];if(s&&currentDetail)openSiteForQueryOrItem(s,currentDetail.title,currentDetail)}
 function openDetailsByTitle(t){openDetails(itemsMap.get(t)||savedMovies.find(m=>m.title===t)||recentViewed.find(m=>m.title===t)||{title:t,year:'2025',genre:'Drama',rating:'7.2',quality:pickQuality(t,activeSite.name,1),img:'',backdrop:'',overview:'',type:'Movie',media:'movie',id:0})}
 function renderPersonalRateUI(){if(!currentDetail)return;const m=getMeta(currentDetail.title);$('det-rate-row').innerHTML=[1,2,3,4,5].map(n=>`<button class="rate-star tap ${m.rating>=n?'on':''}" type="button" onclick="setDetailRating(${n})">★</button>`).join('');$('det-my-rate-lbl').innerText=m.rating?`${m.rating}/5 Stars`:'Not rated';$('det-personal-note').value=m.note||''}
 function setDetailRating(n){if(!currentDetail)return;const m=getMeta(currentDetail.title);m.rating=m.rating===n?0:n;saveTitleMeta();renderPersonalRateUI();loadSaved();showToast(m.rating?`Rated ${m.rating}/5`:'Rating cleared')}
@@ -923,7 +917,7 @@ function saveDetailNote(){if(!currentDetail)return;getMeta(currentDetail.title).
 function syncDetailEpUI(){if(!currentDetail)return;const m=getMeta(currentDetail.title),ep=(m.ep&&m.ep[selectedSeason])||0;$('det-ep-val').innerText=`E${ep}`;$('det-season-lbl').innerText=`S${selectedSeason} · E${ep}`}
 function changeDetailEp(delta){if(!currentDetail)return;const m=getMeta(currentDetail.title);if(!m.ep)m.ep={};m.ep[selectedSeason]=Math.max(0,(m.ep[selectedSeason]||0)+delta);saveTitleMeta();syncDetailEpUI();loadSaved()}
 function openDetails(it){
-  currentDetail={...it,quality:normQ(it.quality)};selectedSeason=1;addRecentlyViewed(currentDetail);
+  currentDetail={...it,quality:normQ(it.quality)};selectedSeason=1;
   $('det-poster').style.background=gradForTitle(it.title);$('det-poster-init').innerText=getInitials(it.title);
   const im=$('det-poster-img');if(it.img){im.style.opacity='1';im.onerror=function(){this.style.opacity='0'};im.src=it.img}else{im.removeAttribute('src');im.style.opacity='0'}
   $('det-backdrop').style.backgroundImage=(it.backdrop||it.img)?`url("${it.backdrop||it.img}")`:gradForTitle(it.title);
@@ -932,7 +926,7 @@ function openDetails(it){
   const ov=it.overview||`Stream or search "${it.title}" on ${activeSite.label||activeSite.name} in HD or 4K.`;
   $('det-overview').innerText=ov;$('det-overview').classList.add('clamped');$('det-more-btn').innerText='Read more';$('det-more-btn').style.display=ov.length>135?'inline-block':'none';
   $('det-extra-info').innerText='';$('det-similar-card').style.display='none';$('det-season-card').style.display='none';$('det-cast-card').style.display='none';
-  renderDetailSources();renderPersonalRateUI();
+  renderPersonalRateUI();
   document.querySelectorAll('#det-quality-pills .q-pill').forEach(b=>b.classList.toggle('active',b.dataset.q===currentDetail.quality));
   const on=savedMovies.some(m=>m.title===it.title);$('det-save-btn').classList.toggle('active',on);$('det-save-label').innerText=on?'Saved':'Save';
   const dv=$('details-view');dv.scrollTop=0;$('det-head').classList.remove('scrolled');dv.classList.add('open');document.body.classList.add('locked');nkPushOverlay();
@@ -953,8 +947,8 @@ function toggleOverviewExpand(){const c=$('det-overview').classList.toggle('clam
 function closeDetails(){$('details-view').classList.remove('open');if(!$('drawer').classList.contains('open')&&!$('seeall-view').classList.contains('open'))document.body.classList.remove('locked');nkDropOverlay()}
 function setDetailQuality(q){if(!currentDetail)return;currentDetail.quality=normQ(q);document.querySelectorAll('#det-quality-pills .q-pill').forEach(b=>b.classList.toggle('active',b.dataset.q===currentDetail.quality));showToast('Quality: '+currentDetail.quality)}
 function buildSearchUrl(s,q){if(s.tmdbRoute)return s.base+'/';const b=s.base.replace(/\/+$/,'');if(s.manual||!s.path||!s.path.trim())return b+'/';const e=s.label==='MwsGuy'?encodeURIComponent(q.replace(/[:|/\\?&=#%]+/g,' ').replace(/\s+/g,'-').trim()).replace(/%2D/gi,'-'):s.path.includes('#')?encodeURIComponent(q.replace(/[:|/\\?&=#%]+/g,' ').replace(/\s+/g,' ').trim()):encodeURIComponent(q).replace(/%20/g,'+');return b+(s.path.startsWith('/')?s.path:'/'+s.path)+e}
-function openWatchLink(){if(currentDetail)openSiteForQueryOrItem(activeSite,currentDetail.title,currentDetail)}
-function openBrowserDirect(){openWatchLink()}
+function openWatchLink(){if(!currentDetail)return;addRecentlyViewed(currentDetail);openSiteForQueryOrItem(activeSite,currentDetail.title,currentDetail)}
+function openBrowserDirect(){if(currentDetail)openSiteForQueryOrItem(activeSite,currentDetail.title,currentDetail)}
 function shareDetail(){if(!currentDetail)return;const u=activeSite.tmdbRoute&&currentDetail.id?movyUrlForItem(activeSite,currentDetail):(!isDirectSite(activeSite)?activeSite.base:buildSearchUrl(activeSite,currentDetail.title));navigator.share?navigator.share({title:currentDetail.title,text:`Watch "${currentDetail.title}"`,url:u}).catch(()=>{}):(copyText(u),showToast('Link copied!'))}
 function searchFromDetail(){if(!currentDetail)return;const q=currentDetail.title;lastTopMatch=currentDetail;closeDetails();switchView('search');$('search-input').value=q;handleSearchInput();executeSearchAllSites()}
 function toggleSaveCurrentDetail(){if(!currentDetail)return;saveMovieObj(currentDetail);const on=savedMovies.some(m=>m.title===currentDetail.title);$('det-save-btn').classList.toggle('active',on);$('det-save-label').innerText=on?'Saved':'Save'}
