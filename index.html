@@ -437,9 +437,10 @@ body.hero-compact .hero{min-height:262px;padding-top:calc(96px + var(--safe-top)
 .nav-blob-lens::after{content:'';position:absolute;top:2px;left:12px;right:12px;height:40%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent)}
 .nav-blob-pos.stretching .nav-blob-lens{transform:scaleX(1.15) scaleY(.92)}
 
-/* Smooth 60fps mobile containment */
-.header,.bottom-nav,.drawer,.details-view,.seeall-view,.back-top-btn{transform:translateZ(0);will-change:transform}
-.bottom-nav{transform:translateX(-50%) translateZ(0)}
+/* Smooth 60fps mobile containment (preserve overlay slide transforms) */
+.drawer,.details-view,.seeall-view,.back-top-btn{will-change:transform}
+.header{transform:translateZ(0);will-change:transform}
+.bottom-nav{transform:translateX(-50%) translateZ(0);will-change:transform}
 .card,.seeall-card,.provider-result-card,.panel-card{contain:layout style}
 .scroll-row{contain:layout style;will-change:scroll-position}
 #provider-list,.seeall-scroll,.details-view{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
