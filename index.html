@@ -957,6 +957,44 @@ img{content-visibility:visible}
 .hero-slide-card.center{box-shadow:0 26px 52px rgba(var(--accent-rgb),.52),0 0 66px rgba(var(--accent-rgb),.62),0 12px 30px rgba(var(--accent-rgb),.34),inset 0 1px 0 rgba(255,255,255,.72)}
 .hero-slide-card.left,.hero-slide-card.right{box-shadow:0 18px 40px rgba(var(--accent-rgb),.30),0 0 34px rgba(var(--accent-rgb),.28),inset 0 1px 0 rgba(255,255,255,.40)}
 .hero-slide-card.far-left,.hero-slide-card.far-right{box-shadow:0 12px 28px rgba(var(--accent-rgb),.20)}
+/* v12.8.10 — Chief ke 2 bug fix (Source beech mein + bottom nav gole).
+   1) Source hamesha menu ke paas LEFT: purani v12.3 layer ka align-items:center
+      hata diya, har header preset mein lock. Search khol-band par bhi left rahega.
+   2) Bottom nav bilkul plain paint: koi backdrop-blur / transform / shadow /
+      glow / scale / contain / clip nahi, har visual preset (glass/matte/cyber/
+      bento) aur nav style (labels/compact) mein lock. Rang/shape pehle jaisa,
+      sirf artifact banane wali fancy layers hati hain. Blob ab left se slide
+      hoga, transform se nahi. */
+.header{flex-wrap:nowrap!important}
+.nk-logo-wrap{display:none!important}
+.src-meta{order:initial!important;flex:1 1 auto!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;text-align:left!important;
+  transform:none!important;opacity:1!important}
+.src-title-row{justify-content:flex-start!important}
+.src-domain{align-self:flex-start!important;margin-top:5px}
+#top-search-toggle-btn{order:initial!important;margin-left:0!important}
+#top-search-wrap{order:initial!important}
+.bottom-nav,body.style-matte .bottom-nav,body.style-cyber .bottom-nav,
+body.style-bento .bottom-nav,body.nav-compact .bottom-nav{
+  left:12px!important;right:12px!important;width:auto!important;max-width:460px;
+  margin-left:auto!important;margin-right:auto!important;
+  transform:none!important;filter:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:none!important;clip-path:none!important;contain:none!important;
+  isolation:isolate;overflow:hidden;border-radius:34px;
+  background:linear-gradient(160deg,#182c52,#081022)!important;
+  border:1px solid rgba(190,230,255,.42);will-change:auto!important}
+.bottom-nav::before,.bottom-nav::after{content:none!important;display:none!important}
+.nav-blob-pos{transform:none!important;transition:left .44s cubic-bezier(.22,1.26,.36,1);will-change:auto!important}
+.nav-blob-pos.dragging{transition:none}
+.nav-blob-lens{background:linear-gradient(135deg,var(--accent-1),var(--accent-2))!important;
+  border:1px solid rgba(255,255,255,.55);box-shadow:none!important;
+  transform:none!important;filter:none!important;transition:none!important}
+.nav-blob-lens::after{content:none!important;display:none!important}
+.nav-blob-pos.stretching .nav-blob-lens{transform:none!important}
+.nav-item,.nav-item.active{transform:none!important;text-shadow:none!important;transition:color .24s}
+.nav-item .ic,.nav-item.active .ic{transform:none!important;transition:none}
+.back-top-btn{box-shadow:none!important}
 .new-badge{position:absolute;top:42px;left:8px;z-index:5;height:19px;padding:0 7px;border-radius:7px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:1px solid rgba(255,255,255,.55);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.6px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(var(--accent-rgb),.55)}
 </style>
 </head>
@@ -1079,7 +1117,7 @@ img{content-visibility:visible}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.8.5</span>
+    <span class="settings-ver-pill">v12.8.10</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1156,7 +1194,7 @@ img{content-visibility:visible}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.5 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.10 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1644,7 +1682,7 @@ function handleSearchInput(){const q=$('search-input').value.trim();$('search-cl
 async function fetchLiveTmdbSuggest(q){const sq=++liveSearchSeq;try{const d=await(await fetch(`${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`)).json();if(sq!==liveSearchSeq)return;const l=(d.results||[]).filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).slice(0,10).map(x=>normalizeItem(x,activeSite.name));if(!l.length){$('tmdb-suggest-wrap').classList.remove('show');lastTopMatch=null;return}registerItems(l);lastTopMatch=l[0];tmdbQueryCache.set(q.toLowerCase(),l[0]);$('tmdb-suggest-row').innerHTML=l.map(m=>`<div class="sug-card tap" data-open-title="${esc(m.title)}"><div class="sug-img"><img src="${m.img}" alt="${esc(m.title)}" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div><div class="t">${esc(m.title)}</div><span>${m.year} · ★${m.rating}</span></div>`).join('');$('tmdb-suggest-wrap').classList.add('show')}catch(e){}}
 function clearGlobalSearch(){$('search-input').value='';handleSearchInput();$('search-input').focus()}
 function copyText(s){s=String(s||'');if(!s)return;try{const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}catch(e){}navigator.clipboard?.writeText(s).catch(()=>{})}
-function toggleTopSearch(){const on=$('top-search-wrap').classList.toggle('active');$('src-meta').style.display=on?'none':'flex';$('top-search-toggle-btn').classList.toggle('active',on);if(on){$('top-search-input').placeholder=`Search on ${activeSite.label}...`;$('top-search-input').focus()}else $('top-search-clear').style.display='none'}
+function toggleTopSearch(){const on=$('top-search-wrap').classList.toggle('active');$('src-meta').style.display=on?'none':'';$('top-search-toggle-btn').classList.toggle('active',on);if(on){$('top-search-input').placeholder=`Search on ${activeSite.label}...`;$('top-search-input').focus()}else $('top-search-clear').style.display='none'}
 function handleTopSearchInput(){$('top-search-clear').style.display=$('top-search-input').value?'flex':'none'}
 function clearTopSearch(){$('top-search-input').value='';$('top-search-clear').style.display='none';$('top-search-input').focus()}
 function executeTopSingleSiteSearch(){const q=$('top-search-input').value.trim();if(!q)return;saveSearchHistory(q);openSiteForQueryOrItem(activeSite,q,null)}
@@ -1673,13 +1711,13 @@ document.addEventListener('click',e=>{
   const oc=e.target.closest('[data-open-title]');if(oc&&!suppressCardClick)openDetailsByTitle(oc.dataset.openTitle);
 });
 
-function nkNavSetBlob(i,anim=true){const n=$('bottom-nav'),p=$('nav-blob-pos');if(!n||!p)return;const s=(n.clientWidth-14)/4;p.classList.toggle('dragging',!anim);p.style.transform=`translateX(${Math.max(0,Math.min(3,i))*s}px)`;void p.offsetWidth;if(anim)p.classList.remove('dragging')}
+function nkNavSetBlob(i,anim=true){const n=$('bottom-nav'),p=$('nav-blob-pos');if(!n||!p)return;const s=(n.clientWidth-14)/4;p.classList.toggle('dragging',!anim);p.style.left=`calc(7px + ${Math.max(0,Math.min(3,i))*s}px)`;void p.offsetWidth;if(anim)p.classList.remove('dragging')}
 function nkNavSyncActive(v,a=true){const it=[...document.querySelectorAll('.nav-item')],i=Math.max(0,it.findIndex(el=>el.id==='nav-'+v));it.forEach((el,x)=>el.classList.toggle('active',x===i));nkNavSetBlob(i,a)}
 function initBottomNavSwipe(){
   const n=$('bottom-nav'),p=$('nav-blob-pos'),it=[...n.querySelectorAll('.nav-item')];
   let dr=false,hz=null,mv=false,sx=0,sy=0,si=0,st=0,lp=0;
-  n.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;st=(n.clientWidth-14)/4;dr=true;hz=null;mv=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY;si=Math.max(0,it.findIndex(el=>el.classList.contains('active')));lp=si*st;p.classList.add('dragging');p.style.transform=`translateX(${lp}px)`},{passive:true});
-  n.addEventListener('touchmove',e=>{if(!dr||e.touches.length!==1)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(hz===null){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;hz=Math.abs(dx)>=Math.abs(dy);if(!hz){dr=false;p.classList.remove('dragging');return}mv=true;p.classList.add('stretching')}if(hz){if(e.cancelable)e.preventDefault();const r=si*st+dx,mx=st*3;lp=r<0?r*.22:(r>mx?mx+(r-mx)*.22:r);p.style.transform=`translateX(${lp}px)`}},{passive:false});
+  n.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;st=(n.clientWidth-14)/4;dr=true;hz=null;mv=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY;si=Math.max(0,it.findIndex(el=>el.classList.contains('active')));lp=si*st;p.classList.add('dragging');p.style.left=`calc(7px + ${lp}px)`},{passive:true});
+  n.addEventListener('touchmove',e=>{if(!dr||e.touches.length!==1)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(hz===null){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;hz=Math.abs(dx)>=Math.abs(dy);if(!hz){dr=false;p.classList.remove('dragging');return}mv=true;p.classList.add('stretching')}if(hz){if(e.cancelable)e.preventDefault();const r=si*st+dx,mx=st*3;lp=r<0?r*.22:(r>mx?mx+(r-mx)*.22:r);p.style.left=`calc(7px + ${lp}px)`}},{passive:false});
   n.addEventListener('touchend',()=>{if(!dr)return;dr=false;p.classList.remove('dragging','stretching');if(!mv){nkNavSyncActive(VIEWS[si],true);return}const t=Math.max(0,Math.min(3,Math.round(lp/st)));if(t!==si){suppressNavClick=true;switchView(VIEWS[t]);setTimeout(()=>suppressNavClick=false,320)}else nkNavSyncActive(VIEWS[si],true)},{passive:true});
   n.addEventListener('click',e=>{if(suppressNavClick){e.preventDefault();e.stopPropagation()}},true);
   window.addEventListener('resize',()=>nkNavSetBlob(VIEWS.indexOf(currentView),false));
@@ -1695,7 +1733,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.8.5';
+const NK_VERSION='12.8.10';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
