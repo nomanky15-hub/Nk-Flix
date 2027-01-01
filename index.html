@@ -1176,6 +1176,12 @@ body.style-matte .bottom-nav{
 .bottom-nav .nav-item{position:relative;z-index:2}
 .nav-blob-lens{background:linear-gradient(135deg,var(--accent-1),var(--accent-2))!important;opacity:.92}
 .bottom-nav .nav-item.active .ic,.bottom-nav .nav-item.active .nav-lbl{color:#fff!important;opacity:1!important}
+
+/* v13.8 hang-free animation (Chief) */
+.nav-blob-pos,.nav-blob-lens,.bottom-nav .nav-item .ic{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav-blob-lens{box-shadow:none!important;will-change:transform;transform:translateZ(0)}
+.nav-blob-pos.stretching .nav-blob-lens{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:scaleX(1.12) scaleY(.96) translateZ(0)!important}
+.bottom-nav{will-change:auto}
 </style>
 </head>
 <body>
@@ -1297,7 +1303,7 @@ body.style-matte .bottom-nav{
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v13.7</span>
+    <span class="settings-ver-pill">v13.8</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1374,7 +1380,7 @@ body.style-matte .bottom-nav{
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v13.7 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v13.8 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1913,7 +1919,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='13.7';
+const NK_VERSION='13.8';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
