@@ -842,6 +842,39 @@ input[type=range]{accent-color:var(--accent-1)}
 .custom-val{border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:2px 7px;background:rgba(255,255,255,.06)}
 .nk-row em{font-weight:700}
 .section-head h2,.content-wrap h2{text-shadow:0 2px 18px rgba(0,150,255,.35)}
+
+/* ===== NK Flix v12.2 — Screenshot jaisa design (7 points, approved 1 Jan 2027) ===== */
+.nk-logo-wrap{display:flex;flex-direction:column;gap:3px;margin-right:2px}
+.nk-logo{font-family:Syne,sans-serif;font-weight:800;font-size:24px;letter-spacing:.2px;line-height:1;
+  background:linear-gradient(92deg,#7dd7ff,#3b82f6 45%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(59,130,246,.55))}
+.nk-logo span{background:linear-gradient(92deg,#fff,#cfe8ff);-webkit-background-clip:text;background-clip:text}
+.nk-sites-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:#cfe8ff;
+  padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);width:max-content}
+.src-meta{transform:scale(.92);transform-origin:left center;opacity:.96}
+.hero-stage{height:348px;max-width:440px;margin-bottom:10px}
+.hero-slide-card{width:228px;height:330px;margin-left:-114px;border-radius:30px}
+.hero-title{font-size:31px;font-weight:800;text-shadow:0 4px 26px rgba(0,0,0,.8)}
+.hero-pill{padding:7px 16px;border-radius:999px;font-weight:700;border:1px solid rgba(255,255,255,.34);
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-watch{height:60px;border-radius:999px;font-size:17px;font-weight:800;padding:0 34px}
+.hero-save-btn{width:60px;height:60px;border-radius:20px}
+.card-img-wrap{border-radius:18px}
+.card-title{font-weight:700}
+#list-continue .card-img-wrap{position:relative}
+#list-continue .card-img-wrap::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:5px;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent-1) 62%,rgba(255,255,255,.28) 62%);box-shadow:0 0 12px rgba(var(--accent-rgb),.8)}
+#list-continue .card:nth-child(2) .card-img-wrap::after{background:linear-gradient(90deg,var(--accent-1) 38%,rgba(255,255,255,.28) 38%)}
+#list-continue .card:nth-child(3) .card-img-wrap::after{background:linear-gradient(90deg,var(--accent-1) 80%,rgba(255,255,255,.28) 80%)}
+.settings-hero-card{border-radius:26px;padding:20px 18px}
+.settings-app-icon{width:66px;height:66px;border-radius:50%;font-size:24px;
+  box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 34px rgba(var(--accent-rgb),.75),inset 0 2px 0 rgba(255,255,255,.6)}
+.theme-swatch{border-radius:20px;border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px rgba(0,0,0,.4)}
+.theme-dot{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 6px 16px rgba(0,0,0,.5)}
+.bottom-nav{height:76px;border-radius:999px}
+.nav-item{font-size:12px;font-weight:700}
+.nav-item.active{transform:scale(1.06)}
 </style>
 </head>
 <body>
@@ -858,6 +891,7 @@ input[type=range]{accent-color:var(--accent-1)}
 
 <header class="header" id="app-header">
   <div class="icon-btn tap" onclick="openDrawer()"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M4 7h16M4 12h12M4 17h16"/></svg></div>
+  <div class="nk-logo-wrap"><div class="nk-logo">NK <span>Flix</span></div><div class="nk-sites-pill"><span class="src-dot"></span>18/18 Sites Working</div></div>
   <div class="src-meta" id="src-meta" onclick="openDrawer()">
     <div class="src-title-row"><div class="src-title" id="header-title">Source 01</div><svg class="ic src-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="src-domain"><span class="src-dot"></span><span id="header-domain">movielinkbd.cx</span></div>
@@ -908,7 +942,7 @@ input[type=range]{accent-color:var(--accent-1)}
   <div class="home-genre-bar" id="home-genre-bar"></div>
   <div class="content-wrap">
     <div id="recent-viewed-wrap" style="display:none">
-      <div class="section-header"><h2><span class="sec-accent"></span>Continue</h2><button class="see-all-btn tap" onclick="clearRecentlyViewed()">Clear</button></div>
+      <div class="section-header"><h2><span class="sec-accent"></span>Continue Watching</h2><button class="see-all-btn tap" onclick="clearRecentlyViewed()">Clear</button></div>
       <div class="scroll-row" id="list-continue"></div>
     </div>
     <div class="section-header"><h2><span class="sec-accent"></span>Recent <span class="auto-chip"><span class="live-dot"></span>Auto</span></h2><button class="see-all-btn tap" onclick="openSeeAll('recent')">See all <svg class="ic ic-xs" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>
@@ -962,7 +996,7 @@ input[type=range]{accent-color:var(--accent-1)}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.1</span>
+    <span class="settings-ver-pill">v12.2</span>
   </div>
   <div class="panel-card open">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1039,7 +1073,7 @@ input[type=range]{accent-color:var(--accent-1)}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v2.1.0 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.2 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1514,7 +1548,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='2.1.0';
+const NK_VERSION='12.2';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
