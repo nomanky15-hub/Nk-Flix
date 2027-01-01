@@ -1158,6 +1158,13 @@ body.style-matte .bottom-nav{
 .bottom-nav .nav-item .nav-lbl{transition:transform .42s cubic-bezier(.25,1,.35,1),opacity .3s}
 .bottom-nav .nav-item.active .nav-lbl{transform:translateY(-1px)}
 .bottom-nav .nav-item:active .nav-lbl{transform:scale(.94);transition:transform .12s ease}
+
+/* v13.5 photo jaisa liquid glass lens layer (Chief) */
+.nav-blob-pos{z-index:6!important;overflow:visible!important}
+.nav-blob-lens{inset:-7px -5px!important;border-radius:34px!important;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(var(--accent-rgb),.14))!important;border:1.5px solid rgba(255,255,255,.5)!important;backdrop-filter:blur(3px) saturate(1.7) brightness(1.12);-webkit-backdrop-filter:blur(3px) saturate(1.7) brightness(1.12);box-shadow:inset 2px 2px 6px rgba(120,200,255,.45),inset -2px -2px 6px rgba(255,120,200,.4),inset 0 1px 0 rgba(255,255,255,.75),0 10px 26px rgba(0,0,0,.45)!important}
+.nav-blob-lens::after{content:''!important;display:block!important;position:absolute;top:3px;left:14px;right:14px;height:38%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent)}
+.nav-blob-pos.stretching .nav-blob-lens{transform:scaleX(1.16) scaleY(.94)!important}
+.bottom-nav{overflow:visible!important}
 </style>
 </head>
 <body>
@@ -1279,7 +1286,7 @@ body.style-matte .bottom-nav{
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v13.4</span>
+    <span class="settings-ver-pill">v13.5</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1356,7 +1363,7 @@ body.style-matte .bottom-nav{
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v13.4 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v13.5 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1895,7 +1902,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='13.4';
+const NK_VERSION='13.5';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
