@@ -1095,7 +1095,7 @@ body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgb
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v15.4</span>
+    <span class="settings-ver-pill">v15.5</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1172,7 +1172,7 @@ body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgb
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v15.4 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v15.5 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1447,7 +1447,7 @@ function renderProviders(){
     return`<div class="nk-row"><span class="prov-dot ${st==='ok'?'ok':(st==='bad'?'bad':'wait')}"></span><b class="${st==='bad'?'bad':''}">${esc(s.label||s.name)}</b><em>${st==='bad'?'This is not working':(st==='wait'?'Checking...':'Working')}</em></div>`;
   }).join('');
 }
-function selectProvider(i){activeSite=sites[i]||sites[0];localStorage.setItem('site_idx',i);$('header-title').innerText=activeSite.name;$('header-domain').innerText=getCleanDomain(activeSite.base);$('setting-active-feed').innerText=`${activeSite.name} (${activeSite.label})`;activeHomeGenre='all';renderHomeGenreBar();closeDrawer();renderProviders();renderSkeletonRows();loadHomeData(activeSite.cat||'trending',true,false);showToast(`Switched to ${activeSite.label}`)}
+function selectProvider(i){const prev=activeSite;activeSite=sites[i]||sites[0];localStorage.setItem('site_idx',i);syncActiveHeader();activeHomeGenre='all';renderHomeGenreBar();closeDrawer();if(prev&&prev.label===activeSite.label){showToast(`Switched to ${activeSite.label}`);return}const ck=`${activeSite.label}_${activeSite.cat||'trending'}_all`;if(!homeCache[ck]&&!(lsGet('nk_home_cache_v1',{})||{})[ck])renderSkeletonRows();loadHomeData(activeSite.cat||'trending',false,false);showToast(`Switched to ${activeSite.label}`)}
 
 function nkPushOverlay(){try{if(!(history.state&&history.state.nkOverlay))history.pushState({nkOverlay:true},'')}catch(e){}}
 function nkDropOverlay(){if(nkBackNav||$('details-view').classList.contains('open')||$('seeall-view').classList.contains('open')||$('drawer').classList.contains('open'))return;try{if(history.state&&history.state.nkOverlay){nkBackNav=true;history.back();setTimeout(()=>nkBackNav=false,400)}}catch(e){}}
@@ -1495,30 +1495,31 @@ async function loadHomeData(cat,force=false,silent=false){
   const k=`${activeSite.label}_${cat}_${activeHomeGenre}`;
   let cached=homeCache[k];
   if(!cached){const pc=lsGet('nk_home_cache_v1',{});if(pc&&pc[k]&&pc[k].d){cached=pc[k];homeCache[k]=cached}}
+  let shownCache=false;
   if(cached&&cached.d&&cached.d[0]&&cached.d[0].length){
     const cs=nkSig(cached.d);
     if(cs!==nkHomeSig){renderHomeUI(...cached.d);nkHomeSig=cs}
+    shownCache=true;
     if(!force&&Date.now()-cached.ts<120000)return;
   }
   const seq=++nkHomeSeq;
   try{
     const u=getEndpoints(activeSite),fb=`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}`,safe=p=>p.catch(()=>[]);
-    const[lR,lM,lS,lMF,lSN,lSE]=await Promise.all([
-      safe(fetchList(u.recent,fb,activeSite.name)),
-      safe(fetchList(u.movies,fb,activeSite.name)),
-      safe(fetchList(u.series,fb,activeSite.name)),
-      safe(fetchList(nkFreshUrl(u.movies,'movie'),'',activeSite.name)),
-      safe(fetchList(nkFreshUrl(u.series,'tvNew'),'',activeSite.name)),
-      safe(fetchList(nkFreshUrl(u.series,'tvEp'),'',activeSite.name))
-    ]);
+    const pBase=[safe(fetchList(u.recent,fb,activeSite.name)),safe(fetchList(u.movies,fb,activeSite.name)),safe(fetchList(u.series,fb,activeSite.name))];
+    const pFresh=[safe(fetchList(nkFreshUrl(u.movies,'movie'),'',activeSite.name)),safe(fetchList(nkFreshUrl(u.series,'tvNew'),'',activeSite.name)),safe(fetchList(nkFreshUrl(u.series,'tvEp'),'',activeSite.name))];
+    const[lR,lM,lS]=await Promise.all(pBase);
+    if(seq!==nkHomeSeq)return;
+    if(!silent&&!shownCache&&(lR.length||lM.length||lS.length)){
+      const d0=[nkRecentList([],lR),lM.slice(0,14),lS.slice(0,14)];
+      if(d0[0].length){const s0=nkSig(d0);if(s0!==nkHomeSig){renderHomeUI(...d0);nkHomeSig=s0}}
+    }
+    const[lMF,lSN,lSE]=await Promise.all(pFresh);
     if(!lR.length&&!lM.length&&!lMF.length)throw new Error('empty');
     lMF.forEach(it=>{it.rdate=it.date});lSN.forEach(it=>{it.rdate=it.date});
     lSE.forEach(it=>{it.isNew=true;it.rdate=nkEpDateCache[it.id]||nkDateStr(7)});
-    await Promise.all(lSE.slice(0,12).filter(it=>it.id&&!nkEpDateCache[it.id]).map(async it=>{try{const dd=await(await fetch(`${TMDB_BASE}/tv/${it.id}?api_key=${TMDB_API_KEY}`)).json(),today=getTodayStr(),last=dd.last_episode_to_air?.air_date||dd.last_air_date||'',next=dd.next_episode_to_air?.air_date||'';it.rdate=(last&&last>=nkDateStr(14)&&last<=today)?last:((next&&next>today&&next<=nkDateStr(-7))?today:nkDateStr(7));nkEpDateCache[it.id]=it.rdate}catch(e){}}));
-    const freshRecent=[...lMF,...lSN,...lSE].filter(x=>x.rdate||x.date);
-    const d=[nkRecentList(freshRecent,lR),nkMerge(lMF,lM,8),nkMerge([...lSE,...lSN],lS,10)];
-    homeCache[k]={ts:Date.now(),d};nkLastHomeFetch=Date.now();
-    try{const pc=lsGet('nk_home_cache_v1',{});pc[k]=homeCache[k];const ks=Object.keys(pc);while(ks.length>6)delete pc[ks.shift()];lsSet('nk_home_cache_v1',pc)}catch(e){}
+    const build=()=>{const freshRecent=[...lMF,...lSN,...lSE].filter(x=>x.rdate||x.date);return[nkRecentList(freshRecent,lR),nkMerge(lMF,lM,8),nkMerge([...lSE,...lSN],lS,10)]};
+    const save=d=>{homeCache[k]={ts:Date.now(),d};nkLastHomeFetch=Date.now();try{const pc=lsGet('nk_home_cache_v1',{});pc[k]=homeCache[k];const ks=Object.keys(pc);while(ks.length>20)delete pc[ks.shift()];lsSet('nk_home_cache_v1',pc)}catch(e){}};
+    const d=build();save(d);
     if(seq===nkHomeSeq){
       const s2=nkSig(d);
       if(s2!==nkHomeSig){
@@ -1528,6 +1529,8 @@ async function loadHomeData(cat,force=false,silent=false){
       }
       $('setting-last-updated').innerText=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
     }
+    const needEp=lSE.slice(0,12).filter(it=>it.id&&!nkEpDateCache[it.id]);
+    if(needEp.length)Promise.all(needEp.map(async it=>{try{const dd=await(await fetch(`${TMDB_BASE}/tv/${it.id}?api_key=${TMDB_API_KEY}`)).json(),today=getTodayStr(),last=dd.last_episode_to_air?.air_date||dd.last_air_date||'',next=dd.next_episode_to_air?.air_date||'';it.rdate=(last&&last>=nkDateStr(14)&&last<=today)?last:((next&&next>today&&next<=nkDateStr(-7))?today:nkDateStr(7));nkEpDateCache[it.id]=it.rdate}catch(e){}})).then(()=>{if(seq!==nkHomeSeq)return;const d2=build(),s3=nkSig(d2);save(d2);if(s3!==nkHomeSig&&!nkHeroDragging){renderHomeUI(...d2);nkHomeSig=s3}});
   }catch(e){if(!silent&&!cached)showToast('Network slow — retrying')}
 }
 function manualRefreshHome(){showToast('Refreshing...');loadHomeData(activeSite.cat||'trending',true,false).then(()=>showToast('Updated Live'))}
@@ -1711,7 +1714,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='15.4';
+const NK_VERSION='15.5';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
