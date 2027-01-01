@@ -972,85 +972,6 @@ img{content-visibility:visible}
 .det-back{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,18,32,.88)}
 .det-backdrop{filter:none;opacity:.55}
 .details-view .card{contain:none}
-
-/* v12.8.7 — Header Source LEFT lock + bottom nav extra gole fix.
-   Root cause 1: v12.3 layer ka align-items:center .src-meta par reh gaya tha.
-   v12.4 me display:block se wo chhup gaya, lekin top-search band karne par JS
-   inline display:flex lagata tha -> column flex + align center = Source beech
-   me chala jata tha. Ab Source har style/preset me menu ke paas LEFT hi
-   rahega, domain pill uske neeche, search right, header me logo nahi. */
-header.header{flex-wrap:nowrap;justify-content:flex-start;text-align:left}
-header.header .nk-logo-wrap{display:none!important}
-header.header>.icon-btn:first-child{order:0;flex-shrink:0}
-header.header .src-meta{order:1;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:2px;transform:none;opacity:1;margin:0}
-header.header .src-title-row{justify-content:flex-start;width:auto;max-width:100%}
-header.header .src-domain{align-self:flex-start;margin-top:5px}
-header.header #top-search-wrap{order:2}
-header.header #top-search-toggle-btn{order:3;margin-left:0;flex-shrink:0}
-/* Root cause 2: bottom-nav par backdrop-filter blur + 999px radius + transform
-   Android Chrome me kone par khali gole/square artifacts bana raha tha jo
-   Home/Settings ko dhak rahe the. Ab solid background, blur nahi, clip lock —
-   nav saaf dikhega, asli 4 buttons waise hi rahenge. */
-.bottom-nav{overflow:hidden;isolation:isolate;clip-path:inset(0 round 999px);backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,rgba(24,44,82,.97),rgba(8,16,34,.98))}
-.bottom-nav::before,.bottom-nav::after,.bottom-nav .nav-item::before,.bottom-nav .nav-item::after{content:none!important;display:none!important}
-.bottom-nav .nav-blob-pos{top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/4);z-index:1;pointer-events:none}
-.bottom-nav .nav-blob-lens{inset:0;border-radius:999px}
-.bottom-nav .nav-item{z-index:2}
-
-/* v12.8.8 — Bottom nav extra gole, dusri baar pakka fix.
-   Audit: nav DOM me sirf blob + 4 item hain, koi extra element/pseudo nahi;
-   gole nav ke bottom edge se neeche nikle the, matlab nav ke andar ka element
-   ho hi nahi sakta (overflow:hidden) — purane blur+radius+transform ka
-   Android Chrome compositing artifact tha, aur v12.8.7 ke turant baad check
-   karne par HTTP cache se purana version chal raha tha.
-   Ab: clip-path hataya (khud artifact bana sakta hai), blur har preset me
-   !important band, contain:paint se blob ki glow/shadow nav ke andar clip,
-   blob outer glow chhoti, nav-item background/filter saaf. Saath me JS me
-   auto version-check hai taaki naya update cache me atke nahi. */
-.bottom-nav{clip-path:none!important;contain:paint;overflow:hidden!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.bottom-nav .nav-item{background:transparent!important;filter:none}
-.bottom-nav .nav-blob-lens{overflow:hidden;box-shadow:inset 0 2px 5px rgba(255,255,255,.78),inset 0 -10px 16px rgba(var(--accent-rgb),.42),inset 9px 0 16px rgba(255,255,255,.20),inset -9px 0 16px rgba(255,255,255,.12)}
-
-/* v12.8.9 — Bottom nav gole TEESRI baar: nav bilkul PLAIN.
-   Live GitHub Pages v12.8.8 hi serve kar raha tha, cache wajah nahi thi.
-   Bachi hui fancy cheezein hi shak ke ghere me thi: nav ka
-   transform:translateX(-50%) centering (sub-pixel compositing), 999px
-   radius, badi outer shadow/glow (0 24px 54px + accent glow), blob lens
-   ke radial gradients + inset glow, stretching scale, item/icon scale,
-   contain:paint. Android Chrome in layers ko kone par rounded-square
-   gole ki tarah paint kar raha tha (left orange = blob/accent rang,
-   right navy = nav rang).
-   Ab: koi transform nahi (left/right + margin auto centering, blob
-   left se slide hoga JS se), koi shadow/glow/filter/backdrop nahi,
-   solid background, normal 28px radius, blob plain accent pill.
-   Buttons/layout bilkul same: Home/Search/Saved/Settings wahi jagah. */
-.bottom-nav,body.style-matte .bottom-nav,body.style-cyber .bottom-nav{
-  left:12px!important;right:12px!important;width:auto!important;
-  margin-left:auto!important;margin-right:auto!important;
-  transform:none!important;filter:none!important;
-  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-  background:#0a1626!important;
-  border:1px solid rgba(255,255,255,.16)!important;
-  border-radius:28px!important;
-  box-shadow:none!important;
-  overflow:hidden!important;isolation:isolate;
-  contain:none!important;clip-path:none!important;will-change:auto!important;
-}
-.bottom-nav .nav-blob-pos{transform:none!important;transition:left .44s cubic-bezier(.22,1,.36,1)!important}
-.bottom-nav .nav-blob-pos.dragging{transition:none!important}
-.bottom-nav .nav-blob-lens{
-  background:linear-gradient(135deg,var(--accent-1),var(--accent-2))!important;
-  border:none!important;border-radius:22px!important;
-  box-shadow:none!important;transform:none!important;filter:none!important;
-  transition:none!important;overflow:hidden;
-}
-.bottom-nav .nav-blob-lens::after{content:none!important;display:none!important}
-.bottom-nav .nav-blob-pos.stretching .nav-blob-lens{transform:none!important}
-.bottom-nav .nav-item,.bottom-nav .nav-item.active,
-.bottom-nav .nav-item .ic,.bottom-nav .nav-item.active .ic{
-  transform:none!important;filter:none!important;text-shadow:none!important;
-}
-.back-top-btn{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -1172,7 +1093,7 @@ header.header #top-search-toggle-btn{order:3;margin-left:0;flex-shrink:0}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.8.9</span>
+    <span class="settings-ver-pill">v12.8.6</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1249,7 +1170,7 @@ header.header #top-search-toggle-btn{order:3;margin-left:0;flex-shrink:0}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.9 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.6 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1755,7 +1676,7 @@ function handleSearchInput(){const q=$('search-input').value.trim();$('search-cl
 async function fetchLiveTmdbSuggest(q){const sq=++liveSearchSeq;try{const d=await(await fetch(`${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`)).json();if(sq!==liveSearchSeq)return;const l=(d.results||[]).filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).slice(0,10).map(x=>normalizeItem(x,activeSite.name));if(!l.length){$('tmdb-suggest-wrap').classList.remove('show');lastTopMatch=null;return}registerItems(l);lastTopMatch=l[0];tmdbQueryCache.set(q.toLowerCase(),l[0]);$('tmdb-suggest-row').innerHTML=l.map(m=>`<div class="sug-card tap" data-open-title="${esc(m.title)}"><div class="sug-img"><img src="${m.img}" alt="${esc(m.title)}" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div><div class="t">${esc(m.title)}</div><span>${m.year} · ★${m.rating}</span></div>`).join('');$('tmdb-suggest-wrap').classList.add('show')}catch(e){}}
 function clearGlobalSearch(){$('search-input').value='';handleSearchInput();$('search-input').focus()}
 function copyText(s){s=String(s||'');if(!s)return;try{const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}catch(e){}navigator.clipboard?.writeText(s).catch(()=>{})}
-function toggleTopSearch(){const on=$('top-search-wrap').classList.toggle('active');$('src-meta').style.display=on?'none':'';$('top-search-toggle-btn').classList.toggle('active',on);if(on){$('top-search-input').placeholder=`Search on ${activeSite.label}...`;$('top-search-input').focus()}else $('top-search-clear').style.display='none'}
+function toggleTopSearch(){const on=$('top-search-wrap').classList.toggle('active');$('src-meta').style.display=on?'none':'flex';$('top-search-toggle-btn').classList.toggle('active',on);if(on){$('top-search-input').placeholder=`Search on ${activeSite.label}...`;$('top-search-input').focus()}else $('top-search-clear').style.display='none'}
 function handleTopSearchInput(){$('top-search-clear').style.display=$('top-search-input').value?'flex':'none'}
 function clearTopSearch(){$('top-search-input').value='';$('top-search-clear').style.display='none';$('top-search-input').focus()}
 function executeTopSingleSiteSearch(){const q=$('top-search-input').value.trim();if(!q)return;saveSearchHistory(q);openSiteForQueryOrItem(activeSite,q,null)}
@@ -1784,13 +1705,13 @@ document.addEventListener('click',e=>{
   const oc=e.target.closest('[data-open-title]');if(oc&&!suppressCardClick)openDetailsByTitle(oc.dataset.openTitle);
 });
 
-function nkNavSetBlob(i,anim=true){const n=$('bottom-nav'),p=$('nav-blob-pos');if(!n||!p)return;const s=(n.clientWidth-14)/4;p.classList.toggle('dragging',!anim);p.style.left=`${7+Math.max(0,Math.min(3,i))*s}px`;void p.offsetWidth;if(anim)p.classList.remove('dragging')}
+function nkNavSetBlob(i,anim=true){const n=$('bottom-nav'),p=$('nav-blob-pos');if(!n||!p)return;const s=(n.clientWidth-14)/4;p.classList.toggle('dragging',!anim);p.style.transform=`translateX(${Math.max(0,Math.min(3,i))*s}px)`;void p.offsetWidth;if(anim)p.classList.remove('dragging')}
 function nkNavSyncActive(v,a=true){const it=[...document.querySelectorAll('.nav-item')],i=Math.max(0,it.findIndex(el=>el.id==='nav-'+v));it.forEach((el,x)=>el.classList.toggle('active',x===i));nkNavSetBlob(i,a)}
 function initBottomNavSwipe(){
   const n=$('bottom-nav'),p=$('nav-blob-pos'),it=[...n.querySelectorAll('.nav-item')];
   let dr=false,hz=null,mv=false,sx=0,sy=0,si=0,st=0,lp=0;
-  n.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;st=(n.clientWidth-14)/4;dr=true;hz=null;mv=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY;si=Math.max(0,it.findIndex(el=>el.classList.contains('active')));lp=si*st;p.classList.add('dragging');p.style.left=`${7+lp}px`},{passive:true});
-  n.addEventListener('touchmove',e=>{if(!dr||e.touches.length!==1)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(hz===null){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;hz=Math.abs(dx)>=Math.abs(dy);if(!hz){dr=false;p.classList.remove('dragging');return}mv=true;p.classList.add('stretching')}if(hz){if(e.cancelable)e.preventDefault();const r=si*st+dx,mx=st*3;lp=r<0?r*.22:(r>mx?mx+(r-mx)*.22:r);p.style.left=`${7+lp}px`}},{passive:false});
+  n.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;st=(n.clientWidth-14)/4;dr=true;hz=null;mv=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY;si=Math.max(0,it.findIndex(el=>el.classList.contains('active')));lp=si*st;p.classList.add('dragging');p.style.transform=`translateX(${lp}px)`},{passive:true});
+  n.addEventListener('touchmove',e=>{if(!dr||e.touches.length!==1)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(hz===null){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;hz=Math.abs(dx)>=Math.abs(dy);if(!hz){dr=false;p.classList.remove('dragging');return}mv=true;p.classList.add('stretching')}if(hz){if(e.cancelable)e.preventDefault();const r=si*st+dx,mx=st*3;lp=r<0?r*.22:(r>mx?mx+(r-mx)*.22:r);p.style.transform=`translateX(${lp}px)`}},{passive:false});
   n.addEventListener('touchend',()=>{if(!dr)return;dr=false;p.classList.remove('dragging','stretching');if(!mv){nkNavSyncActive(VIEWS[si],true);return}const t=Math.max(0,Math.min(3,Math.round(lp/st)));if(t!==si){suppressNavClick=true;switchView(VIEWS[t]);setTimeout(()=>suppressNavClick=false,320)}else nkNavSyncActive(VIEWS[si],true)},{passive:true});
   n.addEventListener('click',e=>{if(suppressNavClick){e.preventDefault();e.stopPropagation()}},true);
   window.addEventListener('resize',()=>nkNavSetBlob(VIEWS.indexOf(currentView),false));
@@ -1806,7 +1727,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.8.9';
+const NK_VERSION='12.8.6';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
@@ -1825,7 +1746,7 @@ const NK_VERSION='12.8.9';
   // PWA: service worker register + naya update notice
   if('serviceWorker' in navigator){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js').then(reg=>{try{reg.update()}catch(e){}
+      navigator.serviceWorker.register('sw.js').then(reg=>{
         if(reg.waiting&&navigator.serviceWorker.controller)showToast('Naya update available hai — app dobara kholo');
         reg.addEventListener('updatefound',()=>{
           const nw=reg.installing;if(!nw)return;
@@ -1836,19 +1757,6 @@ const NK_VERSION='12.8.9';
       }).catch(()=>{});
     });
   }
-  // v12.8.8: auto version-check — GitHub Pages ka HTTP cache purana version
-  // 10 minute tak de sakta hai, isliye fresh copy se version mila kar naya
-  // version mile toh ek baar khud reload (session guard, loop nahi hoga).
-  window.addEventListener('load',()=>{
-    setTimeout(()=>{
-      fetch('index.html?nkcheck='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
-        const m=t.match(/NK_VERSION='([0-9.]+)'/);if(!m||m[1]===NK_VERSION)return;
-        const k='nk_reloaded_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
-        showToast('Naya update mil gaya — refresh ho raha hai');
-        setTimeout(()=>location.replace(location.pathname+'?v='+m[1]),700);
-      }).catch(()=>{});
-    },3000);
-  });
 })();
 </script>
 </body>
