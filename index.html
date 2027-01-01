@@ -895,6 +895,19 @@ input[type=range]{accent-color:var(--accent-1)}
 .src-domain{margin-top:5px}
 .page-view{padding-top:calc(74px + var(--safe-top))}
 .hero{padding-top:calc(92px + var(--safe-top))}
+
+/* v12.5 — Hanging fix: phone par smooth performance, look waisa hi */
+.card,.seeall-card{contain:layout paint style;content-visibility:auto;contain-intrinsic-size:140px 230px}
+.scroll-row{contain:layout style;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.panel-card,.det-card{backdrop-filter:blur(12px) saturate(170%);-webkit-backdrop-filter:blur(12px) saturate(170%)}
+.bottom-nav{backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%)}
+.hg-chip,.card-save-btn,.quality-badge,.card-rating,.hero-pill{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.liquid-bg::before{animation-duration:44s;transform:translateZ(0)}
+.grain-overlay{opacity:.028}
+.hero-glow{filter:blur(28px)}
+img{content-visibility:auto}
+html{scroll-behavior:auto}
+@media (prefers-reduced-motion:reduce){.liquid-bg::before{animation:none}}
 </style>
 </head>
 <body>
@@ -1016,7 +1029,7 @@ input[type=range]{accent-color:var(--accent-1)}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.4</span>
+    <span class="settings-ver-pill">v12.5</span>
   </div>
   <div class="panel-card open">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1093,7 +1106,7 @@ input[type=range]{accent-color:var(--accent-1)}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.4 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.5 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1568,7 +1581,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.4';
+const NK_VERSION='12.5';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
