@@ -996,31 +996,53 @@ body.style-bento .bottom-nav,body.nav-compact .bottom-nav{
 .nav-item .ic,.nav-item.active .ic{transform:none!important;transition:none}
 .back-top-btn{box-shadow:none!important}
 .new-badge{position:absolute;top:42px;left:8px;z-index:5;height:19px;padding:0 7px;border-radius:7px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:1px solid rgba(255,255,255,.55);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.6px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(var(--accent-rgb),.55)}
-/* v12.8.11 — Nav gole pakka fix (Chief approved: look zyada na badle, problem fix ho).
-   Blob layer hi hata diya, active button par seedha accent pill hai.
-   Nav floating pill ki jagah neeche chipka full-width bar hai — neeche ke
-   kone hi nahi bache jahan gole aate the. Rang/buttons/size wahi hain.
-   Har preset (glass/matte/cyber/bento/compact) mein lock hai. */
+/* v12.8.12 — Floating pill WAPAS (Chief ka order) + gole ki asli wajah fix.
+   Gole nav ke kone nahi the: band See-all view screen ke neeche transform se
+   chhupa tha, lekin uske do glass button (back + random, 42px, radius 16,
+   backdrop-blur) ki blur layer Android Chrome mein bottom corners par ghost
+   rounded-square bankar paint ho rahi thi — andar ka rang neeche wale nav ka
+   blurred rang tha (left orange, right navy), isiliye nav plain/full-width
+   karne par bhi gole rahe. Fix: band views (See-all/Details/Drawer/overlay/
+   toast/back-top) ab visibility:hidden hain, taaki unki koi layer paint hi
+   na ho; khulne par animation pehle jaisa hi chalega.
+   Nav floating pill wapas hai: left/right 12px, bottom 12px, pill radius,
+   solid dark-blue, koi blur/shadow/transform nahi, active pill seedha button
+   par (blob layer nahi). Har preset mein lock hai. */
 .bottom-nav,body.style-matte .bottom-nav,body.style-cyber .bottom-nav,
 body.style-bento .bottom-nav,body.nav-compact .bottom-nav{
-  left:0!important;right:0!important;bottom:0!important;width:100%!important;
-  max-width:none!important;margin:0!important;
-  height:calc(76px + var(--safe-bot))!important;
-  padding:7px 12px calc(7px + var(--safe-bot))!important;
-  border-radius:24px 24px 0 0!important;
-  border-left:none!important;border-right:none!important;border-bottom:none!important;
-  border-top:1px solid rgba(190,230,255,.42)!important;
+  left:12px!important;right:12px!important;bottom:calc(12px + var(--safe-bot))!important;
+  width:auto!important;max-width:460px!important;
+  margin-left:auto!important;margin-right:auto!important;
+  height:76px!important;padding:7px!important;
+  border-radius:38px!important;
+  border:1px solid rgba(190,230,255,.42)!important;
   background:linear-gradient(160deg,#182c52,#081022)!important;
   transform:none!important;filter:none!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   box-shadow:none!important;clip-path:none!important;contain:none!important;
   overflow:hidden!important;will-change:auto!important}
-body.nav-compact .bottom-nav{height:calc(58px + var(--safe-bot))!important}
+body.nav-compact .bottom-nav{height:58px!important}
 .nav-blob-pos{display:none!important}
 .nav-item{margin:0 3px;-webkit-tap-highlight-color:transparent;background:transparent}
 .nav-item.active{background:linear-gradient(135deg,var(--accent-1),var(--accent-2))!important;
   border-radius:26px;color:#fff!important}
 .back-top-btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+/* Band views ki koi layer paint na ho (ghost gole fix) */
+.seeall-view{visibility:hidden;transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s .36s}
+.seeall-view.open{visibility:visible;transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s}
+.details-view{visibility:hidden;transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s .36s}
+.details-view.open{visibility:visible;transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s}
+.drawer{visibility:hidden;transition:transform .34s cubic-bezier(.22,1,.36,1),visibility 0s .34s}
+.drawer.open{visibility:visible;transition:transform .34s cubic-bezier(.22,1,.36,1),visibility 0s}
+.overlay{visibility:hidden;transition:opacity .28s,visibility 0s .28s}
+.overlay.active{visibility:visible;transition:opacity .28s,visibility 0s}
+.liquid-toast{visibility:hidden;transition:.25s cubic-bezier(.22,1.3,.36,1),visibility 0s .25s}
+.liquid-toast.show{visibility:visible;transition:.25s cubic-bezier(.22,1.3,.36,1),visibility 0s}
+.back-top-btn{visibility:hidden;transition:.26s,visibility 0s .26s}
+.back-top-btn.show{visibility:visible;transition:.26s,visibility 0s}
+.seeall-view:not(.open) .seeall-back,.seeall-view:not(.open) .seeall-rand,
+.details-view:not(.open) .det-back,.drawer:not(.open) *{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 </head>
 <body>
@@ -1142,7 +1164,7 @@ body.nav-compact .bottom-nav{height:calc(58px + var(--safe-bot))!important}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.8.11</span>
+    <span class="settings-ver-pill">v12.8.12</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1219,7 +1241,7 @@ body.nav-compact .bottom-nav{height:calc(58px + var(--safe-bot))!important}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.11 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.12 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1758,7 +1780,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.8.11';
+const NK_VERSION='12.8.12';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
