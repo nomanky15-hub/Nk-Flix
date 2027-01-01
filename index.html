@@ -1332,7 +1332,7 @@ body.style-matte .bottom-nav{
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v14.4</span>
+    <span class="settings-ver-pill">v14.5</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1409,7 +1409,7 @@ body.style-matte .bottom-nav{
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v14.4 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v14.5 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1926,14 +1926,14 @@ document.addEventListener('click',e=>{
   const oc=e.target.closest('[data-open-title]');if(oc&&!suppressCardClick)openDetailsByTitle(oc.dataset.openTitle);
 });
 
-function nkNavSetBlob(i,anim=true){const n=$('bottom-nav'),p=$('nav-blob-pos');if(!n||!p)return;const s=(n.clientWidth-14)/4;if(anim){p.classList.remove('dragging');p.classList.add('stretching');setTimeout(()=>p.classList.remove('stretching'),380);void p.offsetWidth;p.style.transform=`translateX(${Math.max(0,Math.min(3,i))*s}px)`}else{p.classList.add('dragging');p.style.transform=`translateX(${Math.max(0,Math.min(3,i))*s}px)`;void p.offsetWidth;p.classList.remove('dragging')}}
+function nkNavSetBlob(i,anim=true){const n=$('bottom-nav'),p=$('nav-blob-pos');if(!n||!p)return;const s=(n.clientWidth-14)/4;p.classList.toggle('dragging',!anim);p.style.transform=`translateX(${Math.max(0,Math.min(3,i))*s}px)`;void p.offsetWidth;if(anim)p.classList.remove('dragging')}
 function nkNavSyncActive(v,a=true){const it=[...document.querySelectorAll('.nav-item')],i=Math.max(0,it.findIndex(el=>el.id==='nav-'+v));it.forEach((el,x)=>el.classList.toggle('active',x===i));nkNavSetBlob(i,a)}
 function initBottomNavSwipe(){
   const n=$('bottom-nav'),p=$('nav-blob-pos'),it=[...n.querySelectorAll('.nav-item')];
   let dr=false,hz=null,mv=false,sx=0,sy=0,si=0,st=0,lp=0;
   n.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;st=(n.clientWidth-14)/4;dr=true;hz=null;mv=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY;si=Math.max(0,it.findIndex(el=>el.classList.contains('active')));lp=si*st;p.classList.add('dragging');p.style.transform=`translateX(${lp}px)`},{passive:true});
   n.addEventListener('touchmove',e=>{if(!dr||e.touches.length!==1)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(hz===null){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;hz=Math.abs(dx)>=Math.abs(dy);if(!hz){dr=false;p.classList.remove('dragging');return}mv=true;p.classList.add('stretching')}if(hz){if(e.cancelable)e.preventDefault();const r=si*st+dx,mx=st*3;lp=r<0?r*.22:(r>mx?mx+(r-mx)*.22:r);p.style.transform=`translateX(${lp}px)`}},{passive:false});
-  n.addEventListener('touchend',e=>{if(!dr)return;dr=false;p.classList.remove('dragging','stretching');if(!mv){const r=n.getBoundingClientRect(),x=e.changedTouches[0].clientX-r.left,t=Math.max(0,Math.min(3,Math.floor(x/(r.width/4))));suppressNavClick=true;setTimeout(()=>suppressNavClick=false,400);switchView(VIEWS[t]);return}const t=Math.max(0,Math.min(3,Math.round(lp/st)));if(t!==si){suppressNavClick=true;switchView(VIEWS[t]);setTimeout(()=>suppressNavClick=false,320)}else nkNavSyncActive(VIEWS[si],true)},{passive:true});
+  n.addEventListener('touchend',()=>{if(!dr)return;dr=false;p.classList.remove('dragging','stretching');if(!mv){nkNavSyncActive(VIEWS[si],true);return}const t=Math.max(0,Math.min(3,Math.round(lp/st)));if(t!==si){suppressNavClick=true;switchView(VIEWS[t]);setTimeout(()=>suppressNavClick=false,320)}else nkNavSyncActive(VIEWS[si],true)},{passive:true});
   n.addEventListener('click',e=>{if(suppressNavClick){e.preventDefault();e.stopPropagation()}},true);
   window.addEventListener('resize',()=>nkNavSetBlob(VIEWS.indexOf(currentView),false));
 }
@@ -1948,7 +1948,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='14.4';
+const NK_VERSION='14.5';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
