@@ -1095,7 +1095,7 @@ body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgb
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v15.5</span>
+    <span class="settings-ver-pill">v15.6</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1172,7 +1172,7 @@ body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgb
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v15.5 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v15.6 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1477,7 +1477,8 @@ let nkHomeSeq=0,nkHomeSig='',nkLastHomeFetch=0,nkLastTouch=0,nkAutoStarted=false
 document.addEventListener('touchstart',()=>{nkLastTouch=Date.now()},{passive:true});
 document.addEventListener('mousedown',()=>{nkLastTouch=Date.now()});
 function nkDateStr(daysAgo){const d=new Date(Date.now()-daysAgo*864e5);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function isNewItem(it){if(!it)return false;if(it.isNew)return true;if(!it.date)return false;const t=new Date(it.date+'T00:00:00').getTime();if(!t)return false;const age=Date.now()-t;return age>=-864e5&&age<=14*864e5}
+/* v15.6 — NEW badge sirf sach mein naye content par: release date ya verified naya-episode date pichhle 14 din mein ho. Date na mile toh badge nahi; purana isNew flag/fake rdate badge nahi dega. */
+function isNewItem(it){if(!it)return false;const chk=d=>{if(!d)return false;const t=new Date(d+'T00:00:00').getTime();if(!t)return false;const age=Date.now()-t;return age>=-864e5&&age<=14*864e5};return chk(it.date)||chk(it.epDate)}
 function nkFreshUrl(url,kind){
   try{const x=new URL(url),today=getTodayStr(),p=new URLSearchParams();
     ['api_key','with_original_language','with_genres','with_origin_country'].forEach(k=>{const v=x.searchParams.get(k);if(v)p.set(k,v)});
@@ -1490,7 +1491,7 @@ function nkMerge(fresh,base,freshLimit){const seen=new Set(),out=[];const push=i
 /* v12.8.5 — Recent = recently updated SAB kuch (movies + web series, latest pehle).
    Hero posters SIRF isi Recent list ke top titles se aate hain, aur kahin se nahi (Nomaan rule). */
 function nkRecentList(fresh,base){const seen=new Set(),out=[],cutoff=nkDateStr(180),today=getTodayStr();const push=it=>{const k=(it.media||'')+'|'+String(it.title||'').toLowerCase();if(it.title&&it.img&&!seen.has(k)){seen.add(k);out.push(it)}};[...fresh].sort((a,b)=>(b.rdate||b.date||'').localeCompare(a.rdate||a.date||'')).forEach(push);base.filter(x=>x.date&&x.date>=cutoff&&x.date<=today).sort((a,b)=>b.date.localeCompare(a.date)).forEach(it=>{if(!it.rdate)it.rdate=it.date;push(it)});return out.slice(0,14)}
-function nkSig(d){return d.map(l=>l.map(x=>(x.media||'')+'|'+x.title+'|'+(x.rdate||x.date||'')+'|'+(x.isNew?1:0)+'|'+(x.quality||'')+'|'+(x.rating||'')).join(',')).join(';;')}
+function nkSig(d){return d.map(l=>l.map(x=>(x.media||'')+'|'+x.title+'|'+(x.rdate||x.date||'')+'|'+(x.epDate||'')+'|'+(x.quality||'')+'|'+(x.rating||'')).join(',')).join(';;')}
 async function loadHomeData(cat,force=false,silent=false){
   const k=`${activeSite.label}_${cat}_${activeHomeGenre}`;
   let cached=homeCache[k];
@@ -1516,7 +1517,7 @@ async function loadHomeData(cat,force=false,silent=false){
     const[lMF,lSN,lSE]=await Promise.all(pFresh);
     if(!lR.length&&!lM.length&&!lMF.length)throw new Error('empty');
     lMF.forEach(it=>{it.rdate=it.date});lSN.forEach(it=>{it.rdate=it.date});
-    lSE.forEach(it=>{it.isNew=true;it.rdate=nkEpDateCache[it.id]||nkDateStr(7)});
+    lSE.forEach(it=>{const c=nkEpDateCache[it.id];it.epDate=(c&&c!=='none')?c:'';it.isNew=!!it.epDate;it.rdate=it.epDate||nkDateStr(7)});
     const build=()=>{const freshRecent=[...lMF,...lSN,...lSE].filter(x=>x.rdate||x.date);return[nkRecentList(freshRecent,lR),nkMerge(lMF,lM,8),nkMerge([...lSE,...lSN],lS,10)]};
     const save=d=>{homeCache[k]={ts:Date.now(),d};nkLastHomeFetch=Date.now();try{const pc=lsGet('nk_home_cache_v1',{});pc[k]=homeCache[k];const ks=Object.keys(pc);while(ks.length>20)delete pc[ks.shift()];lsSet('nk_home_cache_v1',pc)}catch(e){}};
     const d=build();save(d);
@@ -1529,8 +1530,8 @@ async function loadHomeData(cat,force=false,silent=false){
       }
       $('setting-last-updated').innerText=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
     }
-    const needEp=lSE.slice(0,12).filter(it=>it.id&&!nkEpDateCache[it.id]);
-    if(needEp.length)Promise.all(needEp.map(async it=>{try{const dd=await(await fetch(`${TMDB_BASE}/tv/${it.id}?api_key=${TMDB_API_KEY}`)).json(),today=getTodayStr(),last=dd.last_episode_to_air?.air_date||dd.last_air_date||'',next=dd.next_episode_to_air?.air_date||'';it.rdate=(last&&last>=nkDateStr(14)&&last<=today)?last:((next&&next>today&&next<=nkDateStr(-7))?today:nkDateStr(7));nkEpDateCache[it.id]=it.rdate}catch(e){}})).then(()=>{if(seq!==nkHomeSeq)return;const d2=build(),s3=nkSig(d2);save(d2);if(s3!==nkHomeSig&&!nkHeroDragging){renderHomeUI(...d2);nkHomeSig=s3}});
+    const needEp=lSE.slice(0,12).filter(it=>it.id&&nkEpDateCache[it.id]===undefined);
+    if(needEp.length)Promise.all(needEp.map(async it=>{try{const dd=await(await fetch(`${TMDB_BASE}/tv/${it.id}?api_key=${TMDB_API_KEY}`)).json(),today=getTodayStr(),last=dd.last_episode_to_air?.air_date||dd.last_air_date||'',next=dd.next_episode_to_air?.air_date||'';it.epDate=(last&&last>=nkDateStr(14)&&last<=today)?last:'';it.isNew=!!it.epDate;it.rdate=it.epDate||last||it.date||'';nkEpDateCache[it.id]=it.epDate||'none'}catch(e){}})).then(()=>{if(seq!==nkHomeSeq)return;const d2=build(),s3=nkSig(d2);save(d2);if(s3!==nkHomeSig&&!nkHeroDragging){renderHomeUI(...d2);nkHomeSig=s3}});
   }catch(e){if(!silent&&!cached)showToast('Network slow — retrying')}
 }
 function manualRefreshHome(){showToast('Refreshing...');loadHomeData(activeSite.cat||'trending',true,false).then(()=>showToast('Updated Live'))}
@@ -1714,7 +1715,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='15.5';
+const NK_VERSION='15.6';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
