@@ -914,6 +914,9 @@ html{scroll-behavior:auto}
 .scroll-row{min-height:0}
 .section-header{margin-top:10px}
 .content-wrap .scroll-row{margin-bottom:2px}
+
+/* v12.7 poster load fix */
+img{content-visibility:visible}
 </style>
 </head>
 <body>
@@ -1035,7 +1038,7 @@ html{scroll-behavior:auto}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.6</span>
+    <span class="settings-ver-pill">v12.7</span>
   </div>
   <div class="panel-card open">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1112,7 +1115,7 @@ html{scroll-behavior:auto}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.6 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.7 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1418,7 +1421,7 @@ function addRecentlyViewed(it){if(!it||!it.title)return;recentViewed=[it,...rece
 function clearRecentlyViewed(){recentViewed=[];lsSet('nk_recent_viewed_v1',[]);renderRecentlyViewed();showToast('Cleared Continue')}
 function renderRecentlyViewed(){const w=$('recent-viewed-wrap');if(!recentViewed.length){w.style.display='none';return}w.style.display='block';registerItems(recentViewed);$('list-continue').innerHTML=recentViewed.map(buildCardHTML).join('')}
 
-function buildCardHTML(it,i){const q=normQ(it.quality),sv=savedMovies.some(m=>m.title===it.title),t=esc(it.title);return`<div class="card tap" data-open-title="${t}" style="animation-delay:${Math.min(i*22,200)}ms"><div class="card-img-wrap" style="background:${gradForTitle(it.title)}"><div class="card-initials">${getInitials(it.title)}</div>${it.img?`<img src="${it.img}" alt="${t}" loading="lazy" decoding="async" onerror="this.style.opacity='0'">`:''}<button class="card-save-btn ${sv?'saved':''}" type="button" data-save-title="${t}"><svg class="ic" viewBox="0 0 24 24" fill="${sv?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button><span class="quality-badge ${q==='4K'?'q-4k':''}">${q}</span><span class="card-rating">${SVG_STAR} ${it.rating||'7.2'}</span></div><div class="card-title">${t}</div><div class="card-sub">${it.year} · ${esc(it.genre)}</div></div>`}
+function buildCardHTML(it,i){const q=normQ(it.quality),sv=savedMovies.some(m=>m.title===it.title),t=esc(it.title);return`<div class="card tap" data-open-title="${t}" style="animation-delay:${Math.min(i*22,200)}ms"><div class="card-img-wrap" style="background:${gradForTitle(it.title)}"><div class="card-initials">${getInitials(it.title)}</div>${it.img?`<img src="${it.img}" alt="${t}" loading="${i<6?'eager':'lazy'}" ${i<3?'fetchpriority="high"':''} decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src+(this.src.includes('?')?'&':'?')+'r=1'}else this.style.opacity='0'">`:''}<button class="card-save-btn ${sv?'saved':''}" type="button" data-save-title="${t}"><svg class="ic" viewBox="0 0 24 24" fill="${sv?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button><span class="quality-badge ${q==='4K'?'q-4k':''}">${q}</span><span class="card-rating">${SVG_STAR} ${it.rating||'7.2'}</span></div><div class="card-title">${t}</div><div class="card-sub">${it.year} · ${esc(it.genre)}</div></div>`}
 function renderHomeUI(r,m,s){registerItems(r);registerItems(m);registerItems(s);if(!r.length)return;heroSlides=r.slice(0,5);heroIndex=Math.min(heroIndex,heroSlides.length-1);renderHeroStage();startHeroAuto();$('list-recent').innerHTML=r.map(buildCardHTML).join('');$('list-movies').innerHTML=m.map(buildCardHTML).join('');$('list-series').innerHTML=s.map(buildCardHTML).join('');$('quick-chips').innerHTML=heroSlides.map(x=>`<button class="quick-chip tap" type="button" data-hist-q="${esc(x.title)}">${esc(x.title)}</button>`).join('');if($('view-saved').classList.contains('active'))loadSaved()}
 function heroDiff(i){let d=i-heroIndex;if(d>Math.floor(heroSlides.length/2))d-=heroSlides.length;if(d<-Math.floor(heroSlides.length/2))d+=heroSlides.length;return{diff:d,cls:{0:'center','-1':'left',1:'right','-2':'far-left',2:'far-right'}[d]||'hidden'}}
 function syncHeroSaveBtn(){const b=$('hero-save-btn'),s=heroSlides[heroIndex];if(!b||!s)return;const on=savedMovies.some(m=>m.title===s.title);b.classList.toggle('saved',on);b.querySelector('svg')?.setAttribute('fill',on?'currentColor':'none')}
@@ -1587,7 +1590,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.6';
+const NK_VERSION='12.7';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
