@@ -996,6 +996,20 @@ header.header #top-search-toggle-btn{order:3;margin-left:0;flex-shrink:0}
 .bottom-nav .nav-blob-pos{top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/4);z-index:1;pointer-events:none}
 .bottom-nav .nav-blob-lens{inset:0;border-radius:999px}
 .bottom-nav .nav-item{z-index:2}
+
+/* v12.8.8 — Bottom nav extra gole, dusri baar pakka fix.
+   Audit: nav DOM me sirf blob + 4 item hain, koi extra element/pseudo nahi;
+   gole nav ke bottom edge se neeche nikle the, matlab nav ke andar ka element
+   ho hi nahi sakta (overflow:hidden) — purane blur+radius+transform ka
+   Android Chrome compositing artifact tha, aur v12.8.7 ke turant baad check
+   karne par HTTP cache se purana version chal raha tha.
+   Ab: clip-path hataya (khud artifact bana sakta hai), blur har preset me
+   !important band, contain:paint se blob ki glow/shadow nav ke andar clip,
+   blob outer glow chhoti, nav-item background/filter saaf. Saath me JS me
+   auto version-check hai taaki naya update cache me atke nahi. */
+.bottom-nav{clip-path:none!important;contain:paint;overflow:hidden!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.bottom-nav .nav-item{background:transparent!important;filter:none}
+.bottom-nav .nav-blob-lens{overflow:hidden;box-shadow:inset 0 2px 5px rgba(255,255,255,.78),inset 0 -10px 16px rgba(var(--accent-rgb),.42),inset 9px 0 16px rgba(255,255,255,.20),inset -9px 0 16px rgba(255,255,255,.12)}
 </style>
 </head>
 <body>
@@ -1117,7 +1131,7 @@ header.header #top-search-toggle-btn{order:3;margin-left:0;flex-shrink:0}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.8.7</span>
+    <span class="settings-ver-pill">v12.8.8</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1194,7 +1208,7 @@ header.header #top-search-toggle-btn{order:3;margin-left:0;flex-shrink:0}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.7 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.8 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1751,7 +1765,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.8.7';
+const NK_VERSION='12.8.8';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
@@ -1770,7 +1784,7 @@ const NK_VERSION='12.8.7';
   // PWA: service worker register + naya update notice
   if('serviceWorker' in navigator){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js').then(reg=>{
+      navigator.serviceWorker.register('sw.js').then(reg=>{try{reg.update()}catch(e){}
         if(reg.waiting&&navigator.serviceWorker.controller)showToast('Naya update available hai — app dobara kholo');
         reg.addEventListener('updatefound',()=>{
           const nw=reg.installing;if(!nw)return;
@@ -1781,6 +1795,19 @@ const NK_VERSION='12.8.7';
       }).catch(()=>{});
     });
   }
+  // v12.8.8: auto version-check — GitHub Pages ka HTTP cache purana version
+  // 10 minute tak de sakta hai, isliye fresh copy se version mila kar naya
+  // version mile toh ek baar khud reload (session guard, loop nahi hoga).
+  window.addEventListener('load',()=>{
+    setTimeout(()=>{
+      fetch('index.html?nkcheck='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+        const m=t.match(/NK_VERSION='([0-9.]+)'/);if(!m||m[1]===NK_VERSION)return;
+        const k='nk_reloaded_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+        showToast('Naya update mil gaya — refresh ho raha hai');
+        setTimeout(()=>location.replace(location.pathname+'?v='+m[1]),700);
+      }).catch(()=>{});
+    },3000);
+  });
 })();
 </script>
 </body>
