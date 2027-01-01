@@ -1082,7 +1082,7 @@ body.style-bento .bottom-nav{
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .bottom-nav{background:linear-gradient(180deg,rgba(20,36,60,.97),rgba(7,14,27,.98))!important}
 }
-/* v12.8.15 — Nav DARK liquid glass (Chief ka order: v12.8.13 mein nav bilkul
+/* v12.8.16 — Nav DARK liquid glass (Chief ka order: v12.8.13 mein nav bilkul
    transparent ho gaya tha, poster saaf dikh rahe the, text padhna mushkil tha,
    header ke dark glass se match nahi kar raha tha).
    Ab nav ka tint header jaisa gehra hai: glass fill highlight ke neeche dark
@@ -1108,7 +1108,7 @@ body.style-bento .bottom-nav{
 /* Nav text saaf padhe, dark glass par halki shadow ke saath */
 .bottom-nav .nav-item{color:rgba(226,240,255,.85)!important;text-shadow:0 1px 8px rgba(0,0,0,.55)!important}
 .bottom-nav .nav-item.active{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.45)!important}
-/* v12.8.15 — Nav tint setup/theme se match (Chief ka order: nav fixed
+/* v12.8.16 — Nav tint setup/theme se match (Chief ka order: nav fixed
    navy-blue tha, Obsidian/AMOLED black setup mein alag cheez lag raha tha).
    Ab nav ka dark glass background-mode variables (--bg/--bg-mid/--bg-top)
    se banta hai — jo mode selected ho nav usi rang-family ka hoga, aur
@@ -1126,6 +1126,20 @@ body.style-matte .bottom-nav{
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .bottom-nav{background:linear-gradient(180deg,color-mix(in srgb,var(--bg-top) 48%,var(--bg-mid)),var(--bg))!important}
 }
+
+/* v12.8.16 — Navigation swipe animation wapas (Chief ka order).
+   Problem: active pill seedha button par tha aur blob layer display:none thi,
+   isliye swipe/tap par pill bina animation ke jump kar raha tha.
+   Fix: blob layer wapas dikhayi, usi par accent gradient pill hai, left
+   transition se smooth slide + swipe par stretch. Nav glass, floating pill,
+   buttons, jagah, size sab same. */
+.nav-blob-pos{display:block!important;position:absolute;top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/4);z-index:2;pointer-events:none;transition:left .44s cubic-bezier(.22,1.26,.36,1)}
+.nav-blob-pos.dragging{transition:none}
+.nav-blob-lens{position:absolute;inset:0 3px;border-radius:26px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2))!important;border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 22px rgba(var(--accent-rgb),.45),inset 0 1px 0 rgba(255,255,255,.5)!important;transform:none;transition:transform .28s cubic-bezier(.22,1.26,.36,1)!important}
+.nav-blob-pos.stretching .nav-blob-lens{transform:scaleX(1.14) scaleY(.92)!important}
+.bottom-nav .nav-item{background:transparent!important;transition:color .24s}
+.bottom-nav .nav-item .ic{transition:transform .28s cubic-bezier(.22,1.26,.36,1)!important}
+.bottom-nav .nav-item.active .ic{transform:scale(1.1) translateY(-1px)!important}
 </style>
 </head>
 <body>
@@ -1247,7 +1261,7 @@ body.style-matte .bottom-nav{
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.8.15</span>
+    <span class="settings-ver-pill">v12.8.16</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1324,7 +1338,7 @@ body.style-matte .bottom-nav{
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.15 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.16 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1863,7 +1877,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.8.15';
+const NK_VERSION='12.8.16';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
