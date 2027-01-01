@@ -958,6 +958,20 @@ img{content-visibility:visible}
 .hero-slide-card.left,.hero-slide-card.right{box-shadow:0 18px 40px rgba(var(--accent-rgb),.30),0 0 34px rgba(var(--accent-rgb),.28),inset 0 1px 0 rgba(255,255,255,.40)}
 .hero-slide-card.far-left,.hero-slide-card.far-right{box-shadow:0 12px 28px rgba(var(--accent-rgb),.20)}
 .new-badge{position:absolute;top:42px;left:8px;z-index:5;height:19px;padding:0 7px;border-radius:7px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:1px solid rgba(255,255,255,.55);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.6px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(var(--accent-rgb),.55)}
+
+/* v12.8.6 — Details page scroll flicker fix + system check fixes.
+   Root cause: details/see-all par tall radial-gradient background + har det-card
+   par backdrop-filter blur(12px) + fixed det-head blur — scroll ke time phone
+   in sab ko har frame repaint karta tha, isliye millisecond ke liye screen
+   ultra-transparent/flash hoti thi (khaas karke bottom par, jahan Chrome ka
+   address bar bhi show/hide hota hai). Ab solid background, det-cards par
+   blur nahi (look lagbhag same, halka zyada solid), overscroll band. */
+.details-view,.seeall-view{background-color:var(--bg);background-image:none;overscroll-behavior:none}
+.details-view .det-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.06)}
+.det-head.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.det-back{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,18,32,.88)}
+.det-backdrop{filter:none;opacity:.55}
+.details-view .card{contain:none}
 </style>
 </head>
 <body>
@@ -1079,7 +1093,7 @@ img{content-visibility:visible}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.8.5</span>
+    <span class="settings-ver-pill">v12.8.6</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1156,7 +1170,7 @@ img{content-visibility:visible}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.5 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.6 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1262,7 +1276,7 @@ const DEFAULT_SITES=[
 const FILTER_TYPES=[{key:'all',name:'All Types'},{key:'movies',name:'Movies',media:'movie'},{key:'series',name:'Web Series',media:'tv'},{key:'reality',name:'Reality',media:'tv',genre:10764},{key:'anime',name:'Anime',media:'tv',genre:16,lang:'ja'},{key:'kids',name:'Kids',media:'tv',genre:10762},{key:'documentary',name:'Docs',media:'movie',genre:99}];
 const FILTER_INDUSTRIES=[{key:'all',name:'All'},{key:'hi',name:'Bollywood',lang:'hi'},{key:'en',name:'Hollywood',lang:'en'},{key:'te',name:'Tollywood',lang:'te'},{key:'ta',name:'Kollywood',lang:'ta'},{key:'ko',name:'K-Drama',lang:'ko'}];
 const FILTER_GENRES=[{key:'all',name:'All Genres'},{key:'action',name:'Action',movie:28,tv:10759},{key:'drama',name:'Drama',movie:18,tv:18},{key:'romance',name:'Romance',movie:10749,tv:18},{key:'scifi',name:'Sci-Fi',movie:878,tv:10765},{key:'horror',name:'Horror',movie:27,tv:9648},{key:'thriller',name:'Thriller',movie:53,tv:9648},{key:'comedy',name:'Comedy',movie:35,tv:35}];
-const FILTER_YEARS=[{key:'all',name:'All Years'},{key:'2026',name:'2026'},{key:'2025',name:'2025'},{key:'2024',name:'2024'},{key:'2023',name:'2023'},{key:'2022',name:'2022'},{key:'2021',name:'2021'},{key:'2020',name:'2020'},{key:'2010s',name:'2010s'},{key:'2000s',name:'2000s'}];
+const FILTER_YEARS=[{key:'all',name:'All Years'},{key:'2027',name:'2027'},{key:'2026',name:'2026'},{key:'2025',name:'2025'},{key:'2024',name:'2024'},{key:'2023',name:'2023'},{key:'2022',name:'2022'},{key:'2021',name:'2021'},{key:'2020',name:'2020'},{key:'2010s',name:'2010s'},{key:'2000s',name:'2000s'}];
 const DEFAULT_PREFS={bgMode:'navy',heroStyle:'carousel',cardSize:'md',cardRadius:18,fontStyle:'syne',navStyle:'labels',heroAuto:true,roaming:true,showRating:true,showQuality:true,showSave:true,reducedMotion:false,defaultQuality:'auto',customA1:'',customA2:'',visualStyle:'glass',cardStyle:'classic',headerStyle:'classic',btnStyle:'gradient',uiScale:100,borderBoost:16,filmGrain:false};
 const SVG_STAR=`<svg class="ic star-ic" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
 const SVG_PIN=`<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 17v5M5 3l14 0-2 7 3 3v2H4v-2l3-3-2-7z"/></svg>`;
@@ -1396,9 +1410,27 @@ async function checkSiteHealth(site){
       return'ok';
     }catch(e){}
   }
-  siteStatus[site.name]='ok';
+  siteStatus[site.name]='bad';
   scheduleRenderProviders();
-  return'ok';
+  return'bad';
+}
+
+async function loadAutoDomains(){
+  try{
+    const d=await(await fetch('domains.json?ts='+Date.now(),{cache:'no-store'})).json();
+    const list=Array.isArray(d)?d:(d.sites||d.domains||[]);
+    let changed=false;
+    list.forEach(e=>{
+      if(!e||!e.base)return;
+      const key=String(e.name||'').toLowerCase();
+      const site=sites.find(x=>!x.isCustom&&(x.label.toLowerCase()===key||getCleanDomain(x.base)===getCleanDomain(e.base)||(x.mirrors||[]).some(m=>getCleanDomain(m)===getCleanDomain(e.base))));
+      if(!site)return;
+      if(site.base!==e.base){site.base=e.base;changed=true}
+      if(e.path&&site.path!==e.path){site.path=e.path;changed=true}
+      if(Array.isArray(e.mirrors)&&e.mirrors.length)site.mirrors=[...new Set([e.base,...e.mirrors,...(site.mirrors||[])])].slice(0,6);
+    });
+    if(changed){syncActiveHeader();renderProviders()}
+  }catch(e){/* domains.json na mile toh hardcoded sites hi chalenge */}
 }
 async function refreshDomainStatus(){
   for(const s of sites){siteStatus[s.name]='wait'}
@@ -1559,7 +1591,7 @@ function initAutoRoaming(){
   clearInterval(roamingTimer);
   roamingTimer=setInterval(()=>{
     if(!prefs.roaming||prefs.reducedMotion||Date.now()<roamingPauseUntil||document.visibilityState!=='visible'||!$('view-home').classList.contains('active')||$('details-view').classList.contains('open')||$('drawer').classList.contains('open')||$('seeall-view').classList.contains('open'))return;
-    rows.forEach(r=>{if(!r)return;const mx=maxScroll.get(r)||0;if(mx<=6)return;if(r.scrollLeft>=mx-2)roamingDir=-1;else if(r.scrollLeft<=2)roamingDir=1;r.scrollLeft+=roamingDir});
+    rows.forEach(r=>{if(!r)return;const rc=r.getBoundingClientRect();if(rc.bottom<0||rc.top>window.innerHeight)return;const mx=maxScroll.get(r)||0;if(mx<=6)return;if(r.scrollLeft>=mx-2)roamingDir=-1;else if(r.scrollLeft<=2)roamingDir=1;r.scrollLeft+=roamingDir});
   },65);
 }
 
@@ -1630,7 +1662,7 @@ function updateFilterBadge(){const en=Object.entries(activeFilters).filter(([,v]
 function resetSeeAllFilters(){activeFilters={type:'all',industry:'all',genre:'all',year:'all'};seeAllPage=1;updateFilterBadge();renderFilterChips();fetchSeeAll(true)}
 function renderFilterChips(){const f=(id,a,g)=>$(id).innerHTML=a.map(x=>`<div class="filter-chip tap ${activeFilters[g]===x.key?'active':''}" onclick="setSeeAllFilter('${g}','${x.key}')">${x.name}</div>`).join('');f('filter-type-row',FILTER_TYPES,'type');f('filter-industry-row',FILTER_INDUSTRIES,'industry');f('filter-genre-row',FILTER_GENRES,'genre');f('filter-year-row',FILTER_YEARS,'year')}
 function setSeeAllFilter(g,k){activeFilters[g]=k;seeAllPage=1;updateFilterBadge();renderFilterChips();fetchSeeAll(true)}
-function buildSeeAllUrl(pg){const td=FILTER_TYPES.find(x=>x.key===activeFilters.type)||{},tv=(td.media||(seeAllBaseType==='series'?'tv':'movie'))==='tv',p=[`api_key=${TMDB_API_KEY}`,`page=${pg}`,'sort_by=popularity.desc','vote_count.gte=10'],gd=FILTER_GENRES.find(x=>x.key===activeFilters.genre),gs=[];if(gd&&activeFilters.genre!=='all'){const g=tv?gd.tv:gd.movie;if(g)gs.push(g)}if(td.genre&&!gs.includes(td.genre))gs.push(td.genre);if(gs.length)p.push(`with_genres=${gs.join(',')}`);const lg=FILTER_INDUSTRIES.find(x=>x.key===activeFilters.industry)?.lang||td.lang;if(lg)p.push(`with_original_language=${lg}`);const y=activeFilters.year,dk=tv?'first_air_date':'primary_release_date';if(y==='2010s')p.push(`${dk}.gte=2010-01-01`,`${dk}.lte=2019-12-31`);else if(y==='2000s')p.push(`${dk}.gte=2000-01-01`,`${dk}.lte=2009-12-31`);else if(y!=='all')p.push(tv?`first_air_date_year=${y}`:`primary_release_year=${y}`);return`${TMDB_BASE}/discover/${tv?'tv':'movie'}?${p.join('&')}`}
+function buildSeeAllUrl(pg){const td=FILTER_TYPES.find(x=>x.key===activeFilters.type)||{},tv=(td.media||(seeAllBaseType==='series'?'tv':'movie'))==='tv',p=[`api_key=${TMDB_API_KEY}`,`page=${pg}`,seeAllBaseType==='recent'&&activeFilters.year==='all'?`sort_by=${tv?'first_air_date':'primary_release_date'}.desc`:'sort_by=popularity.desc',seeAllBaseType==='recent'?'vote_count.gte=5':'vote_count.gte=10'],gd=FILTER_GENRES.find(x=>x.key===activeFilters.genre),gs=[];if(gd&&activeFilters.genre!=='all'){const g=tv?gd.tv:gd.movie;if(g)gs.push(g)}if(td.genre&&!gs.includes(td.genre))gs.push(td.genre);if(gs.length)p.push(`with_genres=${gs.join(',')}`);const lg=FILTER_INDUSTRIES.find(x=>x.key===activeFilters.industry)?.lang||td.lang;if(lg)p.push(`with_original_language=${lg}`);const y=activeFilters.year,dk=tv?'first_air_date':'primary_release_date';if(y==='2010s')p.push(`${dk}.gte=2010-01-01`,`${dk}.lte=2019-12-31`);else if(y==='2000s')p.push(`${dk}.gte=2000-01-01`,`${dk}.lte=2009-12-31`);else if(y!=='all')p.push(tv?`first_air_date_year=${y}`:`primary_release_year=${y}`);return`${TMDB_BASE}/discover/${tv?'tv':'movie'}?${p.join('&')}`}
 async function fetchSeeAll(rs=false){if(seeAllLoading)return;seeAllLoading=true;const g=$('seeall-grid'),b=$('seeall-load-more');if(rs){seeAllItems=[];g.innerHTML=Array.from({length:6}).map(()=>`<div><div class="skeleton" style="width:100%;aspect-ratio:2/3;border-radius:var(--card-r);margin-bottom:7px"></div><div class="sk-line skeleton"></div></div>`).join('');b.style.display='none'}else b.innerText='Loading...';try{const d=await(await fetch(buildSeeAllUrl(seeAllPage))).json(),res=(d.results||[]).filter(x=>x.poster_path).map(x=>normalizeItem(x,activeSite.name));if(rs)g.innerHTML='';registerItems(res);seeAllItems.push(...res);if(!res.length&&seeAllPage===1){g.innerHTML=`<div class="seeall-empty">No results found.</div>`;b.style.display='none'}else{g.insertAdjacentHTML('beforeend',res.map(it=>{const t=esc(it.title),q=normQ(it.quality),sv=savedMovies.some(m=>m.title===it.title);return`<div class="seeall-card tap" data-open-title="${t}"><div class="seeall-img-wrap" style="background:${gradForTitle(it.title)}"><div class="card-initials">${getInitials(it.title)}</div><img src="${it.img}" alt="${t}" loading="lazy" decoding="async" onerror="this.style.opacity='0'"><button class="card-save-btn ${sv?'saved':''}" type="button" data-save-title="${t}"><svg class="ic" viewBox="0 0 24 24" fill="${sv?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button><span class="quality-badge ${q==='4K'?'q-4k':''}">${q}</span>${isNewItem(it)?'<span class="new-badge">NEW</span>':''}<span class="card-rating">${SVG_STAR} ${it.rating}</span></div><p>${t}</p><small>${it.year} · ${esc(it.genre)}</small></div>`}).join(''));$('seeall-sub').innerText=`${activeSite.label} · ${g.querySelectorAll('.seeall-card').length} titles`;b.innerText='Load More Titles';b.style.display=seeAllPage<Math.min(d.total_pages||1,15)?'block':'none'}}catch(e){if(rs)g.innerHTML=`<div class="seeall-empty">Unable to load.</div>`}finally{seeAllLoading=false}}
 function loadMoreSeeAll(){seeAllPage++;fetchSeeAll(false)}
 
@@ -1654,7 +1686,7 @@ function updateSearchTabs(){const av=sites.filter(isDirectSite).length;$('tab-co
 function renderSearchResults(q){const b={available:[],manual:[]};sites.forEach((s,i)=>b[isDirectSite(s)?'available':'manual'].push({s,i}));const sh=searchTab==='all'?['available','manual']:[searchTab];$('search-results').innerHTML=sh.map(k=>{const l=b[k];if(!l.length)return'';const m=k==='manual';return`<div class="search-section-wrap"><div class="search-section-bar${m?' manual':''}"><div class="search-section-title">${m?'Manual Copy Sites':'Direct Search'}</div><span class="search-section-count">${l.length}</span></div>${l.map(({s,i})=>`<div class="provider-result-card tap" data-site-idx="${i}" data-site-query="${esc(q)}"><div class="prov-badge-sq${m?' manual':''}">${esc(s.label.slice(0,2).toUpperCase())}</div><div class="prov-result-info"><strong>${esc(s.label)}</strong><span>${m?`Tap to copy "${esc(q)}"`:(s.tmdbRoute?`Direct TMDB Match · ${esc(getCleanDomain(s.base))}`:esc(getCleanDomain(s.base)))}</span></div><span class="prov-action-pill${m?' manual':''}">${m?'Copy':'Open ↗'}</span></div>`).join('')}</div>`}).join('')||`<div class="saved-empty">No sites found</div>`;updateSearchTabs()}
 function executeSearchAllSites(){const q=$('search-input').value.trim();if(!q){showToast('Type a movie or series name');return}if(lastTopMatch&&lastTopMatch.title.toLowerCase()!==q.toLowerCase())lastTopMatch=null;saveSearchHistory(q);searchActive=true;lastSearchQuery=q;searchTab='all';$('search-tabs').classList.add('show');$('quick-chips-wrap').style.display='none';renderSearchResults(q);fetchLiveTmdbSuggest(q);showToast(`Searching ${sites.length} sites`)}
 
-function buildBackupObj(){return{app:'NK Flix',version:'12.1',theme:currentTheme,prefs,savedMovies,customSites,favSites,titleMeta,history:histLoad(),glass:{blur:localStorage.getItem('nk_glass_blur'),alpha:localStorage.getItem('nk_glass_alpha'),border:localStorage.getItem('nk_glass_border'),sat:localStorage.getItem('nk_glass_sat'),glow:localStorage.getItem('nk_glass_glow')}}}
+function buildBackupObj(){return{app:'NK Flix',version:NK_VERSION,theme:currentTheme,prefs,savedMovies,customSites,favSites,titleMeta,history:histLoad(),glass:{blur:localStorage.getItem('nk_glass_blur'),alpha:localStorage.getItem('nk_glass_alpha'),border:localStorage.getItem('nk_glass_border'),sat:localStorage.getItem('nk_glass_sat'),glow:localStorage.getItem('nk_glass_glow')}}}
 function exportBackup(){const bl=new Blob([JSON.stringify(buildBackupObj(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='nk-flix-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast('Backup exported!')}
 function copyBackupCode(){copyText(JSON.stringify(buildBackupObj()));showToast('Backup copied!')}
 function importBackup(ev){const f=ev.target.files?.[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.prefs)prefs={...DEFAULT_PREFS,...d.prefs};if(Array.isArray(d.savedMovies))savedMovies=d.savedMovies;if(Array.isArray(d.customSites))customSites=d.customSites;if(Array.isArray(d.favSites))favSites=d.favSites;if(d.titleMeta&&typeof d.titleMeta==='object')titleMeta=d.titleMeta;if(Array.isArray(d.history))histSave(d.history);if(d.theme)localStorage.setItem('nk_theme',d.theme);if(d.glass)Object.entries(d.glass).forEach(([k,v])=>{if(v!=null)localStorage.setItem('nk_glass_'+k,v)});lsSet('nk_prefs_v10',prefs);lsSet('saved_movies_v2',savedMovies);lsSet('nk_custom_sites_v1',customSites);lsSet('nk_fav_sites_v1',favSites);saveTitleMeta();location.reload()}catch(e){showToast('Invalid JSON')}};fr.readAsText(f)}
@@ -1689,13 +1721,13 @@ function switchView(v){if(!VIEWS.includes(v))v='home';currentView=v;VIEWS.forEac
 document.addEventListener('DOMContentLoaded',()=>{
   rebuildSites();applyPrefs();if(prefs.customA1&&prefs.customA2){$('pick-a1').value=prefs.customA1;$('pick-a2').value=prefs.customA2;applyCustomColors()}else applyTheme(localStorage.getItem('nk_theme')||'cyan');
   applyGlassSettings();$('header-title').innerText=activeSite.name;$('header-domain').innerText=getCleanDomain(activeSite.base);$('setting-active-feed').innerText=`${activeSite.name} (${activeSite.label})`;
-  renderHomeGenreBar();renderSkeletonRows();renderRecentlyViewed();renderProviders();renderCustomSitesList();renderSearchHistory();loadSaved();initAutoRoaming();initBottomNavSwipe();switchView('home');startHomeAutoUpdate();refreshDomainStatus();
+  renderHomeGenreBar();renderSkeletonRows();renderRecentlyViewed();renderProviders();renderCustomSitesList();renderSearchHistory();loadSaved();initAutoRoaming();initBottomNavSwipe();switchView('home');startHomeAutoUpdate();loadAutoDomains().then(()=>refreshDomainStatus());
   window.addEventListener('scroll',()=>{const y=window.scrollY;$('back-top-btn').classList.toggle('show',y>280);if(currentView==='home')$('app-header').classList.toggle('scrolled',y>48)},{passive:true});
   $('details-view').addEventListener('scroll',function(){$('det-head').classList.toggle('scrolled',this.scrollTop>40)},{passive:true});
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.8.5';
+const NK_VERSION='12.8.6';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
