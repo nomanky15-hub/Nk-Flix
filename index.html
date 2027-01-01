@@ -427,219 +427,6 @@ body.hero-compact .hero{min-height:262px;padding-top:calc(96px + var(--safe-top)
 .nk-modal-btns{display:flex;gap:9px}.nk-modal-btns button{flex:1;padding:12px;border-radius:14px;font-family:var(--font-head);font-size:13px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff}
 .nk-modal-btns .confirm{background:linear-gradient(95deg,#ff416c,#ff4b2b);border-color:rgba(255,255,255,.35)}
 
-/* NK Flix v15.8 — approved 5 points: settings/poster/drawer/header liquid glass (v15.7 se port) */
-:root{--nk-edge:rgba(255,255,255,.28);--nk-edge-soft:rgba(255,255,255,.14);--nk-spec-strong:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.07),inset 1px 0 0 rgba(255,255,255,.10),inset -1px 0 0 rgba(255,255,255,.05);--nk-shadow-lg:0 24px 54px rgba(0,0,0,.58),0 4px 14px rgba(0,0,0,.38);--nk-shadow-md:0 14px 34px rgba(0,0,0,.46),0 2px 8px rgba(0,0,0,.30);--nk-glass-fill:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.045) 42%,rgba(255,255,255,.02));--nk-glass-fill-soft:linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,.028) 46%,rgba(255,255,255,.012));--nk-ease:cubic-bezier(.22,1,.36,1)}
-.header{transition:background .3s var(--nk-ease),border-color .3s,box-shadow .3s,backdrop-filter .3s}
-.header.scrolled{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),color-mix(in srgb,var(--bg) 62%,transparent);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border-bottom:1px solid var(--nk-edge-soft);
-  box-shadow:0 14px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22);}
-body.header-pill .header{background:var(--nk-glass-fill),color-mix(in srgb,var(--bg) 58%,transparent);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border:1px solid var(--nk-edge);border-radius:26px;
-  box-shadow:var(--nk-shadow-md),var(--nk-spec-strong);}
-.icon-btn{background:var(--nk-glass-fill),color-mix(in srgb,var(--bg) 46%,transparent);
-  -webkit-backdrop-filter:blur(calc(var(--glass-blur)*.75)) saturate(var(--glass-sat));
-  backdrop-filter:blur(calc(var(--glass-blur)*.75)) saturate(var(--glass-sat));
-  border:1px solid var(--nk-edge);border-radius:16px;
-  box-shadow:0 10px 24px rgba(0,0,0,.40),var(--nk-spec-strong);
-  transition:transform .16s var(--nk-ease),border-color .2s,box-shadow .2s,background .2s;}
-.icon-btn.active{border-color:rgba(var(--accent-rgb),.75);box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 20px rgba(var(--accent-rgb),.38),var(--nk-spec-strong)}
-.src-title{letter-spacing:-.2px}
-.hero-stage::after{content:'';position:absolute;left:50%;bottom:-16px;width:72%;height:44px;transform:translateX(-50%);
-  background:radial-gradient(ellipse at center,rgba(var(--accent-rgb),.50),transparent 68%);
-  filter:blur(16px);pointer-events:none;z-index:0;}
-.hero-slide-card{border:1px solid rgba(255,255,255,.34);box-shadow:0 26px 54px rgba(0,0,0,.82),var(--nk-spec-strong)}
-.hero-slide-card::after{background:linear-gradient(155deg,rgba(255,255,255,.30),transparent 30%),linear-gradient(115deg,transparent 42%,rgba(255,255,255,.13) 52%,transparent 64%),linear-gradient(0deg,rgba(3,8,18,.58) 0%,transparent 38%)}
-.hero-slide-card.center{border-color:rgba(220,250,255,.72);box-shadow:0 34px 66px rgba(0,0,0,.88),0 0 58px rgba(var(--accent-rgb),.52),0 18px 34px rgba(var(--accent-rgb),.22),var(--nk-spec-strong)}
-.hero-rating-chip,.hero-year-chip,.quality-badge{-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 4px 12px rgba(0,0,0,.36);}
-.hero-title{font-size:calc(27px * var(--title-fs));letter-spacing:-.4px;text-shadow:0 8px 28px rgba(0,0,0,.88),0 0 34px rgba(var(--accent-rgb),.28)}
-.hero-pill{background:var(--nk-glass-fill),rgba(5,11,22,.30);
-  -webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
-  border:1px solid var(--nk-edge);box-shadow:0 8px 20px rgba(0,0,0,.34),var(--nk-spec-strong);}
-.hero-pill.accent{background:linear-gradient(145deg,rgba(var(--accent-rgb),.36),rgba(var(--accent-rgb),.14));border-color:rgba(var(--accent-rgb),.66);box-shadow:0 8px 22px rgba(var(--accent-rgb),.30),var(--nk-spec-strong)}
-.btn-watch{border:1px solid rgba(255,255,255,.46);box-shadow:0 16px 38px rgba(255,54,60,.42),0 4px 14px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -10px 18px rgba(0,0,0,.16)}
-.btn-watch::after{display:block;animation:nkShine 3.4s ease-in-out infinite}
-@keyframes nkShine{0%{transform:translateX(-170%) skewX(-14deg)}52%,100%{transform:translateX(330%) skewX(-14deg)}}
-.hero-save-btn{background:var(--nk-glass-fill),rgba(5,11,22,.32);
-  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
-  border:1px solid var(--nk-edge);box-shadow:0 12px 28px rgba(0,0,0,.42),var(--nk-spec-strong);}
-.hero-dot{height:7px;background:rgba(255,255,255,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:width .28s var(--nk-ease),background .2s,box-shadow .2s}
-.hero-dot.active{width:30px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));box-shadow:0 0 14px rgba(var(--accent-rgb),.90),inset 0 1px 0 rgba(255,255,255,.55)}
-.hg-chip,.d-chip{background:var(--nk-glass-fill-soft);
-  border:1px solid var(--nk-edge-soft);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.26);
-  transition:transform .16s var(--nk-ease),background .2s,border-color .2s,box-shadow .2s,color .2s;}
-.hg-chip.active,.d-chip.active{background:linear-gradient(95deg,var(--accent-1),var(--accent-2));
-  border-color:rgba(255,255,255,.50);
-  box-shadow:0 8px 22px rgba(var(--accent-rgb),.42),inset 0 1px 0 rgba(255,255,255,.52);}
-.section-header h2{letter-spacing:-.25px}
-.sec-accent{width:5px;height:20px;background:linear-gradient(180deg,var(--accent-1),var(--accent-2));box-shadow:0 0 14px rgba(var(--accent-rgb),.80),inset 0 1px 0 rgba(255,255,255,.6)}
-.see-all-btn{background:var(--nk-glass-fill-soft);border:1px solid rgba(var(--accent-rgb),.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 6px 16px rgba(0,0,0,.26)}
-.card-img-wrap{border:1px solid rgba(255,255,255,var(--card-border-a));
-  box-shadow:0 14px 30px rgba(0,0,0,var(--card-shadow-a)),0 3px 10px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.28);
-  transition:transform .30s var(--nk-ease),box-shadow .30s var(--nk-ease),border-color .30s;}
-.card-img-wrap::after{background:linear-gradient(160deg,rgba(255,255,255,.20),transparent 30%),linear-gradient(115deg,transparent 46%,rgba(255,255,255,.09) 56%,transparent 68%),linear-gradient(0deg,rgba(3,8,18,.70) 0%,transparent 40%)}
-.card-img-wrap img{transition:transform .45s var(--nk-ease),filter .45s var(--nk-ease)}
-.card-title{letter-spacing:-.1px}
-.card-rating{background:rgba(4,10,20,.72);border:1px solid rgba(255,214,102,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 4px 12px rgba(0,0,0,.38)}
-.card-save-btn{background:rgba(6,12,24,.66);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 5px 14px rgba(0,0,0,.40)}
-.skeleton{background:linear-gradient(100deg,rgba(255,255,255,.045) 25%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.045) 75%);background-size:200% 100%}
-.overlay{background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%)}
-.drawer{background:var(--nk-glass-fill-soft),color-mix(in srgb,var(--bg) 80%,transparent);
-  -webkit-backdrop-filter:blur(calc(var(--glass-blur)*1.15)) saturate(var(--glass-sat));
-  backdrop-filter:blur(calc(var(--glass-blur)*1.15)) saturate(var(--glass-sat));
-  border-right:1px solid var(--nk-edge);
-  box-shadow:26px 0 64px rgba(0,0,0,.68),inset -1px 0 0 rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.24);}
-.drawer-logo{letter-spacing:-.3px}
-.drawer-close{background:var(--nk-glass-fill-soft);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-.drawer-search-wrap{background:rgba(255,255,255,.065);border:1px solid var(--nk-edge-soft);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 2px 8px rgba(0,0,0,.22)}
-.drawer-search-wrap:focus-within{border-color:rgba(var(--accent-rgb),.68);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14),inset 0 1px 0 rgba(255,255,255,.18)}
-.prov-item{background:var(--nk-glass-fill-soft);border:1px solid rgba(255,255,255,.09);border-radius:17px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .16s var(--nk-ease),background .2s,border-color .2s,box-shadow .2s}
-.prov-item.active{background:linear-gradient(135deg,rgba(var(--accent-rgb),.30),rgba(var(--accent-rgb),.10));border-color:rgba(var(--accent-rgb),.66);box-shadow:0 10px 26px rgba(var(--accent-rgb),.24),inset 0 1px 0 rgba(255,255,255,.34)}
-.prov-num{background:var(--nk-glass-fill);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
-.page-title{letter-spacing:-.5px}
-.panel-card{background:var(--nk-glass-fill-soft);
-  border:1px solid var(--nk-edge-soft);
-  box-shadow:0 14px 34px rgba(0,0,0,.34),var(--nk-spec-strong);}
-.prov-badge-sq{border:1px solid rgba(255,255,255,.44);box-shadow:0 8px 20px rgba(var(--accent-rgb),.36),inset 0 1px 0 rgba(255,255,255,.52)}
-.settings-hero-card{background:linear-gradient(135deg,rgba(var(--accent-rgb),.30),rgba(122,0,255,.18) 55%,rgba(255,255,255,.05));
-  border:1px solid rgba(var(--accent-rgb),.50);border-radius:24px;
-  box-shadow:var(--nk-shadow-lg),0 0 34px rgba(var(--accent-rgb),.20),var(--nk-spec-strong);}
-.settings-app-icon{border:1px solid rgba(255,255,255,.55);box-shadow:0 12px 28px rgba(var(--accent-rgb),.44),inset 0 1px 0 rgba(255,255,255,.62)}
-.panel-card{border-radius:22px}
-.acc-ic{background:linear-gradient(145deg,rgba(var(--accent-rgb),.26),rgba(var(--accent-rgb),.10));border:1px solid rgba(var(--accent-rgb),.44);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 6px 16px rgba(var(--accent-rgb),.20)}
-.seg-btn{background:rgba(255,255,255,.05);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .16s var(--nk-ease),background .2s,box-shadow .2s}
-.seg-btn.active{background:linear-gradient(95deg,var(--accent-1),var(--accent-2));border-color:rgba(255,255,255,.50);box-shadow:0 8px 22px rgba(var(--accent-rgb),.40),inset 0 1px 0 rgba(255,255,255,.52)}
-.theme-swatch,.bg-swatch{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:transform .16s var(--nk-ease),border-color .2s,box-shadow .2s}
-.theme-swatch.active,.bg-swatch.active{border-color:rgba(255,255,255,.85);box-shadow:0 8px 22px rgba(0,0,0,.36),0 0 0 2px rgba(var(--accent-rgb),.35),inset 0 1px 0 rgba(255,255,255,.34)}
-.theme-dot{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.36)}
-.nk-switch{background:rgba(255,255,255,.13);border:1px solid var(--nk-edge);box-shadow:inset 0 2px 7px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.20)}
-.nk-switch::after{background:linear-gradient(180deg,#ffffff,#dbe9f8);box-shadow:0 3px 10px rgba(0,0,0,.42),inset 0 1px 0 #fff}
-.nk-switch.on{background:linear-gradient(95deg,var(--accent-1),var(--accent-2));border-color:rgba(255,255,255,.48);box-shadow:0 6px 18px rgba(var(--accent-rgb),.42),inset 0 1px 0 rgba(255,255,255,.45)}
-.glass-preview,.look-preview{background:var(--nk-glass-fill),var(--glass-bg);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border:1px solid var(--glass-border);border-radius:18px;
-  box-shadow:var(--nk-shadow-md),var(--nk-spec-strong);}
-.setting-btn{background:var(--nk-glass-fill-soft);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 7px 18px rgba(0,0,0,.28)}
-.setting-btn.primary{box-shadow:0 8px 22px rgba(var(--accent-rgb),.28),inset 0 1px 0 rgba(255,255,255,.30)}
-.custom-row input[type="range"]{-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,rgba(var(--accent-rgb),.55),rgba(255,255,255,.13));box-shadow:inset 0 1px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);outline:none;cursor:pointer}
-.custom-row input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:21px;height:21px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#cfe6ff);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.46),0 0 14px rgba(var(--accent-rgb),.55),inset 0 1px 0 #fff;cursor:pointer}
-.custom-row input[type="range"]::-moz-range-thumb{width:21px;height:21px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#cfe6ff);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.46),0 0 14px rgba(var(--accent-rgb),.55);cursor:pointer}
-@media(hover:hover) and (pointer:fine){.card:hover .card-img-wrap{transform:translateY(-6px);
-    border-color:rgba(var(--accent-rgb),.62);
-    box-shadow:0 24px 46px rgba(0,0,0,.66),0 0 30px rgba(var(--accent-rgb),.30),inset 0 1px 0 rgba(255,255,255,.36);}
-.card:hover .card-img-wrap img{transform:scale(1.06);filter:saturate(1.12)}
-.prov-item:hover{transform:translateY(-2px);border-color:rgba(var(--accent-rgb),.44)}
-.hg-chip:hover,.d-chip:hover,.seg-btn:hover,.theme-swatch:hover{transform:translateY(-1px);border-color:rgba(var(--accent-rgb),.50)}
-.icon-btn:hover{border-color:rgba(var(--accent-rgb),.68);box-shadow:0 14px 32px rgba(0,0,0,.46),0 0 24px rgba(var(--accent-rgb),.34),var(--nk-spec-strong)}}
-@media(min-width:900px){.hero-stage{transform:scale(1.14);margin-bottom:40px}
-.hero-title{font-size:calc(34px * var(--title-fs))}}
-body.style-matte .header.scrolled,body.style-matte .drawer{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 96%,white 4%),var(--bg));}
-@media(prefers-reduced-motion:reduce){.btn-watch::after{animation:none}}
-:root{--nk-edge:rgba(255,255,255,.55);--nk-edge2:rgba(140,210,255,.28)}
-.src-domain{display:inline-flex;align-items:center;gap:6px;margin-top:5px;padding:4px 11px;border-radius:999px;
-  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
-  border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 var(--nk-edge),0 6px 16px rgba(0,0,0,.35);
-  backdrop-filter:blur(14px) saturate(190%);-webkit-backdrop-filter:blur(14px) saturate(190%)}
-.src-dot{box-shadow:0 0 10px 2px rgba(53,224,139,.85)}
-.hero-slide-card{border:1.5px solid rgba(190,230,255,.55);
-  box-shadow:0 30px 70px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.10) inset,0 1px 0 var(--nk-edge) inset,
-  0 -18px 34px rgba(0,140,255,.20) inset,0 18px 44px rgba(0,150,255,.30)}
-.hero-slide-card.center{box-shadow:0 34px 80px rgba(0,0,0,.92),0 0 64px rgba(var(--accent-rgb),.55),
-  0 1px 0 var(--nk-edge) inset,0 -20px 38px rgba(150,80,255,.24) inset}
-.hero-dots .hero-dot{transition:all .3s}
-.hero-dots .hero-dot.active{width:26px;background:linear-gradient(90deg,var(--accent-1),#a855f7);box-shadow:0 0 14px rgba(var(--accent-rgb),.9)}
-.btn-watch{background:linear-gradient(95deg,#ff7b00,#ff2e7e 55%,#a855f7);
-  box-shadow:0 16px 38px rgba(255,46,126,.5),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -10px 20px rgba(120,0,80,.35)}
-.hg-chip{border-color:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.35);
-  backdrop-filter:blur(14px) saturate(190%);-webkit-backdrop-filter:blur(14px) saturate(190%)}
-.hg-chip.active{background:linear-gradient(95deg,var(--accent-1),#7c3aed);color:#fff;border-color:rgba(255,255,255,.5);
-  box-shadow:0 10px 26px rgba(var(--accent-rgb),.55),inset 0 1px 0 rgba(255,255,255,.65)}
-.card-img-wrap{border:1px solid rgba(190,230,255,.34);
-  box-shadow:0 16px 34px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px rgba(0,140,255,.16)}
-.card-save-btn{backdrop-filter:blur(12px) saturate(190%);-webkit-backdrop-filter:blur(12px) saturate(190%);
-  border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.45)}
-.quality-badge,.card-rating{border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.panel-card{background:linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,.028) 55%,rgba(90,160,255,.05));
-  border:1px solid rgba(190,230,255,.30);
-  box-shadow:0 20px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -14px 28px rgba(0,110,255,.10);
-  backdrop-filter:blur(18px) saturate(200%);-webkit-backdrop-filter:blur(18px) saturate(200%)}
-input[type=range]{accent-color:var(--accent-1)}
-.custom-val{border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:2px 7px;background:rgba(255,255,255,.06)}
-.nk-row em{font-weight:700}
-.src-meta{transform:scale(.92);transform-origin:left center;opacity:.96}
-.hero-stage{height:348px;max-width:440px;margin-bottom:10px}
-.hero-slide-card{width:228px;height:330px;margin-left:-114px;border-radius:30px}
-.hero-title{font-size:31px;font-weight:800;text-shadow:0 4px 26px rgba(0,0,0,.8)}
-.hero-pill{padding:7px 16px;border-radius:999px;font-weight:700;border:1px solid rgba(255,255,255,.34);
-  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-.btn-watch{height:60px;border-radius:999px;font-size:17px;font-weight:800;padding:0 34px}
-.hero-save-btn{width:60px;height:60px;border-radius:20px}
-.card-img-wrap{border-radius:18px}
-.card-title{font-weight:700}
-.settings-hero-card{border-radius:26px;padding:20px 18px}
-.settings-app-icon{width:66px;height:66px;border-radius:50%;font-size:24px;
-  box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 34px rgba(var(--accent-rgb),.75),inset 0 2px 0 rgba(255,255,255,.6)}
-.theme-swatch{border-radius:20px;border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px rgba(0,0,0,.4)}
-.theme-dot{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 6px 16px rgba(0,0,0,.5)}
-.header{flex-wrap:wrap;row-gap:8px}
-.header .icon-btn:first-child{order:0}
-.src-meta{order:3;flex:1 1 100%;transform:none;opacity:1;display:flex;align-items:center;gap:10px}
-.src-title{font-size:19px;white-space:nowrap}
-.src-domain{margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.header{flex-wrap:nowrap}
-.src-meta{order:initial;flex:1 1 auto;transform:none;opacity:1;display:block}
-.src-domain{margin-top:5px}
-.card{contain:layout paint style;content-visibility:auto;contain-intrinsic-size:140px 230px}
-.scroll-row{contain:layout style;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.panel-card{backdrop-filter:blur(12px) saturate(170%);-webkit-backdrop-filter:blur(12px) saturate(170%)}
-.hg-chip,.card-save-btn,.quality-badge,.card-rating,.hero-pill{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.card{content-visibility:visible;contain-intrinsic-size:none}
-.scroll-row{min-height:0}
-.section-header{margin-top:10px}
-.hero-stage::after{filter:none}
-.hero-slide-card{transition:transform .46s cubic-bezier(.22,.9,.28,1),opacity .38s;will-change:transform;box-shadow:0 18px 38px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.45)}
-.hero-slide-card.center{box-shadow:0 22px 44px rgba(0,0,0,.88),0 0 34px rgba(var(--accent-rgb),.45),inset 0 1px 0 rgba(255,255,255,.72)}
-.hero-slide-card.left,.hero-slide-card.right{filter:none}
-.hero-pill,.hero-rating-chip,.hero-year-chip,.hero-save-btn{backdrop-filter:none;-webkit-backdrop-filter:none}
-.hero .btn-watch::after{animation:none}
-.hero-dot{transition:width .24s,background .2s}
-.hero-slide-card{transition:transform .38s cubic-bezier(.22,.9,.28,1),opacity .3s}
-.hero-slide-card .quality-badge{backdrop-filter:none;-webkit-backdrop-filter:none}
-.hero-slide-card.far-left,.hero-slide-card.far-right{box-shadow:0 10px 24px rgba(0,0,0,.7)}
-.hero-stage{will-change:transform}
-.hero .btn-watch{background:linear-gradient(95deg,var(--accent-1),var(--accent-2));
-  box-shadow:0 16px 38px rgba(var(--accent-rgb),.5),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -10px 20px rgba(0,0,0,.18)}
-.hero-slide-card{transition:transform .42s cubic-bezier(.22,1.15,.36,1),opacity .3s}
-.hero-slide-card.center{transform:scale(1.04) rotate(0deg)}
-.hero-slide-card.left{transform:translateX(-74px) translateZ(-100px) rotateY(26deg) rotate(-5deg) scale(.78);opacity:.6}
-.hero-slide-card.right{transform:translateX(74px) translateZ(-100px) rotateY(-26deg) rotate(5deg) scale(.78);opacity:.6}
-.hero-slide-card.far-left{transform:translateX(-128px) translateZ(-200px) rotateY(36deg) rotate(-9deg) scale(.64);opacity:.22}
-.hero-slide-card.far-right{transform:translateX(128px) translateZ(-200px) rotateY(-36deg) rotate(9deg) scale(.64);opacity:.22}
-.hero-slide-card.hidden{transform:translateZ(-260px) rotate(12deg) scale(.52);opacity:0}
-@media (prefers-reduced-motion:reduce){.hero-slide-card{transition-duration:.01ms}}
-.hero-slide-card.center{box-shadow:0 26px 52px rgba(var(--accent-rgb),.52),0 0 66px rgba(var(--accent-rgb),.62),0 12px 30px rgba(var(--accent-rgb),.34),inset 0 1px 0 rgba(255,255,255,.72)}
-.hero-slide-card.left,.hero-slide-card.right{box-shadow:0 18px 40px rgba(var(--accent-rgb),.30),0 0 34px rgba(var(--accent-rgb),.28),inset 0 1px 0 rgba(255,255,255,.40)}
-.hero-slide-card.far-left,.hero-slide-card.far-right{box-shadow:0 12px 28px rgba(var(--accent-rgb),.20)}
-.header{flex-wrap:nowrap!important}
-.src-meta{order:initial!important;flex:1 1 auto!important;flex-direction:column!important;
-  align-items:flex-start!important;justify-content:center!important;text-align:left!important;
-  transform:none!important;opacity:1!important}
-.src-title-row{justify-content:flex-start!important}
-.src-domain{align-self:flex-start!important;margin-top:5px}
-.new-badge{position:absolute;bottom:8px;right:8px;z-index:5;height:19px;padding:0 7px;border-radius:7px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:1px solid rgba(255,255,255,.55);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.6px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(var(--accent-rgb),.55)}
-.drawer{visibility:hidden;transition:transform .34s cubic-bezier(.22,1,.36,1),visibility 0s .34s}
-.drawer.open{visibility:visible;transition:transform .34s cubic-bezier(.22,1,.36,1),visibility 0s}
-.overlay{visibility:hidden;transition:opacity .28s,visibility 0s .28s}
-.overlay.active{visibility:visible;transition:opacity .28s,visibility 0s}
-.drawer:not(.open) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-
 .bottom-nav{position:fixed;bottom:calc(12px + var(--safe-bot));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:460px;z-index:140;height:68px;border-radius:34px;display:flex;align-items:center;padding:7px;background:linear-gradient(180deg,rgba(12,24,44,.95),rgba(6,12,24,.97));border:1px solid rgba(var(--accent-rgb),.42);box-shadow:0 20px 44px rgba(0,0,0,.84),0 0 22px rgba(var(--accent-rgb),.2),inset 0 1px 0 rgba(255,255,255,.38);overflow:hidden;touch-action:pan-y}
 .nav-item{position:relative;flex:1;height:100%;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:rgba(210,235,255,.64);font-size:11px;font-family:var(--font-head);font-weight:700;border-radius:26px;cursor:pointer;transition:.24s}
 .nav-item.active{color:#fff;transform:translateY(-1px);text-shadow:0 0 14px rgba(var(--accent-rgb),.65)}
@@ -650,9 +437,12 @@ input[type=range]{accent-color:var(--accent-1)}
 .nav-blob-pos.stretching .nav-blob-lens{transform:scaleX(1.15) scaleY(.92)}
 
 
-/* v15.8 nav background merge: floating pill, theme/background se match, original animation same */
-.bottom-nav{background:linear-gradient(180deg,color-mix(in srgb,var(--bg-top) 78%,transparent),color-mix(in srgb,var(--bg) 90%,transparent));box-shadow:0 14px 30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.3);contain:layout paint}
-.card{animation:none}
+/* v12.2: poster NEW badge + menu/nav/header liquid glass merge (sirf ye surfaces) */
+.new-badge{position:absolute;bottom:8px;right:8px;z-index:4;height:20px;padding:0 7px;border-radius:7px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:1px solid rgba(255,255,255,.52);box-shadow:0 3px 12px rgba(var(--accent-rgb),.45);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.4px;display:inline-flex;align-items:center;white-space:nowrap}
+body.card-overlay .new-badge{bottom:42px}
+.header,.header.scrolled,body.header-pill .header,body.header-pill .header.scrolled{background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),color-mix(in srgb,var(--bg) 62%,transparent);border:1px solid var(--glass-border);box-shadow:0 12px 30px rgba(0,0,0,.40),var(--nk-spec);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+.drawer{background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+.bottom-nav{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),color-mix(in srgb,var(--bg) 62%,transparent);border-color:var(--glass-border);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
 </style>
 </head>
 <body>
@@ -773,9 +563,9 @@ input[type=range]{accent-color:var(--accent-1)}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v15.8</span>
+    <span class="settings-ver-pill">v12.2</span>
   </div>
-  <div class="panel-card">
+  <div class="panel-card open">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="acc-body"><div class="acc-inner">
       <div class="opt-label">Background Mode</div><div class="bg-preset-row" id="bg-preset-row"></div>
@@ -1143,106 +933,25 @@ function getEndpoints(s){
   const L=l=>({recent:u('discover/movie',`with_original_language=${l}&${rel}`),movies:u('discover/movie',`with_original_language=${l}&${pop}`),series:u('discover/tv',`with_original_language=${l}&${pop}`)}),G=(m,t)=>({recent:u('discover/movie',`with_genres=${m}&${rel}`),movies:u('discover/movie',`with_genres=${m}&${pop}`),series:u('discover/tv',`with_genres=${t}&${pop}`)});
   return({bengali:L('bn'),hindi:L('hi'),bollywood:{recent:u('discover/movie',`with_original_language=hi&with_genres=35&${rel}`),movies:u('discover/movie',`with_original_language=hi&with_genres=35&${pop}`),series:u('discover/tv',`with_original_language=hi&${pop}`)},indian:{recent:u('discover/movie',`with_origin_country=IN&${rel}`),movies:u('discover/movie',`with_origin_country=IN&${pop}`),series:u('discover/tv',`with_origin_country=IN&${pop}`)},hollywood:{recent:u('movie/now_playing','region=US'),movies:u('movie/upcoming','region=US'),series:u('tv/on_the_air')},action:G(28,10759),kdrama:L('ko'),series:{recent:u('tv/on_the_air'),movies:u('movie/popular'),series:u('tv/top_rated')},scifi:G(878,10765),horror:G(27,9648),comedy:G(35,35),adventure:G(12,10759),turkish:L('tr'),crime:G(80,80),drama:G(18,18),anime:L('ja'),romance:G(10749,18),top:{recent:u('movie/top_rated'),movies:u('movie/top_rated','page=2'),series:u('tv/top_rated')}})[s.cat]||{recent:u('trending/movie/day'),movies:u('movie/popular'),series:u('tv/popular')};
 }
-/* v15.7 — loading kabhi atke nahi: har request par timeout, purani request cancel, fail ho toh aage badho */
-let nkHomeAbort=null;
-async function nkFetchJson(url,ms=9000,signal){
-  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),ms);
-  const onAbort=()=>ctl.abort();
-  if(signal){if(signal.aborted)ctl.abort();else signal.addEventListener('abort',onAbort,{once:true})}
-  try{const r=await fetch(url,{signal:ctl.signal});return await r.json()}
-  finally{clearTimeout(tm);if(signal)signal.removeEventListener('abort',onAbort)}
-}
-async function fetchList(url,fb,sn,signal){const c=a=>(a||[]).filter(x=>x&&x.poster_path).map(x=>normalizeItem(x,sn));let l=[];try{l=c((await nkFetchJson(url,9000,signal)).results)}catch(e){if(signal&&signal.aborted)throw e}if(l.length<8&&fb){try{const s=new Set(l.map(x=>x.title));c((await nkFetchJson(fb,7000,signal)).results).forEach(x=>{if(!s.has(x.title)){s.add(x.title);l.push(x)}})}catch(e){if(signal&&signal.aborted)throw e}}return l}
-/* v12.8.4 — Sections auto-update system (Recent / Movies / Web Series)
-   - Page khulte hi cached content turant, fresh data background mein (SWR)
-   - Movies: nayi release front par; Series: naye episode + nayi series front par
-   - Recent: latest movies + series combined, date ke hisaab se
-   - Har 10 min background check (sirf tab visible ho), tab wapas aane par bhi
-   - Data same ho toh re-render nahi (scroll/hero reset nahi hoga) */
-let nkHomeSeq=0,nkHomeSig='',nkLastHomeFetch=0,nkLastTouch=0,nkAutoStarted=false,nkHeroDragging=false;const nkEpDateCache={};
-document.addEventListener('touchstart',()=>{nkLastTouch=Date.now()},{passive:true});
-document.addEventListener('mousedown',()=>{nkLastTouch=Date.now()});
-function nkDateStr(daysAgo){const d=new Date(Date.now()-daysAgo*864e5);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-/* v15.6 — NEW badge sirf sach mein naye content par: release date ya verified naya-episode date pichhle 14 din mein ho. Date na mile toh badge nahi; purana isNew flag/fake rdate badge nahi dega. */
+async function fetchList(url,fb,sn){const c=a=>(a||[]).filter(x=>x&&x.poster_path).map(x=>normalizeItem(x,sn));let l=c((await(await fetch(url)).json()).results);if(l.length<8&&fb){const s=new Set(l.map(x=>x.title));c((await(await fetch(fb)).json()).results).forEach(x=>{if(!s.has(x.title)){s.add(x.title);l.push(x)}})}return l}
+function dateDaysAgo(n){const d=new Date(Date.now()-n*864e5);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function isNewItem(it){if(!it)return false;const chk=d=>{if(!d)return false;const t=new Date(d+'T00:00:00').getTime();if(!t)return false;const age=Date.now()-t;return age>=-864e5&&age<=14*864e5};return chk(it.date)||chk(it.epDate)}
-function nkFreshUrl(url,kind){
-  try{const x=new URL(url),today=getTodayStr(),p=new URLSearchParams();
-    ['api_key','with_original_language','with_genres','with_origin_country'].forEach(k=>{const v=x.searchParams.get(k);if(v)p.set(k,v)});
-    if(kind==='movie'){p.set('sort_by','primary_release_date.desc');p.set('primary_release_date.gte',nkDateStr(120));p.set('primary_release_date.lte',today);p.set('vote_count.gte','25');return`${TMDB_BASE}/discover/movie?${p}`}
-    if(kind==='tvNew'){p.set('sort_by','first_air_date.desc');p.set('first_air_date.gte',nkDateStr(180));p.set('first_air_date.lte',today);p.set('vote_count.gte','8');return`${TMDB_BASE}/discover/tv?${p}`}
-    p.set('sort_by','popularity.desc');p.set('air_date.gte',nkDateStr(14));p.set('air_date.lte',today);p.set('vote_count.gte','15');return`${TMDB_BASE}/discover/tv?${p}`}
-  catch(e){return url}
-}
-function nkMerge(fresh,base,freshLimit){const seen=new Set(),out=[];const push=it=>{const k=(it.media||'')+'|'+String(it.title||'').toLowerCase();if(it.title&&!seen.has(k)){seen.add(k);out.push(it);return true}return false};let fc=0;for(const it of fresh){if(fc>=freshLimit)break;if(push(it))fc++}base.forEach(push);return out.slice(0,14)}
-/* v12.8.5 — Recent = recently updated SAB kuch (movies + web series, latest pehle).
-   Hero posters SIRF isi Recent list ke top titles se aate hain, aur kahin se nahi (Nomaan rule). */
-function nkRecentList(fresh,base){const seen=new Set(),out=[],cutoff=nkDateStr(180),today=getTodayStr();const push=it=>{const k=(it.media||'')+'|'+String(it.title||'').toLowerCase();if(it.title&&it.img&&!seen.has(k)){seen.add(k);out.push(it)}};[...fresh].sort((a,b)=>(b.rdate||b.date||'').localeCompare(a.rdate||a.date||'')).forEach(push);base.filter(x=>x.date&&x.date>=cutoff&&x.date<=today).sort((a,b)=>b.date.localeCompare(a.date)).forEach(it=>{if(!it.rdate)it.rdate=it.date;push(it)});return out.slice(0,14)}
-function nkSig(d){return d.map(l=>l.map(x=>(x.media||'')+'|'+x.title+'|'+(x.rdate||x.date||'')+'|'+(x.epDate||'')+'|'+(x.quality||'')+'|'+(x.rating||'')).join(',')).join(';;')}
-async function loadHomeData(cat,force=false,silent=false,_retry=0){
-  const k=`${activeSite.label}_${cat}_${activeHomeGenre}`;
-  let cached=homeCache[k];
-  if(!cached){const pc=lsGet('nk_home_cache_v1',{})||{};if(pc[k]&&pc[k].d){cached=pc[k];homeCache[k]=cached}
-    else{const anyK=Object.keys(pc).filter(x=>pc[x]&&pc[x].d&&pc[x].d[0]&&pc[x].d[0].length).sort((a,b)=>(pc[b].ts||0)-(pc[a].ts||0))[0];
-      if(anyK&&!nkHomeSig){const cs0=nkSig(pc[anyK].d);renderHomeUI(...pc[anyK].d);nkHomeSig=cs0}}}
-  let shownCache=false;
-  if(cached&&cached.d&&cached.d[0]&&cached.d[0].length){
-    const cs=nkSig(cached.d);
-    if(cs!==nkHomeSig){renderHomeUI(...cached.d);nkHomeSig=cs}
-    shownCache=true;
-    if(!force&&Date.now()-cached.ts<120000)return;
-  }
-  const seq=++nkHomeSeq;
-  if(nkHomeAbort)try{nkHomeAbort.abort()}catch(e){}
-  nkHomeAbort=new AbortController();const sig=nkHomeAbort.signal;
-  try{
-    const u=getEndpoints(activeSite),fb=`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}`,safe=p=>p.catch(()=>[]);
-    const pBase=[safe(fetchList(u.recent,fb,activeSite.name,sig)),safe(fetchList(u.movies,fb,activeSite.name,sig)),safe(fetchList(u.series,fb,activeSite.name,sig))];
-    const pFresh=[safe(fetchList(nkFreshUrl(u.movies,'movie'),'',activeSite.name,sig)),safe(fetchList(nkFreshUrl(u.series,'tvNew'),'',activeSite.name,sig)),safe(fetchList(nkFreshUrl(u.series,'tvEp'),'',activeSite.name,sig))];
-    /* progressive: Recent aate hi dikhao, baaki lists ka wait mat karo */
-    if(!silent&&!shownCache)pBase[0].then(lR0=>{if(seq!==nkHomeSeq||!lR0.length)return;const d0=[nkRecentList([],lR0),[],[]];if(d0[0].length&&nkSig(d0)!==nkHomeSig){renderHomeUI(...d0);nkHomeSig=nkSig(d0)}});
-    const[lR,lM,lS]=await Promise.all(pBase);
-    if(seq!==nkHomeSeq)return;
-    if(!silent&&!shownCache&&(lR.length||lM.length||lS.length)){
-      const d0=[nkRecentList([],lR),lM.slice(0,14),lS.slice(0,14)];
-      if(d0[0].length){const s0=nkSig(d0);if(s0!==nkHomeSig){renderHomeUI(...d0);nkHomeSig=s0}}
-    }
-    const[lMF,lSN,lSE]=await Promise.all(pFresh);
-    if(!lR.length&&!lM.length&&!lMF.length)throw new Error('empty');
-    lMF.forEach(it=>{it.rdate=it.date});lSN.forEach(it=>{it.rdate=it.date});
-    lSE.forEach(it=>{const c=nkEpDateCache[it.id];it.epDate=(c&&c!=='none')?c:'';it.isNew=!!it.epDate;it.rdate=it.epDate||nkDateStr(7)});
-    const build=()=>{const freshRecent=[...lMF,...lSN,...lSE].filter(x=>x.rdate||x.date);return[nkRecentList(freshRecent,lR),nkMerge(lMF,lM,8),nkMerge([...lSE,...lSN],lS,10)]};
-    const save=d=>{homeCache[k]={ts:Date.now(),d};nkLastHomeFetch=Date.now();try{const pc=lsGet('nk_home_cache_v1',{});pc[k]=homeCache[k];const ks=Object.keys(pc);while(ks.length>20)delete pc[ks.shift()];lsSet('nk_home_cache_v1',pc)}catch(e){}};
-    const d=build();save(d);
-    if(seq===nkHomeSeq){
-      const s2=nkSig(d);
-      if(s2!==nkHomeSig){
-        const applyHome=()=>{if(seq!==nkHomeSeq||nkSig(d)===nkHomeSig)return;if(nkHeroDragging){setTimeout(applyHome,1500);return}renderHomeUI(...d);nkHomeSig=s2};
-        if(silent&&Date.now()-nkLastTouch<6000)setTimeout(applyHome,7000);
-        else applyHome();
-      }
-      $('setting-last-updated').innerText=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-    }
-    const needEp=lSE.slice(0,12).filter(it=>it.id&&nkEpDateCache[it.id]===undefined);
-    if(needEp.length)Promise.all(needEp.map(async it=>{try{const dd=await nkFetchJson(`${TMDB_BASE}/tv/${it.id}?api_key=${TMDB_API_KEY}`,6000),today=getTodayStr(),last=dd.last_episode_to_air?.air_date||dd.last_air_date||'',next=dd.next_episode_to_air?.air_date||'';it.epDate=(last&&last>=nkDateStr(14)&&last<=today)?last:'';it.isNew=!!it.epDate;it.rdate=it.epDate||last||it.date||'';nkEpDateCache[it.id]=it.epDate||'none'}catch(e){}})).then(()=>{if(seq!==nkHomeSeq)return;const d2=build(),s3=nkSig(d2);save(d2);if(s3!==nkHomeSig&&!nkHeroDragging){renderHomeUI(...d2);nkHomeSig=s3}});
-  }catch(e){
-    if(seq!==nkHomeSeq)return;
-    if(!cached&&_retry<2){if(!silent)showToast('Network slow — dobara try kar raha hoon');setTimeout(()=>{if(seq===nkHomeSeq)loadHomeData(cat,true,silent,_retry+1)},2500)}
-    else if(!silent&&!cached){showToast('Load nahi hua — net check karke app dobara kholo');const ht=$('hero-title');if(ht&&ht.innerText==='Loading titles...')ht.innerText='Load nahi hua, dobara try karo'}
-  }
+function freshHomeUrl(url,kind){try{const x=new URL(url),today=getTodayStr(),p=new URLSearchParams();['api_key','with_original_language','with_genres','with_origin_country'].forEach(k=>{const v=x.searchParams.get(k);if(v)p.set(k,v)});if(kind==='movie'){p.set('sort_by','primary_release_date.desc');p.set('primary_release_date.gte',dateDaysAgo(120));p.set('primary_release_date.lte',today);p.set('vote_count.gte','8');return`${TMDB_BASE}/discover/movie?${p}`}if(kind==='tvNew'){p.set('sort_by','first_air_date.desc');p.set('first_air_date.gte',dateDaysAgo(180));p.set('first_air_date.lte',today);p.set('vote_count.gte','8');return`${TMDB_BASE}/discover/tv?${p}`}p.set('sort_by','popularity.desc');p.set('air_date.gte',dateDaysAgo(14));p.set('air_date.lte',today);p.set('vote_count.gte','15');return`${TMDB_BASE}/discover/tv?${p}`}catch(e){return url}}
+function mergeFresh(fresh,base,limit){const seen=new Set(),out=[],push=it=>{const k=(it.media||'')+'|'+String(it.title||'').toLowerCase();if(it.title&&!seen.has(k)){seen.add(k);out.push(it);return true}return false};let fc=0;for(const it of fresh){if(fc>=limit)break;if(push(it))fc++}base.forEach(push);return out.slice(0,14)}
+function recentHomeList(fresh,base){const seen=new Set(),out=[],cutoff=dateDaysAgo(180),today=getTodayStr(),push=it=>{const k=(it.media||'')+'|'+String(it.title||'').toLowerCase();if(it.title&&it.img&&!seen.has(k)){seen.add(k);out.push(it)}};[...fresh].sort((a,b)=>(b.rdate||b.date||'').localeCompare(a.rdate||a.date||'')).forEach(push);base.filter(x=>x.date&&x.date>=cutoff&&x.date<=today).sort((a,b)=>b.date.localeCompare(a.date)).forEach(it=>{if(!it.rdate)it.rdate=it.date;push(it)});if(out.length<5)base.forEach(push);return out.slice(0,14)}
+async function loadHomeData(cat,force=false,silent=false){
+  const k=`${activeSite.label}_${cat}_${activeHomeGenre}`;if(!force&&homeCache[k]&&Date.now()-homeCache[k].ts<45000){renderHomeUI(...homeCache[k].d);return}
+  try{const u=getEndpoints(activeSite),fb=`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}`,safe=p=>p.catch(()=>[]),[l1,l2,l3,lMF,lSN,lSE]=await Promise.all([fetchList(u.recent,fb,activeSite.name),fetchList(u.movies,fb,activeSite.name),fetchList(u.series,fb,activeSite.name),safe(fetchList(freshHomeUrl(u.movies,'movie'),'',activeSite.name)),safe(fetchList(freshHomeUrl(u.series,'tvNew'),'',activeSite.name)),safe(fetchList(freshHomeUrl(u.series,'tvEp'),'',activeSite.name))]);lSE.forEach(it=>{it.epDate=dateDaysAgo(7);it.rdate=it.epDate});const d=[recentHomeList([...lMF,...lSN,...lSE],l1),mergeFresh(lMF,l2,8),mergeFresh([...lSE,...lSN],l3,10)];homeCache[k]={ts:Date.now(),d};renderHomeUI(...d);$('setting-last-updated').innerText=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){if(!silent)showToast('Network slow — retrying')}
 }
 function manualRefreshHome(){showToast('Refreshing...');loadHomeData(activeSite.cat||'trending',true,false).then(()=>showToast('Updated Live'))}
-function startHomeAutoUpdate(){
-  clearInterval(homeAutoTimer);
-  const tick=()=>{if(document.visibilityState!=='visible')return;if($('details-view').classList.contains('open')||$('seeall-view').classList.contains('open')||$('drawer').classList.contains('open'))return;loadHomeData(activeSite.cat||'trending',true,true)};
-  homeAutoTimer=setInterval(tick,600000);
-  if(!nkAutoStarted){nkAutoStarted=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-nkLastHomeFetch>600000)tick()})}
-}
+function startHomeAutoUpdate(){clearInterval(homeAutoTimer);homeAutoTimer=setInterval(()=>{if(document.visibilityState==='visible')loadHomeData(activeSite.cat||'trending',true,true)},180000)}
+
 function addRecentlyViewed(it){if(!it||!it.title)return;recentViewed=[it,...recentViewed.filter(x=>x.title!==it.title)].slice(0,12);lsSet('nk_recent_viewed_v1',recentViewed);renderRecentlyViewed()}
 function clearRecentlyViewed(){recentViewed=[];lsSet('nk_recent_viewed_v1',[]);renderRecentlyViewed();showToast('Cleared Continue')}
 function renderRecentlyViewed(){const w=$('recent-viewed-wrap');if(!recentViewed.length){w.style.display='none';return}w.style.display='block';registerItems(recentViewed);$('list-continue').innerHTML=recentViewed.map(buildCardHTML).join('')}
 
 function buildCardHTML(it,i){const q=normQ(it.quality),sv=savedMovies.some(m=>m.title===it.title),t=esc(it.title);return`<div class="card tap" data-open-title="${t}" style="animation-delay:${Math.min(i*22,200)}ms"><div class="card-img-wrap" style="background:${gradForTitle(it.title)}"><div class="card-initials">${getInitials(it.title)}</div>${it.img?`<img src="${it.img}" loading="lazy" decoding="async" onerror="this.style.opacity='0'">`:''}<button class="card-save-btn ${sv?'saved':''}" type="button" data-save-title="${t}"><svg class="ic" viewBox="0 0 24 24" fill="${sv?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button><span class="quality-badge ${q==='4K'?'q-4k':''}">${q}</span>${isNewItem(it)?'<span class="new-badge">NEW</span>':''}<span class="card-rating">${SVG_STAR} ${it.rating||'7.2'}</span></div><div class="card-title">${t}</div><div class="card-sub">${it.year} · ${esc(it.genre)}</div></div>`}
-function renderHomeUI(r,m,s){registerItems(r);registerItems(m);registerItems(s);if(!r.length)return;const rows=['list-recent','list-movies','list-series'],sc=rows.map(id=>$(id)?$(id).scrollLeft:0),curT=heroSlides[heroIndex]?.title;heroSlides=r.filter(x=>x.img).slice(0,5);/* hero = sirf Recent ke top 5 */const ni=heroSlides.findIndex(x=>x.title===curT);heroIndex=ni>=0?ni:Math.min(heroIndex,heroSlides.length-1);renderHeroStage();startHeroAuto();$('list-recent').innerHTML=r.map(buildCardHTML).join('');$('list-movies').innerHTML=m.map(buildCardHTML).join('');$('list-series').innerHTML=s.map(buildCardHTML).join('');rows.forEach((id,i)=>{if($(id))$(id).scrollLeft=sc[i]});$('quick-chips').innerHTML=heroSlides.map(x=>`<button class="quick-chip tap" type="button" data-hist-q="${esc(x.title)}">${esc(x.title)}</button>`).join('');if($('view-saved').classList.contains('active'))loadSaved()}
+function renderHomeUI(r,m,s){registerItems(r);registerItems(m);registerItems(s);if(!r.length)return;heroSlides=r.slice(0,5);heroIndex=Math.min(heroIndex,heroSlides.length-1);renderHeroStage();startHeroAuto();$('list-recent').innerHTML=r.map(buildCardHTML).join('');$('list-movies').innerHTML=m.map(buildCardHTML).join('');$('list-series').innerHTML=s.map(buildCardHTML).join('');$('quick-chips').innerHTML=heroSlides.map(x=>`<button class="quick-chip tap" type="button" data-hist-q="${esc(x.title)}">${esc(x.title)}</button>`).join('');if($('view-saved').classList.contains('active'))loadSaved()}
 function heroDiff(i){let d=i-heroIndex;if(d>Math.floor(heroSlides.length/2))d-=heroSlides.length;if(d<-Math.floor(heroSlides.length/2))d+=heroSlides.length;return{diff:d,cls:{0:'center','-1':'left',1:'right','-2':'far-left',2:'far-right'}[d]||'hidden'}}
 function syncHeroSaveBtn(){const b=$('hero-save-btn'),s=heroSlides[heroIndex];if(!b||!s)return;const on=savedMovies.some(m=>m.title===s.title);b.classList.toggle('saved',on);b.querySelector('svg')?.setAttribute('fill',on?'currentColor':'none')}
 function toggleSaveHero(){if(heroSlides[heroIndex]){saveMovieObj(heroSlides[heroIndex]);syncHeroSaveBtn()}}
@@ -1369,7 +1078,7 @@ function updateSearchTabs(){const av=sites.filter(isDirectSite).length;$('tab-co
 function renderSearchResults(q){const b={available:[],manual:[]};sites.forEach((s,i)=>b[isDirectSite(s)?'available':'manual'].push({s,i}));const sh=searchTab==='all'?['available','manual']:[searchTab];$('search-results').innerHTML=sh.map(k=>{const l=b[k];if(!l.length)return'';const m=k==='manual';return`<div class="search-section-wrap"><div class="search-section-bar${m?' manual':''}"><div class="search-section-title">${m?'Manual Copy Sites':'Direct Search'}</div><span class="search-section-count">${l.length}</span></div>${l.map(({s,i})=>`<div class="provider-result-card tap" data-site-idx="${i}" data-site-query="${esc(q)}"><div class="prov-badge-sq${m?' manual':''}">${esc(s.label.slice(0,2).toUpperCase())}</div><div class="prov-result-info"><strong>${esc(s.label)}</strong><span>${m?`Tap to copy "${esc(q)}"`:(s.tmdbRoute?`Direct TMDB Match · ${esc(getCleanDomain(s.base))}`:esc(getCleanDomain(s.base)))}</span></div><span class="prov-action-pill${m?' manual':''}">${m?'Copy':'Open ↗'}</span></div>`).join('')}</div>`}).join('')||`<div class="saved-empty">No sites found</div>`;updateSearchTabs()}
 function executeSearchAllSites(){const q=$('search-input').value.trim();if(!q){showToast('Type a movie or series name');return}if(lastTopMatch&&lastTopMatch.title.toLowerCase()!==q.toLowerCase())lastTopMatch=null;saveSearchHistory(q);searchActive=true;lastSearchQuery=q;searchTab='all';$('search-tabs').classList.add('show');$('quick-chips-wrap').style.display='none';renderSearchResults(q);fetchLiveTmdbSuggest(q);showToast(`Searching ${sites.length} sites`)}
 
-function buildBackupObj(){return{app:'NK Flix',version:'12.1',theme:currentTheme,prefs,savedMovies,customSites,favSites,titleMeta,history:histLoad(),glass:{blur:localStorage.getItem('nk_glass_blur'),alpha:localStorage.getItem('nk_glass_alpha'),border:localStorage.getItem('nk_glass_border'),sat:localStorage.getItem('nk_glass_sat'),glow:localStorage.getItem('nk_glass_glow')}}}
+function buildBackupObj(){return{app:'NK Flix',version:'12.2',theme:currentTheme,prefs,savedMovies,customSites,favSites,titleMeta,history:histLoad(),glass:{blur:localStorage.getItem('nk_glass_blur'),alpha:localStorage.getItem('nk_glass_alpha'),border:localStorage.getItem('nk_glass_border'),sat:localStorage.getItem('nk_glass_sat'),glow:localStorage.getItem('nk_glass_glow')}}}
 function exportBackup(){const bl=new Blob([JSON.stringify(buildBackupObj(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='nk-flix-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast('Backup exported!')}
 function copyBackupCode(){copyText(JSON.stringify(buildBackupObj()));showToast('Backup copied!')}
 function importBackup(ev){const f=ev.target.files?.[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.prefs)prefs={...DEFAULT_PREFS,...d.prefs};if(Array.isArray(d.savedMovies))savedMovies=d.savedMovies;if(Array.isArray(d.customSites))customSites=d.customSites;if(Array.isArray(d.favSites))favSites=d.favSites;if(d.titleMeta&&typeof d.titleMeta==='object')titleMeta=d.titleMeta;if(Array.isArray(d.history))histSave(d.history);if(d.theme)localStorage.setItem('nk_theme',d.theme);if(d.glass)Object.entries(d.glass).forEach(([k,v])=>{if(v!=null)localStorage.setItem('nk_glass_'+k,v)});lsSet('nk_prefs_v10',prefs);lsSet('saved_movies_v2',savedMovies);lsSet('nk_custom_sites_v1',customSites);lsSet('nk_fav_sites_v1',favSites);saveTitleMeta();location.reload()}catch(e){showToast('Invalid JSON')}};fr.readAsText(f)}
