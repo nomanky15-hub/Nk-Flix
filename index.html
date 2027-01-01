@@ -995,7 +995,8 @@ body.style-bento .bottom-nav,body.nav-compact .bottom-nav{
 .nav-item,.nav-item.active{transform:none!important;text-shadow:none!important;transition:color .24s}
 .nav-item .ic,.nav-item.active .ic{transform:none!important;transition:none}
 .back-top-btn{box-shadow:none!important}
-.new-badge{position:absolute;top:42px;left:8px;z-index:5;height:19px;padding:0 7px;border-radius:7px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:1px solid rgba(255,255,255,.55);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.6px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(var(--accent-rgb),.55)}
+/* v12.8.13 — NEW badge neeche right kone par (Chief ka order, green circle wali jagah); rating neeche left mein hai */
+.new-badge{position:absolute;bottom:8px;right:8px;z-index:5;height:19px;padding:0 7px;border-radius:7px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:1px solid rgba(255,255,255,.55);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.6px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(var(--accent-rgb),.55)}
 /* v12.8.12 — Floating pill WAPAS (Chief ka order) + gole ki asli wajah fix.
    Gole nav ke kone nahi the: band See-all view screen ke neeche transform se
    chhupa tha, lekin uske do glass button (back + random, 42px, radius 16,
@@ -1043,6 +1044,44 @@ body.nav-compact .bottom-nav{height:58px!important}
 .seeall-view:not(.open) .seeall-back,.seeall-view:not(.open) .seeall-rand,
 .details-view:not(.open) .det-back,.drawer:not(.open) *{
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* v12.8.13 — Sirf navigation floating pill par liquid glass (Chief ka order:
+   "jaisa baakiyon mein laga hai, sirf ismein nahi laga, ismein lagao").
+   Glass recipe bilkul header-pill wali hai: --nk-glass-fill + bg 58% mix,
+   blur(var(--glass-blur)) saturate(var(--glass-sat)), --nk-edge border,
+   --nk-shadow-md + --nk-spec-strong inset highlight. Settings ke Glass
+   sliders se nav bhi saath badlega, baaki system jaisa.
+   Gole wali purani problem dobara NAHI aani chahiye: band views ka
+   visibility:hidden fix upar intact hai, nav par transform/contain/clip/
+   pseudo layer kuch nahi joda — sirf background/blur/border/shadow badla.
+   Buttons, jagah, size, active pill sab same. */
+.bottom-nav,body.nav-compact .bottom-nav{
+  background:var(--nk-glass-fill),color-mix(in srgb,var(--bg) 58%,transparent)!important;
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))!important;
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))!important;
+  border:1px solid var(--nk-edge)!important;
+  box-shadow:var(--nk-shadow-md),var(--nk-spec-strong)!important;
+  transform:none!important;clip-path:none!important;contain:none!important;
+  will-change:auto!important}
+.bottom-nav::before,.bottom-nav::after{content:none!important;display:none!important}
+/* Matte preset ka character: glass nahi, solid matte (cards jaisa) */
+body.style-matte .bottom-nav{
+  background:rgba(12,18,28,.97)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border-color:rgba(255,255,255,.14)!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08)!important}
+/* Cyber preset: glass + halka accent kinara/glow (cards jaisa) */
+body.style-cyber .bottom-nav{
+  border-color:rgba(var(--accent-rgb),.46)!important;
+  box-shadow:var(--nk-shadow-md),0 0 26px rgba(var(--accent-rgb),.30),var(--nk-spec-strong)!important}
+/* Bento preset: flat glass, halki border, shadow nahi (cards jaisa) */
+body.style-bento .bottom-nav{
+  background:var(--nk-glass-fill-soft),color-mix(in srgb,var(--bg) 66%,transparent)!important;
+  border-color:rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20)!important}
+/* Backdrop-filter na ho toh solid glass fallback (header jaisa) */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .bottom-nav{background:linear-gradient(180deg,rgba(20,36,60,.97),rgba(7,14,27,.98))!important}
+}
 </style>
 </head>
 <body>
@@ -1164,7 +1203,7 @@ body.nav-compact .bottom-nav{height:58px!important}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.8.12</span>
+    <span class="settings-ver-pill">v12.8.13</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1241,7 +1280,7 @@ body.nav-compact .bottom-nav{height:58px!important}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.12 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.13 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1780,7 +1819,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.8.12';
+const NK_VERSION='12.8.13';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
