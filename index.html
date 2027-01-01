@@ -972,6 +972,30 @@ img{content-visibility:visible}
 .det-back{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,18,32,.88)}
 .det-backdrop{filter:none;opacity:.55}
 .details-view .card{contain:none}
+
+/* v12.8.7 — Header Source LEFT lock + bottom nav extra gole fix.
+   Root cause 1: v12.3 layer ka align-items:center .src-meta par reh gaya tha.
+   v12.4 me display:block se wo chhup gaya, lekin top-search band karne par JS
+   inline display:flex lagata tha -> column flex + align center = Source beech
+   me chala jata tha. Ab Source har style/preset me menu ke paas LEFT hi
+   rahega, domain pill uske neeche, search right, header me logo nahi. */
+header.header{flex-wrap:nowrap;justify-content:flex-start;text-align:left}
+header.header .nk-logo-wrap{display:none!important}
+header.header>.icon-btn:first-child{order:0;flex-shrink:0}
+header.header .src-meta{order:1;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:2px;transform:none;opacity:1;margin:0}
+header.header .src-title-row{justify-content:flex-start;width:auto;max-width:100%}
+header.header .src-domain{align-self:flex-start;margin-top:5px}
+header.header #top-search-wrap{order:2}
+header.header #top-search-toggle-btn{order:3;margin-left:0;flex-shrink:0}
+/* Root cause 2: bottom-nav par backdrop-filter blur + 999px radius + transform
+   Android Chrome me kone par khali gole/square artifacts bana raha tha jo
+   Home/Settings ko dhak rahe the. Ab solid background, blur nahi, clip lock —
+   nav saaf dikhega, asli 4 buttons waise hi rahenge. */
+.bottom-nav{overflow:hidden;isolation:isolate;clip-path:inset(0 round 999px);backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,rgba(24,44,82,.97),rgba(8,16,34,.98))}
+.bottom-nav::before,.bottom-nav::after,.bottom-nav .nav-item::before,.bottom-nav .nav-item::after{content:none!important;display:none!important}
+.bottom-nav .nav-blob-pos{top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/4);z-index:1;pointer-events:none}
+.bottom-nav .nav-blob-lens{inset:0;border-radius:999px}
+.bottom-nav .nav-item{z-index:2}
 </style>
 </head>
 <body>
@@ -1093,7 +1117,7 @@ img{content-visibility:visible}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.8.6</span>
+    <span class="settings-ver-pill">v12.8.7</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1170,7 +1194,7 @@ img{content-visibility:visible}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.6 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.7 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1676,7 +1700,7 @@ function handleSearchInput(){const q=$('search-input').value.trim();$('search-cl
 async function fetchLiveTmdbSuggest(q){const sq=++liveSearchSeq;try{const d=await(await fetch(`${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`)).json();if(sq!==liveSearchSeq)return;const l=(d.results||[]).filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).slice(0,10).map(x=>normalizeItem(x,activeSite.name));if(!l.length){$('tmdb-suggest-wrap').classList.remove('show');lastTopMatch=null;return}registerItems(l);lastTopMatch=l[0];tmdbQueryCache.set(q.toLowerCase(),l[0]);$('tmdb-suggest-row').innerHTML=l.map(m=>`<div class="sug-card tap" data-open-title="${esc(m.title)}"><div class="sug-img"><img src="${m.img}" alt="${esc(m.title)}" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div><div class="t">${esc(m.title)}</div><span>${m.year} · ★${m.rating}</span></div>`).join('');$('tmdb-suggest-wrap').classList.add('show')}catch(e){}}
 function clearGlobalSearch(){$('search-input').value='';handleSearchInput();$('search-input').focus()}
 function copyText(s){s=String(s||'');if(!s)return;try{const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}catch(e){}navigator.clipboard?.writeText(s).catch(()=>{})}
-function toggleTopSearch(){const on=$('top-search-wrap').classList.toggle('active');$('src-meta').style.display=on?'none':'flex';$('top-search-toggle-btn').classList.toggle('active',on);if(on){$('top-search-input').placeholder=`Search on ${activeSite.label}...`;$('top-search-input').focus()}else $('top-search-clear').style.display='none'}
+function toggleTopSearch(){const on=$('top-search-wrap').classList.toggle('active');$('src-meta').style.display=on?'none':'';$('top-search-toggle-btn').classList.toggle('active',on);if(on){$('top-search-input').placeholder=`Search on ${activeSite.label}...`;$('top-search-input').focus()}else $('top-search-clear').style.display='none'}
 function handleTopSearchInput(){$('top-search-clear').style.display=$('top-search-input').value?'flex':'none'}
 function clearTopSearch(){$('top-search-input').value='';$('top-search-clear').style.display='none';$('top-search-input').focus()}
 function executeTopSingleSiteSearch(){const q=$('top-search-input').value.trim();if(!q)return;saveSearchHistory(q);openSiteForQueryOrItem(activeSite,q,null)}
@@ -1727,7 +1751,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.8.6';
+const NK_VERSION='12.8.7';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
