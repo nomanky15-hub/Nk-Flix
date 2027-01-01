@@ -1211,6 +1211,18 @@ body.style-matte .bottom-nav{
 .nav-blob-lens::after{content:'';position:absolute;top:2px;left:12px;right:12px;height:40%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent)}
 .nav-blob-pos.stretching .nav-blob-lens{transform:scaleX(1.15) scaleY(.92)}
 .bottom-nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* v14.6 original nav final */
+.bottom-nav{position:fixed!important;bottom:calc(12px + var(--safe-bot))!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 24px)!important;max-width:460px!important;z-index:140!important;height:68px!important;border-radius:34px!important;display:flex!important;align-items:center!important;padding:7px!important;background:linear-gradient(180deg,rgba(12,24,44,.95),rgba(6,12,24,.97))!important;border:1px solid rgba(var(--accent-rgb),.42)!important;box-shadow:0 20px 44px rgba(0,0,0,.84),0 0 22px rgba(var(--accent-rgb),.2),inset 0 1px 0 rgba(255,255,255,.38)!important;overflow:hidden!important;touch-action:pan-y}
+.nav-item{position:relative!important;flex:1!important;height:100%!important;z-index:3!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;color:rgba(210,235,255,.64)!important;font-size:11px!important;font-family:var(--font-head)!important;font-weight:700!important;border-radius:26px!important;cursor:pointer!important;transition:.24s}
+.nav-item.active{color:#fff!important;transform:translateY(-1px)!important;text-shadow:0 0 14px rgba(var(--accent-rgb),.65)}
+.nav-item .ic{width:21px!important;height:21px!important;transition:transform .28s}.nav-item.active .ic{transform:scale(1.08) translateY(-1px)}
+.nav-blob-pos{position:absolute!important;top:6px!important;bottom:6px!important;left:7px!important;width:calc((100% - 14px)/4)!important;z-index:2!important;pointer-events:none!important;transition:transform .44s cubic-bezier(.22,1.26,.36,1)!important;}.nav-blob-pos.dragging{transition:none}
+.nav-blob-lens{position:absolute!important;inset:0!important;border-radius:26px!important;background:radial-gradient(circle at 22% 26%,rgba(255,255,255,.72) 0%,transparent 42%),radial-gradient(circle at 28% 52%,var(--accent-1) 0%,transparent 64%),radial-gradient(circle at 80% 76%,var(--accent-2) 0%,transparent 66%),linear-gradient(180deg,rgba(255,255,255,.36),rgba(var(--accent-rgb),.32))!important;border:1.5px solid rgba(255,255,255,.74)!important;box-shadow:0 0 24px rgba(var(--accent-rgb),.72),0 0 12px var(--accent-1),inset 0 2px 5px rgba(255,255,255,.68)!important;transition:transform .32s}
+.nav-blob-lens::after{content:''!important;position:absolute!important;top:2px!important;left:12px!important;right:12px!important;height:40%!important;border-radius:99px!important;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent)}
+.nav-blob-pos.stretching .nav-blob-lens{transform:scaleX(1.15) scaleY(.92)}
+.bottom-nav .nav-item{background:transparent!important}
+.bottom-nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 </style>
 </head>
 <body>
@@ -1332,7 +1344,7 @@ body.style-matte .bottom-nav{
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v14.5</span>
+    <span class="settings-ver-pill">v14.6</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1409,7 +1421,7 @@ body.style-matte .bottom-nav{
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v14.5 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v14.6 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1948,7 +1960,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='14.5';
+const NK_VERSION='14.6';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
