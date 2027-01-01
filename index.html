@@ -918,6 +918,16 @@ html{scroll-behavior:auto}
 /* v12.7 poster load fix */
 /* v12.8 — Appearance & Themes section default band, tap par khule (Noman ki pasand) */
 img{content-visibility:visible}
+/* v12.8.1 — Watch Now hero lag fix: look/layout/buttons same, sirf heavy paint hataya */
+.hero-glow{filter:none}
+.hero-stage::after{filter:none}
+.hero-backdrop{filter:none;opacity:.55;transition:none}
+.hero-slide-card{transition:transform .46s cubic-bezier(.22,.9,.28,1),opacity .38s;will-change:transform;box-shadow:0 18px 38px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.45)}
+.hero-slide-card.center{box-shadow:0 22px 44px rgba(0,0,0,.88),0 0 34px rgba(var(--accent-rgb),.45),inset 0 1px 0 rgba(255,255,255,.72)}
+.hero-slide-card.left,.hero-slide-card.right{filter:none}
+.hero-pill,.hero-rating-chip,.hero-year-chip,.hero-save-btn{backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero .btn-watch::after{animation:none}
+.hero-dot{transition:width .24s,background .2s}
 </style>
 </head>
 <body>
@@ -1039,7 +1049,7 @@ img{content-visibility:visible}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.8</span>
+    <span class="settings-ver-pill">v12.8.1</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1116,7 +1126,7 @@ img{content-visibility:visible}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8.1 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1429,15 +1439,15 @@ function syncHeroSaveBtn(){const b=$('hero-save-btn'),s=heroSlides[heroIndex];if
 function toggleSaveHero(){if(heroSlides[heroIndex]){saveMovieObj(heroSlides[heroIndex]);syncHeroSaveBtn()}}
 function renderHeroStage(){
   if(!heroSlides.length)return;const s=heroSlides[heroIndex],q=normQ(s.quality);
-  $('hero-backdrop').style.backgroundImage=(s.backdrop||s.img)?`url("${s.backdrop||s.img}")`:'none';$('hero-title').innerText=s.title;$('hero-genre-pill').innerText=String(s.genre||'DRAMA').toUpperCase();$('hero-year-pill').innerText=s.year||'2025';$('hero-quality-pill').innerText=q;syncHeroSaveBtn();
+  $('hero-backdrop').style.backgroundImage=(s.backdrop||s.img)?`url("${String(s.backdrop||s.img).replace('/w780/','/w500/')}")`:'none';$('hero-title').innerText=s.title;$('hero-genre-pill').innerText=String(s.genre||'DRAMA').toUpperCase();$('hero-year-pill').innerText=s.year||'2025';$('hero-quality-pill').innerText=q;syncHeroSaveBtn();
   const st=$('hero-stage'),sig=heroSlides.map(m=>m.title).join('|');
-  if(st.dataset.sig!==sig){st.dataset.sig=sig;st.innerHTML=heroSlides.map((m,i)=>{const{diff,cls}=heroDiff(i),mq=normQ(m.quality);return`<div class="hero-slide-card ${cls}" data-hero-idx="${i}" data-hero-diff="${diff}" style="background:${gradForTitle(m.title)}"><div class="hero-initials">${getInitials(m.title)}</div>${m.img?`<img src="${m.img}" alt="${esc(m.title)}" fetchpriority="high" decoding="async" onerror="this.style.opacity='0'">`:''}<span class="quality-badge ${mq==='4K'?'q-4k':''}">${mq}</span><span class="hero-rating-chip">${SVG_STAR} ${m.rating}</span><span class="hero-year-chip">${m.year||'2025'}</span></div>`}).join('')}
+  if(st.dataset.sig!==sig){st.dataset.sig=sig;st.innerHTML=heroSlides.map((m,i)=>{const{diff,cls}=heroDiff(i),mq=normQ(m.quality);return`<div class="hero-slide-card ${cls}" data-hero-idx="${i}" data-hero-diff="${diff}" style="background:${gradForTitle(m.title)}"><div class="hero-initials">${getInitials(m.title)}</div>${m.img?`<img src="${m.img}" alt="${esc(m.title)}" fetchpriority="${diff===0?'high':'low'}" decoding="async" onerror="this.style.opacity='0'">`:''}<span class="quality-badge ${mq==='4K'?'q-4k':''}">${mq}</span><span class="hero-rating-chip">${SVG_STAR} ${m.rating}</span><span class="hero-year-chip">${m.year||'2025'}</span></div>`}).join('')}
   else st.querySelectorAll('.hero-slide-card').forEach((c,i)=>{const{diff,cls}=heroDiff(i);c.classList.remove('hidden','center','left','right','far-left','far-right');c.classList.add(cls);c.dataset.heroDiff=diff;c.style.transform=''});
   const dt=$('hero-dots');if(dt.dataset.c!==String(heroSlides.length)){dt.dataset.c=String(heroSlides.length);dt.innerHTML=heroSlides.map((_,i)=>`<span class="hero-dot" data-dot-idx="${i}"></span>`).join('')}dt.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===heroIndex));
 }
 function goHeroSlide(i){heroIndex=((i%heroSlides.length)+heroSlides.length)%heroSlides.length;renderHeroStage();startHeroAuto()}
-function startHeroAuto(){clearInterval(heroAutoTimer);if(!prefs.heroAuto)return;heroAutoTimer=setInterval(()=>{if(!$('view-home').classList.contains('active')||$('details-view').classList.contains('open'))return;if(heroSlides.length>1){heroIndex=(heroIndex+1)%heroSlides.length;renderHeroStage()}},4800)}
-(function(){const h=$('hero-section'),st=$('hero-stage');let sx=0,sy=0,dr=false,t0=0,ax=null;h.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;dr=true;ax=null;t0=Date.now()}},{passive:true});h.addEventListener('touchmove',e=>{if(!dr)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(!ax){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;ax=Math.abs(dx)>Math.abs(dy)?'x':'y';if(ax==='y'){dr=false;return}}const c=st.querySelector('.hero-slide-card.center');if(c)c.style.transform=`translateX(${dx*0.42}px) rotateY(${-dx*0.09}deg)`},{passive:true});h.addEventListener('touchend',e=>{if(!dr)return;dr=false;const dx=e.changedTouches[0].clientX-sx;if(ax==='x'&&Math.abs(dx)>42&&Date.now()-t0<650)goHeroSlide(heroIndex+(dx<0?1:-1));else renderHeroStage()},{passive:true})})();
+function startHeroAuto(){clearInterval(heroAutoTimer);if(!prefs.heroAuto)return;heroAutoTimer=setInterval(()=>{if(document.visibilityState!=='visible'||prefs.reducedMotion||window.scrollY>640||!$('view-home').classList.contains('active')||$('details-view').classList.contains('open'))return;if(heroSlides.length>1){heroIndex=(heroIndex+1)%heroSlides.length;renderHeroStage()}},4800)}
+(function(){const h=$('hero-section'),st=$('hero-stage');let sx=0,sy=0,dr=false,t0=0,ax=null,card=null,raf=0,lastDx=0;h.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;dr=true;ax=null;t0=Date.now();card=st.querySelector('.hero-slide-card.center')}},{passive:true});h.addEventListener('touchmove',e=>{if(!dr)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(!ax){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;ax=Math.abs(dx)>Math.abs(dy)?'x':'y';if(ax==='y'){dr=false;return}if(card)card.style.transition='none'}lastDx=dx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(card&&dr)card.style.transform=`translateX(${lastDx*0.42}px) rotateY(${-lastDx*0.09}deg)`})},{passive:true});const end=e=>{if(!dr)return;dr=false;if(raf){cancelAnimationFrame(raf);raf=0}if(card)card.style.transition='';const dx=e.changedTouches[0].clientX-sx;card=null;if(ax==='x'&&Math.abs(dx)>42&&Date.now()-t0<650)goHeroSlide(heroIndex+(dx<0?1:-1));else renderHeroStage()};h.addEventListener('touchend',end,{passive:true});h.addEventListener('touchcancel',end,{passive:true})})();
 function openHeroDetails(){if(heroSlides[heroIndex])openDetails(heroSlides[heroIndex])}
 
 function initAutoRoaming(){
@@ -1591,7 +1601,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.8';
+const NK_VERSION='12.8.1';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
