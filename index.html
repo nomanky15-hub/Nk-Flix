@@ -918,12 +918,87 @@ html{scroll-behavior:auto}
 /* v12.7 poster load fix */
 /* v12.8 — Appearance & Themes section default band, tap par khule (Noman ki pasand) */
 img{content-visibility:visible}
+
+/* ===== NK Flix v12.9 — Liquid Glass reel updates (1 Jan 2027) =====
+   Instagram reel wale 10 glass effects. Buttons/setup/layout same jagah,
+   protected domain system untouched. Sirf additive CSS/JS layer hai. */
+:root{--nk-tilt-x:0;--nk-tilt-y:0}
+/* 1) Liquid glass pill: clear lens, peeche ke posters/icons bend hote hue */
+.nav-blob-lens{
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 55%,rgba(var(--accent-rgb),.16));
+  -webkit-backdrop-filter:blur(2px) saturate(170%) brightness(1.14);
+  backdrop-filter:blur(2px) saturate(170%) brightness(1.14);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -8px 16px rgba(var(--accent-rgb),.22),inset 6px 0 14px rgba(255,255,255,.14),inset -6px 0 14px rgba(255,255,255,.10),0 8px 22px rgba(0,0,0,.34),0 0 20px rgba(var(--accent-rgb),.38);
+}
+.nav-blob-lens::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(circle at calc(30% + var(--nk-tilt-x)*38%) calc(18% + var(--nk-tilt-y)*30%),rgba(255,255,255,.85),transparent 46%)}
+.nav-item.active .ic{transform:scale(1.14) translateY(-1px) skewX(calc(var(--nk-tilt-x)*-4deg))}
+/* 6) Specular tracking: tilt ke saath glass chamak move (sensor mile tabhi) */
+.bottom-nav::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at calc(50% + var(--nk-tilt-x)*42%) calc(0% + var(--nk-tilt-y)*60%),rgba(255,255,255,.28),transparent 55%)}
+.header .icon-btn{background:radial-gradient(circle at calc(32% + var(--nk-tilt-x)*36%) calc(22% + var(--nk-tilt-y)*30%),rgba(255,255,255,.30),transparent 52%),var(--nk-glass-fill),color-mix(in srgb,var(--bg) 58%,transparent)}
+/* 2) Progressive blur: header blur upar strong, neeche 0 ki taraf fade */
+.header{isolation:isolate}
+.header::before{content:'';position:absolute;left:0;right:0;top:0;height:150%;z-index:-1;pointer-events:none;
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 42%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 42%,transparent 100%)}
+body.style-matte .header::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 3) Search expand: button se search bar morph, bottom tabs compact */
+.top-search-wrap.active .top-search-box{transform-origin:right center;animation:nkSearchMorph .34s cubic-bezier(.22,1.2,.36,1) both}
+@keyframes nkSearchMorph{from{transform:scaleX(.28);opacity:.35;border-radius:99px}to{transform:scaleX(1);opacity:1}}
+.bottom-nav{transition:transform .34s cubic-bezier(.22,1,.36,1)}
+body.nk-search-open .bottom-nav{transform:translateX(-50%) scale(.9)}
+body.nk-search-open .nav-item .nav-lbl{opacity:0}
+.nav-item .nav-lbl{transition:opacity .22s}
+/* 7) Origin-aware menu: drawer menu button se grow, wahi band */
+.drawer{transform-origin:30px 54px;visibility:hidden;
+  transform:translateX(-14%) scale(.84);opacity:.4;border-radius:0 30px 30px 0;
+  transition:transform .38s cubic-bezier(.22,1.18,.36,1),opacity .26s,visibility 0s .38s}
+.drawer.open{transform:translateX(0) scale(1);opacity:1;visibility:visible;
+  transition:transform .38s cubic-bezier(.22,1.18,.36,1),opacity .22s,visibility 0s}
+/* 8) Toggle squash: knob boond jaisa squash/stretch */
+.nk-switch::after{transition:transform .38s cubic-bezier(.34,1.45,.5,1)}
+.nk-switch:active::after{transform:scaleX(1.38) scaleY(.8)}
+.nk-switch.on:active::after{transform:translateX(15px) scaleX(1.38) scaleY(.8)}
+.nk-switch.nk-squash::after{animation:nkSquashOff .38s cubic-bezier(.34,1.45,.5,1)}
+.nk-switch.on.nk-squash::after{animation:nkSquashOn .38s cubic-bezier(.34,1.45,.5,1)}
+@keyframes nkSquashOff{0%{transform:scaleX(1)}35%{transform:translateX(9px) scaleX(1.45) scaleY(.76)}100%{transform:scaleX(1)}}
+@keyframes nkSquashOn{0%{transform:translateX(20px) scaleX(1)}35%{transform:translateX(11px) scaleX(1.45) scaleY(.76)}100%{transform:translateX(20px) scaleX(1)}}
+/* 9) Hold to confirm: 1s hold par fill, pehle chhoda toh drain */
+#saved-clear-btn,.setting-btn.danger{--nk-hold:0%;
+  background-image:linear-gradient(90deg,rgba(255,85,120,.5) var(--nk-hold),transparent var(--nk-hold));
+  transition:--nk-hold .22s ease-out}
+#saved-clear-btn.nk-holding,.setting-btn.danger.nk-holding{--nk-hold:100%;transition:--nk-hold 1s linear}
+@property --nk-hold{syntax:'<percentage>';inherits:false;initial-value:0%}
+/* 4+5) Poster rows: momentum landing + rubber band spring-back */
+.scroll-row{will-change:transform}
+.scroll-row.nk-spring{transition:transform .5s cubic-bezier(.22,1.4,.36,1)}
+/* 10) Island morph: chhota island status par live card banta hai */
+#nk-island{position:fixed;top:calc(8px + var(--safe-top));left:50%;z-index:720;pointer-events:none;
+  width:96px;height:28px;padding:0 14px;border-radius:99px;overflow:hidden;opacity:0;
+  transform:translateX(-50%) scale(.8);display:flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.05)),rgba(5,12,24,.72);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+  border:1px solid rgba(255,255,255,.42);box-shadow:0 14px 36px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.65);
+  color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;
+  transition:width .42s cubic-bezier(.22,1.25,.36,1),height .42s cubic-bezier(.22,1.25,.36,1),opacity .24s,transform .42s cubic-bezier(.22,1.25,.36,1),border-radius .42s}
+#nk-island::before{content:'';width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--accent-1);box-shadow:0 0 10px var(--accent-1)}
+#nk-island.show{width:min(88vw,370px);height:46px;border-radius:24px;opacity:1;transform:translateX(-50%) scale(1)}
+#nk-island span{overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){
+  .top-search-wrap.active .top-search-box{animation:none}
+  .drawer,.bottom-nav,#nk-island,.scroll-row.nk-spring{transition-duration:.01ms}
+  .nk-switch.nk-squash::after,.nk-switch.on.nk-squash::after{animation:none}
+}
 </style>
 </head>
 <body>
 <div class="liquid-bg"></div>
 <div class="grain-overlay"></div>
 <div class="liquid-toast" id="liquid-toast"></div>
+<div id="nk-island" aria-hidden="true"><span></span></div>
 <div class="back-top-btn tap" id="back-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
 
 <div class="nk-modal-bg" id="nk-modal-bg" onclick="if(event.target===this)closeModal()">
@@ -1039,7 +1114,7 @@ img{content-visibility:visible}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.8</span>
+    <span class="settings-ver-pill">v12.9</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -1116,7 +1191,7 @@ img{content-visibility:visible}
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.8 · 1 Jan 2027</em></div>
+      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v12.9 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1591,7 +1666,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='12.8';
+const NK_VERSION='12.9';
 (function(){
   // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
   const bar=document.createElement('div');
@@ -1621,6 +1696,111 @@ const NK_VERSION='12.8';
       }).catch(()=>{});
     });
   }
+})();
+
+/* ===== NK Flix v12.9 — Liquid Glass reel JS layer (additive, logic same) ===== */
+(function(){
+  var reduced=function(){return document.body.classList.contains('no-anim')||window.matchMedia('(prefers-reduced-motion: reduce)').matches};
+  /* 3) Search khulne par bottom tabs compact (koi button hata/move nahi) */
+  var sw=document.getElementById('top-search-wrap');
+  if(sw&&window.MutationObserver){new MutationObserver(function(){
+    document.body.classList.toggle('nk-search-open',sw.classList.contains('active'));
+  }).observe(sw,{attributes:true,attributeFilter:['class']});}
+  /* 10) Island: existing toast/status message ko island card me dikhao */
+  var toast=document.getElementById('liquid-toast'),island=document.getElementById('nk-island');
+  if(toast&&island&&window.MutationObserver){
+    var hideT=null;
+    new MutationObserver(function(){
+      if(toast.classList.contains('show')&&toast.innerText.trim()){
+        island.querySelector('span').innerText=toast.innerText.trim();
+        island.classList.add('show');
+        clearTimeout(hideT);hideT=setTimeout(function(){island.classList.remove('show')},2400);
+      }
+    }).observe(toast,{attributes:true,attributeFilter:['class'],childList:true,characterData:true,subtree:true});
+  }
+  /* 6) Specular tilt: permission kabhi load par nahi mangte; sensor data
+        khud aaye tabhi highlight move hota hai, warna static rehta hai */
+  var tiltPending=false;
+  window.addEventListener('deviceorientation',function(e){
+    if(reduced()||e.gamma===null||e.beta===null||tiltPending)return;
+    tiltPending=true;
+    requestAnimationFrame(function(){
+      tiltPending=false;
+      var x=Math.max(-1,Math.min(1,e.gamma/28)),y=Math.max(-1,Math.min(1,(e.beta-42)/34));
+      document.documentElement.style.setProperty('--nk-tilt-x',x.toFixed(3));
+      document.documentElement.style.setProperty('--nk-tilt-y',y.toFixed(3));
+    });
+  },{passive:true});
+  /* 8) Toggle squash animation trigger */
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('.nk-switch'):null;
+    if(!t||reduced())return;
+    t.classList.remove('nk-squash');void t.offsetWidth;t.classList.add('nk-squash');
+    setTimeout(function(){t.classList.remove('nk-squash')},400);
+  },true);
+  /* 9) Hold to confirm: Clear all / danger buttons. 1s hold = confirm,
+        pehle chhoda = fill drain. Keyboard click (detail 0) normal chalega. */
+  var holdEl=null,holdTimer=null;
+  function holdTarget(e){return e.target.closest?e.target.closest('#saved-clear-btn,.setting-btn.danger'):null}
+  document.addEventListener('pointerdown',function(e){
+    var t=holdTarget(e);if(!t)return;
+    holdEl=t;delete t.dataset.nkHoldOk;
+    t.classList.add('nk-holding');
+    clearTimeout(holdTimer);
+    holdTimer=setTimeout(function(){if(holdEl===t){t.dataset.nkHoldOk='1';t.classList.remove('nk-holding')}},1000);
+  },true);
+  function holdRelease(){
+    if(!holdEl)return;
+    clearTimeout(holdTimer);
+    holdEl.classList.remove('nk-holding'); /* fill drain ho jayega */
+    holdEl=null;
+  }
+  document.addEventListener('pointerup',holdRelease,true);
+  document.addEventListener('pointercancel',holdRelease,true);
+  document.addEventListener('contextmenu',function(e){if(holdTarget(e))e.preventDefault()},true);
+  document.addEventListener('click',function(e){
+    var t=holdTarget(e);if(!t||e.detail===0)return;
+    if(t.dataset.nkHoldOk==='1'){delete t.dataset.nkHoldOk;return;}
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    if(window.showToast)showToast('Confirm ke liye 1 second hold karo');
+  },true);
+  /* 4+5) Poster rows: flick momentum projection + edge rubber banding */
+  var row=null,sx=0,lastX=0,lastT=0,vel=0,startScroll=0,rubber=0;
+  document.addEventListener('touchstart',function(e){
+    var t=e.target.closest?e.target.closest('.scroll-row'):null;
+    row=t;rubber=0;vel=0;
+    if(!t||e.touches.length!==1)return;
+    sx=lastX=e.touches[0].clientX;lastT=performance.now();startScroll=t.scrollLeft;
+    t.classList.remove('nk-spring');
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!row||e.touches.length!==1||reduced())return;
+    var x=e.touches[0].clientX,now=performance.now(),dt=now-lastT;
+    if(dt>0)vel=(x-lastX)/dt;
+    lastX=x;lastT=now;
+    var dx=x-sx,max=row.scrollWidth-row.clientWidth;
+    rubber=0;
+    if(row.scrollLeft<=0&&dx>0)rubber=Math.min(38,dx*.5);          /* aadhi speed */
+    else if(row.scrollLeft>=max-1&&dx<0)rubber=Math.max(-38,dx*.5);
+    row.style.transform=rubber?('translateX('+rubber+'px)'):'';
+  },{passive:true});
+  document.addEventListener('touchend',function(){
+    if(!row)return;
+    var t=row;row=null;
+    if(rubber){ /* spring back */
+      t.classList.add('nk-spring');t.style.transform='';
+      setTimeout(function(){t.classList.remove('nk-spring')},540);
+      rubber=0;return;
+    }
+    if(reduced()||Math.abs(vel)<.35)return;
+    /* Momentum projection: flick speed se landing card decide */
+    var card=t.querySelector('.card');if(!card)return;
+    var gap=parseFloat(getComputedStyle(t).columnGap||getComputedStyle(t).gap)||12;
+    var step=card.offsetWidth+gap,max=t.scrollWidth-t.clientWidth;
+    var projected=t.scrollLeft-vel*210;
+    var target=Math.max(0,Math.min(max,Math.round((projected-16)/step)*step+16));
+    setTimeout(function(){t.scrollTo({left:target,behavior:'smooth'})},110);
+  },{passive:true});
 })();
 </script>
 </body>
