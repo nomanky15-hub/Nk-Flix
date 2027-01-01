@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nk-flix-v13';
+const CACHE_NAME = 'nk-flix-v14';
 const ASSETS = ['./', './index.html', './domains.json', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
