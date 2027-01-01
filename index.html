@@ -2,11 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>NK Flix</title>
-<meta name="description" content="NK Flix — Movies & Web Series, liquid glass experience">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://api.themoviedb.org">
 <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
@@ -16,7 +13,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#030812;--bg-top:#0d2548;--bg-mid:#050d1b;--text:#f5f9ff;--muted:#8fa6c4;--muted-2:#627896;
@@ -35,10 +32,14 @@ html{color-scheme:dark;background:var(--bg)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:var(--font-body);user-select:none;-webkit-user-select:none}
 body{background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;padding-bottom:calc(112px + var(--safe-bot));overflow-x:hidden;font-size:calc(15px * var(--ui-fs))}
 body.locked{overflow:hidden}
+body.locked .bottom-nav{visibility:hidden;pointer-events:none;opacity:0}
 body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition-duration:.01ms!important}
 body.hide-rating .card-rating,body.hide-rating .hero-rating-chip{display:none!important}
 body.hide-quality .quality-badge{display:none!important}
 body.hide-save .card-save-btn{display:none!important}
+body.nav-compact .nav-item .nav-lbl{display:none}
+body.nav-compact .bottom-nav{height:58px}
+body.nav-compact .nav-item .ic{width:23px;height:23px}
 ::-webkit-scrollbar{display:none}
 
 .liquid-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(circle at 50% -6%,var(--bg-top) 0%,var(--bg-mid) 52%,var(--bg) 100%);transition:background .35s}
@@ -50,8 +51,10 @@ body.grain-on .grain-overlay{opacity:.045}
 /* Unique Look Presets */
 body.style-matte .liquid-bg::before{opacity:.14}
 body.style-matte .panel-card,body.style-matte .det-card,body.style-matte .provider-result-card{background:#0e1522;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:rgba(255,255,255,.1)}
+body.style-matte .bottom-nav{background:rgba(12,18,28,.97);box-shadow:0 16px 34px rgba(0,0,0,.85);border-color:rgba(255,255,255,.14)}
 body.style-cyber .card-img-wrap,body.style-cyber .panel-card,body.style-cyber .det-card,body.style-cyber .provider-result-card{border-color:rgba(var(--accent-rgb),.46);box-shadow:0 0 18px rgba(var(--accent-rgb),.18),0 12px 26px rgba(0,0,0,.62)}
 body.style-cyber .hero-slide-card.center{box-shadow:0 24px 52px rgba(0,0,0,.88),0 0 54px rgba(var(--accent-rgb),.65)}
+body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgba(var(--accent-rgb),.36)}
 body.style-bento .panel-card,body.style-bento .det-card,body.style-bento .provider-result-card,body.style-bento .saved-item{border-radius:14px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.13);box-shadow:none}
 body.style-bento .card-img-wrap{box-shadow:0 6px 16px rgba(0,0,0,.45)}
 
@@ -424,524 +427,6 @@ body.hero-compact .hero{min-height:262px;padding-top:calc(96px + var(--safe-top)
 .nk-modal-btns{display:flex;gap:9px}.nk-modal-btns button{flex:1;padding:12px;border-radius:14px;font-family:var(--font-head);font-size:13px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff}
 .nk-modal-btns .confirm{background:linear-gradient(95deg,#ff416c,#ff4b2b);border-color:rgba(255,255,255,.35)}
 
-
-/* ============================================================
-   NK FLIX — LIQUID GLASS UI v2  (UI-only upgrade layer)
-   ------------------------------------------------------------
-   Sirf visual layer hai. Koi HTML id, onclick ya JavaScript
-   logic change nahi hua. Ye layer existing theme colours aur
-   Settings ke Glass sliders (--glass-blur / --glass-sat /
-   --glass-bg / --glass-border) ko real UI par use karti hai,
-   isliye theme badalne par poori glass UI saath badalti hai.
-   ============================================================ */
-:root{
-  --nk-edge:rgba(255,255,255,.28);
-  --nk-edge-soft:rgba(255,255,255,.14);
-  --nk-spec-strong:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.07),inset 1px 0 0 rgba(255,255,255,.10),inset -1px 0 0 rgba(255,255,255,.05);
-  --nk-shadow-lg:0 24px 54px rgba(0,0,0,.58),0 4px 14px rgba(0,0,0,.38);
-  --nk-shadow-md:0 14px 34px rgba(0,0,0,.46),0 2px 8px rgba(0,0,0,.30);
-  --nk-glass-fill:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.045) 42%,rgba(255,255,255,.02));
-  --nk-glass-fill-soft:linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,.028) 46%,rgba(255,255,255,.012));
-  --nk-ease:cubic-bezier(.22,1,.36,1);
-}
-body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:.1px}
-button,input{font-family:var(--font-body)}
-:focus-visible{outline:2px solid var(--accent-1);outline-offset:2px}
-
-/* ---------- 1. Animated Liquid Aurora background ---------- */
-.liquid-bg{background:radial-gradient(circle at 50% -8%,var(--bg-top) 0%,var(--bg-mid) 52%,var(--bg) 100%),var(--bg)}
-.liquid-bg::before{
-  background:
-    radial-gradient(circle at 12% 6%,var(--blob-1) 0%,transparent 46%),
-    radial-gradient(circle at 90% 58%,var(--blob-2) 0%,transparent 44%),
-    radial-gradient(circle at 48% 40%,var(--blob-3) 0%,transparent 38%),
-    radial-gradient(circle at 78% 96%,var(--blob-1) 0%,transparent 40%);
-  filter:saturate(1.25);
-  animation:nkAurora 20s ease-in-out infinite alternate;
-  will-change:transform;
-}
-@keyframes nkAurora{
-  0%{transform:translate3d(-2.5%,-1.5%,0) scale(1) rotate(0deg)}
-  50%{transform:translate3d(2%,2.5%,0) scale(1.09) rotate(2deg)}
-  100%{transform:translate3d(3.5%,-2%,0) scale(1.05) rotate(-2deg)}
-}
-.liquid-bg::after{background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.26) 58%,rgba(0,0,0,.72) 100%)}
-
-/* ---------- 2. Floating glass header ---------- */
-.header{transition:background .3s var(--nk-ease),border-color .3s,box-shadow .3s,backdrop-filter .3s}
-.header.scrolled{
-  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),color-mix(in srgb,var(--bg) 62%,transparent);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border-bottom:1px solid var(--nk-edge-soft);
-  box-shadow:0 14px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22);
-}
-body.header-pill .header{
-  background:var(--nk-glass-fill),color-mix(in srgb,var(--bg) 58%,transparent);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border:1px solid var(--nk-edge);border-radius:26px;
-  box-shadow:var(--nk-shadow-md),var(--nk-spec-strong);
-}
-.icon-btn{
-  background:var(--nk-glass-fill),color-mix(in srgb,var(--bg) 46%,transparent);
-  -webkit-backdrop-filter:blur(calc(var(--glass-blur)*.75)) saturate(var(--glass-sat));
-  backdrop-filter:blur(calc(var(--glass-blur)*.75)) saturate(var(--glass-sat));
-  border:1px solid var(--nk-edge);border-radius:16px;
-  box-shadow:0 10px 24px rgba(0,0,0,.40),var(--nk-spec-strong);
-  transition:transform .16s var(--nk-ease),border-color .2s,box-shadow .2s,background .2s;
-}
-.icon-btn.active{border-color:rgba(var(--accent-rgb),.75);box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 20px rgba(var(--accent-rgb),.38),var(--nk-spec-strong)}
-.src-title{letter-spacing:-.2px}
-.top-search-box{
-  background:var(--nk-glass-fill),color-mix(in srgb,var(--bg) 55%,transparent);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border:1px solid rgba(var(--accent-rgb),.52);border-radius:17px;
-  box-shadow:var(--nk-shadow-md),0 0 0 3px rgba(var(--accent-rgb),.12),var(--nk-spec-strong);
-}
-
-/* ---------- 3. Cinematic hero ---------- */
-.hero-glow{background:radial-gradient(circle at 50% 32%,rgba(var(--accent-rgb),.42),transparent 56%),radial-gradient(circle at 10% 78%,rgba(122,0,255,.26),transparent 52%),radial-gradient(circle at 90% 70%,rgba(var(--accent-rgb),.20),transparent 48%),linear-gradient(180deg,rgba(0,0,0,.20) 0%,rgba(0,0,0,.46) 56%,var(--bg) 100%)}
-.hero-stage::after{
-  content:'';position:absolute;left:50%;bottom:-16px;width:72%;height:44px;transform:translateX(-50%);
-  background:radial-gradient(ellipse at center,rgba(var(--accent-rgb),.50),transparent 68%);
-  filter:blur(16px);pointer-events:none;z-index:0;
-}
-.hero-slide-card{border:1px solid rgba(255,255,255,.34);box-shadow:0 26px 54px rgba(0,0,0,.82),var(--nk-spec-strong)}
-.hero-slide-card::after{background:linear-gradient(155deg,rgba(255,255,255,.30),transparent 30%),linear-gradient(115deg,transparent 42%,rgba(255,255,255,.13) 52%,transparent 64%),linear-gradient(0deg,rgba(3,8,18,.58) 0%,transparent 38%)}
-.hero-slide-card.center{border-color:rgba(220,250,255,.72);box-shadow:0 34px 66px rgba(0,0,0,.88),0 0 58px rgba(var(--accent-rgb),.52),0 18px 34px rgba(var(--accent-rgb),.22),var(--nk-spec-strong)}
-.hero-rating-chip,.hero-year-chip,.quality-badge{
-  -webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 4px 12px rgba(0,0,0,.36);
-}
-.hero-title{font-size:calc(27px * var(--title-fs));letter-spacing:-.4px;text-shadow:0 8px 28px rgba(0,0,0,.88),0 0 34px rgba(var(--accent-rgb),.28)}
-.hero-pill{
-  background:var(--nk-glass-fill),rgba(5,11,22,.30);
-  -webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
-  border:1px solid var(--nk-edge);box-shadow:0 8px 20px rgba(0,0,0,.34),var(--nk-spec-strong);
-}
-.hero-pill.accent{background:linear-gradient(145deg,rgba(var(--accent-rgb),.36),rgba(var(--accent-rgb),.14));border-color:rgba(var(--accent-rgb),.66);box-shadow:0 8px 22px rgba(var(--accent-rgb),.30),var(--nk-spec-strong)}
-.btn-watch,.det-watch-btn{border:1px solid rgba(255,255,255,.46);box-shadow:0 16px 38px rgba(255,54,60,.42),0 4px 14px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -10px 18px rgba(0,0,0,.16)}
-.det-watch-btn{box-shadow:0 16px 38px rgba(var(--accent-rgb),.46),0 4px 14px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.58),inset 0 -10px 18px rgba(0,0,0,.16)}
-.btn-watch::after,.det-watch-btn::after{display:block;animation:nkShine 3.4s ease-in-out infinite}
-@keyframes nkShine{0%{transform:translateX(-170%) skewX(-14deg)}52%,100%{transform:translateX(330%) skewX(-14deg)}}
-.hero-save-btn{
-  background:var(--nk-glass-fill),rgba(5,11,22,.32);
-  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
-  border:1px solid var(--nk-edge);box-shadow:0 12px 28px rgba(0,0,0,.42),var(--nk-spec-strong);
-}
-.hero-save-btn.saved{box-shadow:0 12px 30px rgba(var(--accent-rgb),.48),var(--nk-spec-strong)}
-.hero-dot{height:7px;background:rgba(255,255,255,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:width .28s var(--nk-ease),background .2s,box-shadow .2s}
-.hero-dot.active{width:30px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));box-shadow:0 0 14px rgba(var(--accent-rgb),.90),inset 0 1px 0 rgba(255,255,255,.55)}
-
-/* ---------- 4. Chips, section heads & poster cards ---------- */
-.hg-chip,.filter-chip,.quick-chip,.d-chip,.det-src-pill{
-  background:var(--nk-glass-fill-soft);
-  border:1px solid var(--nk-edge-soft);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.26);
-  transition:transform .16s var(--nk-ease),background .2s,border-color .2s,box-shadow .2s,color .2s;
-}
-.hg-chip.active,.filter-chip.active,.d-chip.active,.det-src-pill.active{
-  background:linear-gradient(95deg,var(--accent-1),var(--accent-2));
-  border-color:rgba(255,255,255,.50);
-  box-shadow:0 8px 22px rgba(var(--accent-rgb),.42),inset 0 1px 0 rgba(255,255,255,.52);
-}
-.section-header h2{letter-spacing:-.25px}
-.sec-accent{width:5px;height:20px;background:linear-gradient(180deg,var(--accent-1),var(--accent-2));box-shadow:0 0 14px rgba(var(--accent-rgb),.80),inset 0 1px 0 rgba(255,255,255,.6)}
-.see-all-btn{background:var(--nk-glass-fill-soft);border:1px solid rgba(var(--accent-rgb),.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 6px 16px rgba(0,0,0,.26)}
-.card-img-wrap{
-  border:1px solid rgba(255,255,255,var(--card-border-a));
-  box-shadow:0 14px 30px rgba(0,0,0,var(--card-shadow-a)),0 3px 10px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.28);
-  transition:transform .30s var(--nk-ease),box-shadow .30s var(--nk-ease),border-color .30s;
-}
-.card-img-wrap::after{background:linear-gradient(160deg,rgba(255,255,255,.20),transparent 30%),linear-gradient(115deg,transparent 46%,rgba(255,255,255,.09) 56%,transparent 68%),linear-gradient(0deg,rgba(3,8,18,.70) 0%,transparent 40%)}
-.card-img-wrap img,.seeall-img-wrap img{transition:transform .45s var(--nk-ease),filter .45s var(--nk-ease)}
-.card-title{letter-spacing:-.1px}
-.card-rating{background:rgba(4,10,20,.72);border:1px solid rgba(255,214,102,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 4px 12px rgba(0,0,0,.38)}
-.card-save-btn{background:rgba(6,12,24,.66);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 5px 14px rgba(0,0,0,.40)}
-.card-save-btn.saved{box-shadow:0 6px 18px rgba(var(--accent-rgb),.52),inset 0 1px 0 rgba(255,255,255,.5)}
-.skeleton{background:linear-gradient(100deg,rgba(255,255,255,.045) 25%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.045) 75%);background-size:200% 100%}
-
-/* ---------- 5. Drawer (sources) ---------- */
-.overlay{background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%)}
-.drawer{
-  background:var(--nk-glass-fill-soft),color-mix(in srgb,var(--bg) 80%,transparent);
-  -webkit-backdrop-filter:blur(calc(var(--glass-blur)*1.15)) saturate(var(--glass-sat));
-  backdrop-filter:blur(calc(var(--glass-blur)*1.15)) saturate(var(--glass-sat));
-  border-right:1px solid var(--nk-edge);
-  box-shadow:26px 0 64px rgba(0,0,0,.68),inset -1px 0 0 rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.24);
-}
-.drawer-logo{letter-spacing:-.3px}
-.drawer-close{background:var(--nk-glass-fill-soft);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-.drawer-search-wrap{background:rgba(255,255,255,.065);border:1px solid var(--nk-edge-soft);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 2px 8px rgba(0,0,0,.22)}
-.drawer-search-wrap:focus-within{border-color:rgba(var(--accent-rgb),.68);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14),inset 0 1px 0 rgba(255,255,255,.18)}
-.prov-item{background:var(--nk-glass-fill-soft);border:1px solid rgba(255,255,255,.09);border-radius:17px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .16s var(--nk-ease),background .2s,border-color .2s,box-shadow .2s}
-.prov-item.active{background:linear-gradient(135deg,rgba(var(--accent-rgb),.30),rgba(var(--accent-rgb),.10));border-color:rgba(var(--accent-rgb),.66);box-shadow:0 10px 26px rgba(var(--accent-rgb),.24),inset 0 1px 0 rgba(255,255,255,.34)}
-.prov-num{background:var(--nk-glass-fill);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
-
-/* ---------- 6. Search / Saved / Settings glass panels ---------- */
-.page-title{letter-spacing:-.5px}
-.page-count-badge{background:linear-gradient(145deg,rgba(var(--accent-rgb),.28),rgba(var(--accent-rgb),.12));border:1px solid rgba(var(--accent-rgb),.50);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 6px 18px rgba(var(--accent-rgb),.24)}
-.search-shell{
-  background:var(--nk-glass-fill),color-mix(in srgb,var(--bg) 52%,transparent);
-  -webkit-backdrop-filter:blur(calc(var(--glass-blur)*.8)) saturate(var(--glass-sat));
-  backdrop-filter:blur(calc(var(--glass-blur)*.8)) saturate(var(--glass-sat));
-  border:1px solid var(--nk-edge);border-radius:21px;
-  box-shadow:var(--nk-shadow-md),var(--nk-spec-strong);
-  transition:border-color .2s,box-shadow .2s;
-}
-.search-shell:focus-within{border-color:rgba(var(--accent-rgb),.72);box-shadow:var(--nk-shadow-md),0 0 0 3px rgba(var(--accent-rgb),.16),0 0 26px rgba(var(--accent-rgb),.24),var(--nk-spec-strong)}
-.search-btn{border:1px solid rgba(255,255,255,.42);box-shadow:0 14px 34px rgba(var(--accent-rgb),.42),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 18px rgba(0,0,0,.14)}
-.search-box,.cs-input,.det-note-input{background:rgba(255,255,255,.06);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 2px 8px rgba(0,0,0,.20);transition:border-color .2s,box-shadow .2s}
-.search-box:focus,.cs-input:focus,.det-note-input:focus{border-color:rgba(var(--accent-rgb),.68);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14),inset 0 1px 0 rgba(255,255,255,.16)}
-.history-toggle,.history-inner{background:var(--nk-glass-fill-soft);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 22px rgba(0,0,0,.28)}
-.history-chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.sug-img{border:1px solid var(--nk-edge);border-radius:15px;box-shadow:0 10px 24px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.26)}
-.search-tab{background:var(--nk-glass-fill-soft);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-.search-tab.active{box-shadow:0 10px 26px rgba(var(--accent-rgb),.26),inset 0 1px 0 rgba(255,255,255,.34)}
-.provider-result-card,.saved-item,.panel-card,.det-card,.stat-pill,.empty-state{
-  background:var(--nk-glass-fill-soft);
-  border:1px solid var(--nk-edge-soft);
-  box-shadow:0 14px 34px rgba(0,0,0,.34),var(--nk-spec-strong);
-}
-.provider-result-card,.saved-item{transition:transform .20s var(--nk-ease),border-color .2s,box-shadow .2s}
-.prov-badge-sq{border:1px solid rgba(255,255,255,.44);box-shadow:0 8px 20px rgba(var(--accent-rgb),.36),inset 0 1px 0 rgba(255,255,255,.52)}
-.settings-hero-card{
-  background:linear-gradient(135deg,rgba(var(--accent-rgb),.30),rgba(122,0,255,.18) 55%,rgba(255,255,255,.05));
-  border:1px solid rgba(var(--accent-rgb),.50);border-radius:24px;
-  box-shadow:var(--nk-shadow-lg),0 0 34px rgba(var(--accent-rgb),.20),var(--nk-spec-strong);
-}
-.settings-app-icon{border:1px solid rgba(255,255,255,.55);box-shadow:0 12px 28px rgba(var(--accent-rgb),.44),inset 0 1px 0 rgba(255,255,255,.62)}
-.panel-card{border-radius:22px}
-.acc-ic{background:linear-gradient(145deg,rgba(var(--accent-rgb),.26),rgba(var(--accent-rgb),.10));border:1px solid rgba(var(--accent-rgb),.44);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 6px 16px rgba(var(--accent-rgb),.20)}
-.seg-btn{background:rgba(255,255,255,.05);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .16s var(--nk-ease),background .2s,box-shadow .2s}
-.seg-btn.active{background:linear-gradient(95deg,var(--accent-1),var(--accent-2));border-color:rgba(255,255,255,.50);box-shadow:0 8px 22px rgba(var(--accent-rgb),.40),inset 0 1px 0 rgba(255,255,255,.52)}
-.theme-swatch,.bg-swatch{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:transform .16s var(--nk-ease),border-color .2s,box-shadow .2s}
-.theme-swatch.active,.bg-swatch.active{border-color:rgba(255,255,255,.85);box-shadow:0 8px 22px rgba(0,0,0,.36),0 0 0 2px rgba(var(--accent-rgb),.35),inset 0 1px 0 rgba(255,255,255,.34)}
-.theme-dot{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.36)}
-.nk-switch{background:rgba(255,255,255,.13);border:1px solid var(--nk-edge);box-shadow:inset 0 2px 7px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.20)}
-.nk-switch::after{background:linear-gradient(180deg,#ffffff,#dbe9f8);box-shadow:0 3px 10px rgba(0,0,0,.42),inset 0 1px 0 #fff}
-.nk-switch.on{background:linear-gradient(95deg,var(--accent-1),var(--accent-2));border-color:rgba(255,255,255,.48);box-shadow:0 6px 18px rgba(var(--accent-rgb),.42),inset 0 1px 0 rgba(255,255,255,.45)}
-.glass-preview,.look-preview{
-  background:var(--nk-glass-fill),var(--glass-bg);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border:1px solid var(--glass-border);border-radius:18px;
-  box-shadow:var(--nk-shadow-md),var(--nk-spec-strong);
-}
-.setting-btn{background:var(--nk-glass-fill-soft);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 7px 18px rgba(0,0,0,.28)}
-.setting-btn.primary{box-shadow:0 8px 22px rgba(var(--accent-rgb),.28),inset 0 1px 0 rgba(255,255,255,.30)}
-.saved-thumb{border:1px solid var(--nk-edge);box-shadow:0 10px 24px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.28)}
-
-/* Glass range sliders (Settings) */
-.custom-row input[type="range"]{-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,rgba(var(--accent-rgb),.55),rgba(255,255,255,.13));box-shadow:inset 0 1px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);outline:none;cursor:pointer}
-.custom-row input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:21px;height:21px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#cfe6ff);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.46),0 0 14px rgba(var(--accent-rgb),.55),inset 0 1px 0 #fff;cursor:pointer}
-.custom-row input[type="range"]::-moz-range-thumb{width:21px;height:21px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#cfe6ff);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.46),0 0 14px rgba(var(--accent-rgb),.55);cursor:pointer}
-
-/* ---------- 7. See-all & Details ---------- */
-.seeall-view,.details-view{background:radial-gradient(circle at 50% -6%,rgba(var(--accent-rgb),.17),transparent 460px),var(--bg)}
-.seeall-back,.seeall-rand,.det-back{
-  background:var(--nk-glass-fill),rgba(5,11,22,.34);
-  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
-  border:1px solid var(--nk-edge);border-radius:16px;
-  box-shadow:0 10px 26px rgba(0,0,0,.42),var(--nk-spec-strong);
-}
-.seeall-title{letter-spacing:-.35px}
-.seeall-shutter-bar{background:var(--nk-glass-fill),color-mix(in srgb,var(--bg) 58%,transparent);border:1px solid var(--nk-edge);border-radius:17px;box-shadow:var(--nk-shadow-md),var(--nk-spec-strong)}
-.seeall-filters{background:color-mix(in srgb,var(--bg) 86%,transparent)}
-.seeall-filter-shutter.open .seeall-filters{border-color:var(--nk-edge-soft);box-shadow:var(--nk-shadow-md),var(--nk-spec-strong)}
-.seeall-img-wrap{border:1px solid rgba(255,255,255,var(--card-border-a));box-shadow:0 14px 30px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.26);transition:transform .30s var(--nk-ease),box-shadow .30s var(--nk-ease),border-color .30s}
-.load-more-btn{background:var(--nk-glass-fill-soft);border:1px solid rgba(var(--accent-rgb),.44);border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.22)}
-.det-head.scrolled{
-  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),color-mix(in srgb,var(--bg) 62%,transparent);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border-bottom:1px solid var(--nk-edge-soft);
-  box-shadow:0 14px 36px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.20);
-}
-.det-poster{border:1px solid rgba(255,255,255,.40);border-radius:24px;box-shadow:0 30px 62px rgba(0,0,0,.86),0 0 48px rgba(var(--accent-rgb),.34),var(--nk-spec-strong)}
-.det-main-title{letter-spacing:-.45px;text-shadow:0 8px 28px rgba(0,0,0,.70)}
-.det-chip{background:var(--nk-glass-fill-soft);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 6px 16px rgba(0,0,0,.28)}
-.det-action-ic{background:var(--nk-glass-fill);border:1px solid var(--nk-edge);border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.40),var(--nk-spec-strong);transition:transform .16s var(--nk-ease),background .2s,border-color .2s,box-shadow .2s}
-.det-action.active .det-action-ic{box-shadow:0 12px 30px rgba(var(--accent-rgb),.36),var(--nk-spec-strong)}
-.det-card{border-radius:22px}
-.quality-pills{background:rgba(255,255,255,.05);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 2px 9px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14)}
-.q-pill.active{box-shadow:0 8px 24px rgba(var(--accent-rgb),.50),inset 0 1px 0 rgba(255,255,255,.52)}
-.cast-img{border:1.5px solid rgba(255,255,255,.30);box-shadow:0 10px 24px rgba(0,0,0,.46),0 0 0 3px rgba(var(--accent-rgb),.14),inset 0 1px 0 rgba(255,255,255,.32)}
-.rate-star{background:rgba(255,255,255,.05);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-.rate-star.on{box-shadow:0 6px 18px rgba(255,209,102,.28),inset 0 1px 0 rgba(255,255,255,.34)}
-.ep-btn{background:var(--nk-glass-fill-soft);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.20)}
-
-/* ---------- 8. Modal, toast & back-to-top ---------- */
-.nk-modal-bg{background:rgba(0,0,0,.56);-webkit-backdrop-filter:blur(8px) saturate(150%);backdrop-filter:blur(8px) saturate(150%)}
-.nk-modal{
-  background:var(--nk-glass-fill),color-mix(in srgb,var(--bg) 82%,transparent);
-  -webkit-backdrop-filter:blur(calc(var(--glass-blur)*1.1)) saturate(var(--glass-sat));
-  backdrop-filter:blur(calc(var(--glass-blur)*1.1)) saturate(var(--glass-sat));
-  border:1px solid var(--nk-edge);border-radius:26px;
-  box-shadow:var(--nk-shadow-lg),0 0 36px rgba(var(--accent-rgb),.18),var(--nk-spec-strong);
-}
-.nk-modal-btns button{background:var(--nk-glass-fill-soft);border:1px solid var(--nk-edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.20)}
-.liquid-toast{
-  background:var(--nk-glass-fill),color-mix(in srgb,var(--bg) 72%,transparent);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border:1px solid rgba(var(--accent-rgb),.56);
-  box-shadow:0 18px 44px rgba(0,0,0,.62),0 0 28px rgba(var(--accent-rgb),.32),var(--nk-spec-strong);
-}
-.back-top-btn{
-  background:var(--nk-glass-fill),color-mix(in srgb,var(--bg) 62%,transparent);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border:1px solid rgba(var(--accent-rgb),.52);
-  box-shadow:0 14px 34px rgba(0,0,0,.54),0 0 22px rgba(var(--accent-rgb),.28),var(--nk-spec-strong);
-}
-
-/* ---------- 10. Hover lift (sirf mouse / trackpad par) ---------- */
-@media(hover:hover) and (pointer:fine){
-  .card:hover .card-img-wrap,.seeall-card:hover .seeall-img-wrap{
-    transform:translateY(-6px);
-    border-color:rgba(var(--accent-rgb),.62);
-    box-shadow:0 24px 46px rgba(0,0,0,.66),0 0 30px rgba(var(--accent-rgb),.30),inset 0 1px 0 rgba(255,255,255,.36);
-  }
-  .card:hover .card-img-wrap img,.seeall-card:hover .seeall-img-wrap img{transform:scale(1.06);filter:saturate(1.12)}
-  .prov-item:hover,.provider-result-card:hover,.saved-item:hover{transform:translateY(-2px);border-color:rgba(var(--accent-rgb),.44)}
-  .hg-chip:hover,.filter-chip:hover,.quick-chip:hover,.d-chip:hover,.det-src-pill:hover,.seg-btn:hover,.theme-swatch:hover{transform:translateY(-1px);border-color:rgba(var(--accent-rgb),.50)}
-  .icon-btn:hover,.seeall-back:hover,.seeall-rand:hover,.det-back:hover{border-color:rgba(var(--accent-rgb),.68);box-shadow:0 14px 32px rgba(0,0,0,.46),0 0 24px rgba(var(--accent-rgb),.34),var(--nk-spec-strong)}
-}
-
-/* ---------- 11. Badi screen (tablet / desktop) ---------- */
-@media(min-width:900px){
-  .content-wrap,.home-genre-bar{max-width:1240px}
-  .page-view{max-width:840px}
-  .hero{min-height:648px;padding-bottom:26px}
-  .hero-stage{transform:scale(1.14);margin-bottom:40px}
-  .hero-title{font-size:calc(34px * var(--title-fs))}
-  .hero-cta-row{max-width:420px}
-  .det-body{max-width:700px}
-  .det-poster{width:min(54vw,242px)}
-}
-@media(min-width:1180px){
-  .seeall-grid{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1240px}
-}
-body.style-matte .liquid-bg::before{animation:none}
-body.style-matte .header.scrolled,body.style-matte .drawer,body.style-matte .nk-modal,
-body.style-matte .liquid-toast,body.style-matte .search-shell{
-  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 96%,white 4%),var(--bg));
-}
-@media(prefers-reduced-motion:reduce){
-  .liquid-bg::before,.btn-watch::after,.det-watch-btn::after{animation:none}
-}
-/* Purane browser jahan backdrop-filter nahi hai: zyada solid glass */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-}
-
-
-/* ===== NK Flix v2.1.0 — Detailing Liquid Glass (approved concept v4, 1 Jan 2027) =====
-   Sirf look badla hai: buttons, setup aur logic bilkul same jagah par hain. */
-:root{--nk-edge:rgba(255,255,255,.55);--nk-edge2:rgba(140,210,255,.28)}
-.liquid-bg{background:radial-gradient(circle at 50% -8%,#123a75 0%,#071631 46%,#02060f 100%)}
-.liquid-bg::before{opacity:.75;background:
-  radial-gradient(ellipse 90% 34% at 78% 4%,rgba(64,224,255,.34),transparent 62%),
-  radial-gradient(ellipse 80% 30% at 8% 22%,rgba(0,110,255,.42),transparent 60%),
-  radial-gradient(ellipse 85% 36% at 92% 58%,rgba(150,60,255,.34),transparent 62%),
-  radial-gradient(ellipse 70% 28% at 12% 88%,rgba(0,220,200,.20),transparent 60%)}
-.grain-overlay{opacity:.05}
-.src-domain{display:inline-flex;align-items:center;gap:6px;margin-top:5px;padding:4px 11px;border-radius:999px;
-  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
-  border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 var(--nk-edge),0 6px 16px rgba(0,0,0,.35);
-  backdrop-filter:blur(14px) saturate(190%);-webkit-backdrop-filter:blur(14px) saturate(190%)}
-.src-dot{box-shadow:0 0 10px 2px rgba(53,224,139,.85)}
-.hero-slide-card{border:1.5px solid rgba(190,230,255,.55);
-  box-shadow:0 30px 70px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.10) inset,0 1px 0 var(--nk-edge) inset,
-  0 -18px 34px rgba(0,140,255,.20) inset,0 18px 44px rgba(0,150,255,.30)}
-.hero-slide-card.center{box-shadow:0 34px 80px rgba(0,0,0,.92),0 0 64px rgba(var(--accent-rgb),.55),
-  0 1px 0 var(--nk-edge) inset,0 -20px 38px rgba(150,80,255,.24) inset}
-.hero-dots .hero-dot{transition:all .3s}
-.hero-dots .hero-dot.active{width:26px;background:linear-gradient(90deg,var(--accent-1),#a855f7);box-shadow:0 0 14px rgba(var(--accent-rgb),.9)}
-.btn-watch{background:linear-gradient(95deg,#ff7b00,#ff2e7e 55%,#a855f7);
-  box-shadow:0 16px 38px rgba(255,46,126,.5),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -10px 20px rgba(120,0,80,.35)}
-.hg-chip{border-color:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.35);
-  backdrop-filter:blur(14px) saturate(190%);-webkit-backdrop-filter:blur(14px) saturate(190%)}
-.hg-chip.active{background:linear-gradient(95deg,var(--accent-1),#7c3aed);color:#fff;border-color:rgba(255,255,255,.5);
-  box-shadow:0 10px 26px rgba(var(--accent-rgb),.55),inset 0 1px 0 rgba(255,255,255,.65)}
-.card-img-wrap,.seeall-img-wrap{border:1px solid rgba(190,230,255,.34);
-  box-shadow:0 16px 34px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px rgba(0,140,255,.16)}
-.card-save-btn{backdrop-filter:blur(12px) saturate(190%);-webkit-backdrop-filter:blur(12px) saturate(190%);
-  border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.45)}
-.quality-badge,.card-rating{border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.panel-card,.det-card,.provider-result-card,.saved-item{
-  background:linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,.028) 55%,rgba(90,160,255,.05));
-  border:1px solid rgba(190,230,255,.30);
-  box-shadow:0 20px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -14px 28px rgba(0,110,255,.10);
-  backdrop-filter:blur(18px) saturate(200%);-webkit-backdrop-filter:blur(18px) saturate(200%)}
-input[type=range]{accent-color:var(--accent-1)}
-.custom-val{border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:2px 7px;background:rgba(255,255,255,.06)}
-.nk-row em{font-weight:700}
-.section-head h2,.content-wrap h2{text-shadow:0 2px 18px rgba(0,150,255,.35)}
-
-/* ===== NK Flix v12.2 — Screenshot jaisa design (7 points, approved 1 Jan 2027) ===== */
-.nk-logo-wrap{display:flex;flex-direction:column;gap:3px;margin-right:2px}
-.nk-logo{font-family:Syne,sans-serif;font-weight:800;font-size:24px;letter-spacing:.2px;line-height:1;
-  background:linear-gradient(92deg,#7dd7ff,#3b82f6 45%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 10px rgba(59,130,246,.55))}
-.nk-logo span{background:linear-gradient(92deg,#fff,#cfe8ff);-webkit-background-clip:text;background-clip:text}
-.nk-sites-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:#cfe8ff;
-  padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
-  border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);width:max-content}
-.src-meta{transform:scale(.92);transform-origin:left center;opacity:.96}
-.hero-stage{height:348px;max-width:440px;margin-bottom:10px}
-.hero-slide-card{width:228px;height:330px;margin-left:-114px;border-radius:30px}
-.hero-title{font-size:31px;font-weight:800;text-shadow:0 4px 26px rgba(0,0,0,.8)}
-.hero-pill{padding:7px 16px;border-radius:999px;font-weight:700;border:1px solid rgba(255,255,255,.34);
-  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-.btn-watch{height:60px;border-radius:999px;font-size:17px;font-weight:800;padding:0 34px}
-.hero-save-btn{width:60px;height:60px;border-radius:20px}
-.card-img-wrap{border-radius:18px}
-.card-title{font-weight:700}
-#list-continue .card-img-wrap{position:relative}
-#list-continue .card-img-wrap::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:5px;border-radius:99px;
-  background:linear-gradient(90deg,var(--accent-1) 62%,rgba(255,255,255,.28) 62%);box-shadow:0 0 12px rgba(var(--accent-rgb),.8)}
-#list-continue .card:nth-child(2) .card-img-wrap::after{background:linear-gradient(90deg,var(--accent-1) 38%,rgba(255,255,255,.28) 38%)}
-#list-continue .card:nth-child(3) .card-img-wrap::after{background:linear-gradient(90deg,var(--accent-1) 80%,rgba(255,255,255,.28) 80%)}
-.settings-hero-card{border-radius:26px;padding:20px 18px}
-.settings-app-icon{width:66px;height:66px;border-radius:50%;font-size:24px;
-  box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 34px rgba(var(--accent-rgb),.75),inset 0 2px 0 rgba(255,255,255,.6)}
-.theme-swatch{border-radius:20px;border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px rgba(0,0,0,.4)}
-.theme-dot{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 6px 16px rgba(0,0,0,.5)}
-
-/* v12.3 — Source NK Flix ke neeche, phone width ke hisaab se (Noman ki pasand) */
-.header{flex-wrap:wrap;row-gap:8px}
-.nk-logo-wrap{order:1}
-.header .icon-btn:first-child{order:0}
-#top-search-toggle-btn{order:2;margin-left:auto}
-#top-search-wrap{order:2}
-.src-meta{order:3;flex:1 1 100%;transform:none;opacity:1;display:flex;align-items:center;gap:10px}
-.src-title{font-size:19px;white-space:nowrap}
-.src-domain{margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.page-view{padding-top:calc(132px + var(--safe-top))}
-.hero{padding-top:calc(152px + var(--safe-top))}
-
-/* v12.4 — Header bilkul pehle jaisa: Source 01 upar, NK Flix logo header se hataya (Noman ki pasand) */
-.nk-logo-wrap{display:none!important}
-.header{flex-wrap:nowrap}
-.src-meta{order:initial;flex:1 1 auto;transform:none;opacity:1;display:block}
-.src-domain{margin-top:5px}
-.page-view{padding-top:calc(74px + var(--safe-top))}
-.hero{padding-top:calc(92px + var(--safe-top))}
-
-/* v12.5 — Hanging fix: phone par smooth performance, look waisa hi */
-.card,.seeall-card{contain:layout paint style;content-visibility:auto;contain-intrinsic-size:140px 230px}
-.scroll-row{contain:layout style;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.panel-card,.det-card{backdrop-filter:blur(12px) saturate(170%);-webkit-backdrop-filter:blur(12px) saturate(170%)}
-.hg-chip,.card-save-btn,.quality-badge,.card-rating,.hero-pill{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.liquid-bg::before{animation-duration:44s;transform:translateZ(0)}
-.grain-overlay{opacity:.028}
-.hero-glow{filter:blur(28px)}
-img{content-visibility:auto}
-html{scroll-behavior:auto}
-@media (prefers-reduced-motion:reduce){.liquid-bg::before{animation:none}}
-
-/* v12.6 — Rows ke beech ka bada gap fix */
-.card,.seeall-card{content-visibility:visible;contain-intrinsic-size:none}
-.scroll-row{min-height:0}
-.section-header{margin-top:10px}
-.content-wrap .scroll-row{margin-bottom:2px}
-
-/* v12.7 poster load fix */
-/* v12.8 — Appearance & Themes section default band, tap par khule (Noman ki pasand) */
-img{content-visibility:visible}
-/* v12.8.2 — Watch Now hero lag fix: look/layout/buttons same, sirf heavy paint hataya */
-.hero-glow{filter:none}
-.hero-stage::after{filter:none}
-.hero-backdrop{filter:none;opacity:.55;transition:none}
-.hero-slide-card{transition:transform .46s cubic-bezier(.22,.9,.28,1),opacity .38s;will-change:transform;box-shadow:0 18px 38px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.45)}
-.hero-slide-card.center{box-shadow:0 22px 44px rgba(0,0,0,.88),0 0 34px rgba(var(--accent-rgb),.45),inset 0 1px 0 rgba(255,255,255,.72)}
-.hero-slide-card.left,.hero-slide-card.right{filter:none}
-.hero-pill,.hero-rating-chip,.hero-year-chip,.hero-save-btn{backdrop-filter:none;-webkit-backdrop-filter:none}
-.hero .btn-watch::after{animation:none}
-.hero-dot{transition:width .24s,background .2s}
-/* v12.8.2 — Hero swipe jank fix: slide ke time side cards bhi saath smooth, look same */
-.hero-slide-card{transition:transform .38s cubic-bezier(.22,.9,.28,1),opacity .3s}
-.hero-slide-card .quality-badge{backdrop-filter:none;-webkit-backdrop-filter:none}
-.hero-slide-card.far-left,.hero-slide-card.far-right{box-shadow:0 10px 24px rgba(0,0,0,.7)}
-.hero-stage{will-change:transform}
-/* v12.8.3 — Watch Now button theme color + hero shuffle animation (Nomaan approved) */
-/* 1) Watch Now button ab theme color changer (--accent-1/--accent-2/--accent-rgb)
-      se rang badlega, bilkul baaki sab elements ki tarah. Pehle is par hard-coded
-      orange-pink gradient tha isliye theme change is par nahi hota tha.
-      btn-outline / btn-solid styles ki specificity zyada hai, woh pehle jaise chalenge. */
-.hero .btn-watch{background:linear-gradient(95deg,var(--accent-1),var(--accent-2));
-  box-shadow:0 16px 38px rgba(var(--accent-rgb),.5),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -10px 20px rgba(0,0,0,.18)}
-/* 2) Shuffle animation: centre card bada (scale 1.04), side cards chhote + halka
-      tilt (rotate) — deck shuffle jaisa feel. Sirf transform/opacity transition,
-      koi blur/filter/shadow animation nahi, drag 1:1 smooth bana rahega. */
-.hero-slide-card{transition:transform .42s cubic-bezier(.22,1.15,.36,1),opacity .3s}
-.hero-slide-card.center{transform:scale(1.04) rotate(0deg)}
-.hero-slide-card.left{transform:translateX(-74px) translateZ(-100px) rotateY(26deg) rotate(-5deg) scale(.78);opacity:.6}
-.hero-slide-card.right{transform:translateX(74px) translateZ(-100px) rotateY(-26deg) rotate(5deg) scale(.78);opacity:.6}
-.hero-slide-card.far-left{transform:translateX(-128px) translateZ(-200px) rotateY(36deg) rotate(-9deg) scale(.64);opacity:.22}
-.hero-slide-card.far-right{transform:translateX(128px) translateZ(-200px) rotateY(-36deg) rotate(9deg) scale(.64);opacity:.22}
-.hero-slide-card.hidden{transform:translateZ(-260px) rotate(12deg) scale(.52);opacity:0}
-@media (prefers-reduced-motion:reduce){.hero-slide-card{transition-duration:.01ms}}
-/* v12.8.4 — Hero poster COLOR shadow (black nahi) + sections auto-update + NEW badge.
-   Shadow theme accent variables se aati hai, color changer se saath badlegi.
-   Static box-shadow hai, per-frame animate nahi hota — smoothness same rahegi. */
-.hero-slide-card.center{box-shadow:0 26px 52px rgba(var(--accent-rgb),.52),0 0 66px rgba(var(--accent-rgb),.62),0 12px 30px rgba(var(--accent-rgb),.34),inset 0 1px 0 rgba(255,255,255,.72)}
-.hero-slide-card.left,.hero-slide-card.right{box-shadow:0 18px 40px rgba(var(--accent-rgb),.30),0 0 34px rgba(var(--accent-rgb),.28),inset 0 1px 0 rgba(255,255,255,.40)}
-.hero-slide-card.far-left,.hero-slide-card.far-right{box-shadow:0 12px 28px rgba(var(--accent-rgb),.20)}
-/* v12.8.10 — Chief ke 2 bug fix (Source beech mein + bottom nav gole).
-   1) Source hamesha menu ke paas LEFT: purani v12.3 layer ka align-items:center
-      hata diya, har header preset mein lock. Search khol-band par bhi left rahega.
-   2) Bottom nav bilkul plain paint: koi backdrop-blur / transform / shadow /
-      glow / scale / contain / clip nahi, har visual preset (glass/matte/cyber/
-      bento) aur nav style (labels/compact) mein lock. Rang/shape pehle jaisa,
-      sirf artifact banane wali fancy layers hati hain. Blob ab left se slide
-      hoga, transform se nahi. */
-.header{flex-wrap:nowrap!important}
-.nk-logo-wrap{display:none!important}
-.src-meta{order:initial!important;flex:1 1 auto!important;flex-direction:column!important;
-  align-items:flex-start!important;justify-content:center!important;text-align:left!important;
-  transform:none!important;opacity:1!important}
-.src-title-row{justify-content:flex-start!important}
-.src-domain{align-self:flex-start!important;margin-top:5px}
-#top-search-toggle-btn{order:initial!important;margin-left:0!important}
-#top-search-wrap{order:initial!important}
-.back-top-btn{box-shadow:none!important}
-/* v12.8.13 — NEW badge neeche right kone par (Chief ka order, green circle wali jagah); rating neeche left mein hai */
-.new-badge{position:absolute;bottom:8px;right:8px;z-index:5;height:19px;padding:0 7px;border-radius:7px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:1px solid rgba(255,255,255,.55);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.6px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(var(--accent-rgb),.55)}
-.back-top-btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
-/* Band views ki koi layer paint na ho (ghost gole fix) */
-.seeall-view{visibility:hidden;transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s .36s}
-.seeall-view.open{visibility:visible;transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s}
-.details-view{visibility:hidden;transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s .36s}
-.details-view.open{visibility:visible;transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s}
-.drawer{visibility:hidden;transition:transform .34s cubic-bezier(.22,1,.36,1),visibility 0s .34s}
-.drawer.open{visibility:visible;transition:transform .34s cubic-bezier(.22,1,.36,1),visibility 0s}
-.overlay{visibility:hidden;transition:opacity .28s,visibility 0s .28s}
-.overlay.active{visibility:visible;transition:opacity .28s,visibility 0s}
-.liquid-toast{visibility:hidden;transition:.25s cubic-bezier(.22,1.3,.36,1),visibility 0s .25s}
-.liquid-toast.show{visibility:visible;transition:.25s cubic-bezier(.22,1.3,.36,1),visibility 0s}
-.back-top-btn{visibility:hidden;transition:.26s,visibility 0s .26s}
-.back-top-btn.show{visibility:visible;transition:.26s,visibility 0s}
-.seeall-view:not(.open) .seeall-back,.seeall-view:not(.open) .seeall-rand,
-.details-view:not(.open) .det-back,.drawer:not(.open) *{
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-/* Backdrop-filter na ho toh solid glass fallback (header jaisa) */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-}
-
-/* v14.7 navigation A to Z file jaisa */
-body.locked .bottom-nav{visibility:hidden;pointer-events:none;opacity:0}
-body.nav-compact .nav-item .nav-lbl{display:none}
-body.nav-compact .bottom-nav{height:58px}
-body.nav-compact .nav-item .ic{width:23px;height:23px}
-body.style-matte .bottom-nav{background:rgba(12,18,28,.97);box-shadow:0 16px 34px rgba(0,0,0,.85);border-color:rgba(255,255,255,.14)}
-body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgba(var(--accent-rgb),.36)}
 .bottom-nav{position:fixed;bottom:calc(12px + var(--safe-bot));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:460px;z-index:140;height:68px;border-radius:34px;display:flex;align-items:center;padding:7px;background:linear-gradient(180deg,rgba(12,24,44,.95),rgba(6,12,24,.97));border:1px solid rgba(var(--accent-rgb),.42);box-shadow:0 20px 44px rgba(0,0,0,.84),0 0 22px rgba(var(--accent-rgb),.2),inset 0 1px 0 rgba(255,255,255,.38);overflow:hidden;touch-action:pan-y}
 .nav-item{position:relative;flex:1;height:100%;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:rgba(210,235,255,.64);font-size:11px;font-family:var(--font-head);font-weight:700;border-radius:26px;cursor:pointer;transition:.24s}
 .nav-item.active{color:#fff;transform:translateY(-1px);text-shadow:0 0 14px rgba(var(--accent-rgb),.65)}
@@ -951,29 +436,6 @@ body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgb
 .nav-blob-lens::after{content:'';position:absolute;top:2px;left:12px;right:12px;height:40%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent)}
 .nav-blob-pos.stretching .nav-blob-lens{transform:scaleX(1.15) scaleY(.92)}
 
-/* v14.8 nav theme color + hang fix */
-.nav-blob-pos{will-change:transform}
-.nav-blob-lens{will-change:transform}
-.bottom-nav{contain:layout paint}
-
-/* v14.9 hang fix nav shadows light */
-.bottom-nav{box-shadow:0 14px 30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.3)}
-.nav-blob-pos{transition:transform .38s cubic-bezier(.22,1.2,.36,1)}
-.nav-blob-lens{box-shadow:0 0 14px rgba(var(--accent-rgb),.55),inset 0 2px 5px rgba(255,255,255,.6)}
-
-/* v15 nav background merge + hang */
-.bottom-nav{background:linear-gradient(180deg,color-mix(in srgb,var(--bg-top) 78%,transparent),color-mix(in srgb,var(--bg) 90%,transparent))}
-.nav-blob-pos{transition:transform .34s cubic-bezier(.22,1.15,.36,1)}
-
-/* v15.1 hang khatm */
-.liquid-bg::before{animation-duration:44s}
-.card{animation:none}
-.page-view.active{animation:none}
-
-/* v15.2 hang aur kam */
-.bottom-nav,.nav-blob-pos,.nav-blob-lens{transform:translateZ(0);backface-visibility:hidden}
-.bottom-nav{transform:translateX(-50%) translateZ(0)}
-.liquid-bg::before{animation:none}
 </style>
 </head>
 <body>
@@ -990,7 +452,6 @@ body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgb
 
 <header class="header" id="app-header">
   <div class="icon-btn tap" onclick="openDrawer()"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M4 7h16M4 12h12M4 17h16"/></svg></div>
-  <div class="nk-logo-wrap"><div class="nk-logo">NK <span>Flix</span></div><div class="nk-sites-pill"><span class="src-dot"></span>18/18 Sites Working</div></div>
   <div class="src-meta" id="src-meta" onclick="openDrawer()">
     <div class="src-title-row"><div class="src-title" id="header-title">Source 01</div><svg class="ic src-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="src-domain"><span class="src-dot"></span><span id="header-domain">movielinkbd.cx</span></div>
@@ -1041,7 +502,7 @@ body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgb
   <div class="home-genre-bar" id="home-genre-bar"></div>
   <div class="content-wrap">
     <div id="recent-viewed-wrap" style="display:none">
-      <div class="section-header"><h2><span class="sec-accent"></span>Continue Watching</h2><button class="see-all-btn tap" onclick="clearRecentlyViewed()">Clear</button></div>
+      <div class="section-header"><h2><span class="sec-accent"></span>Continue</h2><button class="see-all-btn tap" onclick="clearRecentlyViewed()">Clear</button></div>
       <div class="scroll-row" id="list-continue"></div>
     </div>
     <div class="section-header"><h2><span class="sec-accent"></span>Recent <span class="auto-chip"><span class="live-dot"></span>Auto</span></h2><button class="see-all-btn tap" onclick="openSeeAll('recent')">See all <svg class="ic ic-xs" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>
@@ -1095,9 +556,9 @@ body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgb
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v15.7</span>
+    <span class="settings-ver-pill">v12.1</span>
   </div>
-  <div class="panel-card">
+  <div class="panel-card open">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="acc-body"><div class="acc-inner">
       <div class="opt-label">Background Mode</div><div class="bg-preset-row" id="bg-preset-row"></div>
@@ -1172,7 +633,6 @@ body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgb
       <div class="nk-row"><span class="live-dot"></span><b>Auto Live Status</b><em style="color:var(--ok)">ACTIVE</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Active Feed</b><em id="setting-active-feed">Source 01</em></div>
       <div class="nk-row"><span class="prov-dot ok"></span><b>Last Refresh</b><em id="setting-last-updated">Just now</em></div>
-      <div class="nk-row"><span class="prov-dot ok"></span><b>App Version</b><em>NK Flix v15.7 · 1 Jan 2027</em></div>
       <div class="setting-btn-row"><button class="setting-btn primary tap" onclick="manualRefreshHome()">Refresh Home</button><button class="setting-btn tap" onclick="refreshDomainStatus()">Recheck Sites</button></div>
       <div id="status-list" style="margin-top:10px"></div>
     </div></div>
@@ -1242,10 +702,10 @@ body.style-cyber .bottom-nav{box-shadow:0 20px 44px rgba(0,0,0,.88),0 0 34px rgb
 
 <nav class="bottom-nav" id="bottom-nav">
   <div class="nav-blob-pos" id="nav-blob-pos"><div class="nav-blob-lens"></div></div>
-  <div class="nav-item active tap" id="nav-home" role="button" tabindex="0" aria-label="Home" onclick="switchView('home')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5z"/><path d="M9.5 20.5v-4.8a2.5 2.5 0 0 1 5 0v4.8"/></svg><span class="nav-lbl">Home</span></div>
-  <div class="nav-item tap" id="nav-search" role="button" tabindex="0" aria-label="Search" onclick="switchView('search')"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="nav-lbl">Search</span></div>
-  <div class="nav-item tap" id="nav-saved" role="button" tabindex="0" aria-label="Saved" onclick="switchView('saved')"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="nav-lbl">Saved</span></div>
-  <div class="nav-item tap" id="nav-settings" role="button" tabindex="0" aria-label="Settings" onclick="switchView('settings')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-lbl">Settings</span></div>
+  <div class="nav-item active tap" id="nav-home" onclick="switchView('home')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5z"/><path d="M9.5 20.5v-4.8a2.5 2.5 0 0 1 5 0v4.8"/></svg><span class="nav-lbl">Home</span></div>
+  <div class="nav-item tap" id="nav-search" onclick="switchView('search')"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="nav-lbl">Search</span></div>
+  <div class="nav-item tap" id="nav-saved" onclick="switchView('saved')"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="nav-lbl">Saved</span></div>
+  <div class="nav-item tap" id="nav-settings" onclick="switchView('settings')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-lbl">Settings</span></div>
 </nav>
 
 <script>
@@ -1323,7 +783,7 @@ function getTodayStr(){const d=new Date();return`${d.getFullYear()}-${String(d.g
 function hexToRgb(h){h=String(h||'').replace('#','');return h.length===6?`${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)}`:'0,198,255'}
 function getCleanDomain(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return String(u||'').replace(/^https?:\/\//,'').split('/')[0]}}
 function pickQuality(t,s,id){return prefs.defaultQuality==='4K'?'4K':(prefs.defaultQuality==='1080p'?'1080p':(hashStr(`${t}|${s}|${id}`)%2===0?'1080p':'4K'))}
-function normalizeItem(it,sn=''){const t=it.title||it.name||'Untitled',p=it.poster_path?IMG_BASE+it.poster_path:'',g=Array.isArray(it.genre_ids)&&it.genre_ids[0],isTv=!!(it.first_air_date||it.media_type==='tv');return{id:it.id||0,title:t,img:p,backdrop:it.backdrop_path?BG_BASE+it.backdrop_path:p,rating:it.vote_average?Number(it.vote_average).toFixed(1):'7.2',year:(it.release_date||it.first_air_date||'').slice(0,4)||'2025',date:it.release_date||it.first_air_date||'',genre:(g&&GENRE_MAP[g])||it.genre||'Drama',quality:pickQuality(t,sn,it.id||0),overview:String(it.overview||'').trim(),type:isTv?'Web Series':'Movie',media:isTv?'tv':'movie'}}
+function normalizeItem(it,sn=''){const t=it.title||it.name||'Untitled',p=it.poster_path?IMG_BASE+it.poster_path:'',g=Array.isArray(it.genre_ids)&&it.genre_ids[0],isTv=!!(it.first_air_date||it.media_type==='tv');return{id:it.id||0,title:t,img:p,backdrop:it.backdrop_path?BG_BASE+it.backdrop_path:p,rating:it.vote_average?Number(it.vote_average).toFixed(1):'7.2',year:(it.release_date||it.first_air_date||'').slice(0,4)||'2025',genre:(g&&GENRE_MAP[g])||it.genre||'Drama',quality:pickQuality(t,sn,it.id||0),overview:String(it.overview||'').trim(),type:isTv?'Web Series':'Movie',media:isTv?'tv':'movie'}}
 function getMeta(t){const k=metaKey(t);if(!titleMeta[k])titleMeta[k]={rating:0,note:'',ep:{}};return titleMeta[k]}
 function saveTitleMeta(){lsSet('nk_title_meta_v1',titleMeta)}
 
@@ -1447,7 +907,7 @@ function renderProviders(){
     return`<div class="nk-row"><span class="prov-dot ${st==='ok'?'ok':(st==='bad'?'bad':'wait')}"></span><b class="${st==='bad'?'bad':''}">${esc(s.label||s.name)}</b><em>${st==='bad'?'This is not working':(st==='wait'?'Checking...':'Working')}</em></div>`;
   }).join('');
 }
-function selectProvider(i){const prev=activeSite;activeSite=sites[i]||sites[0];localStorage.setItem('site_idx',i);syncActiveHeader();activeHomeGenre='all';renderHomeGenreBar();closeDrawer();if(prev&&prev.label===activeSite.label){showToast(`Switched to ${activeSite.label}`);return}const ck=`${activeSite.label}_${activeSite.cat||'trending'}_all`;if(!nkHomeSig&&!homeCache[ck]&&!(lsGet('nk_home_cache_v1',{})||{})[ck])renderSkeletonRows();loadHomeData(activeSite.cat||'trending',false,false);showToast(`Switched to ${activeSite.label}`)}
+function selectProvider(i){activeSite=sites[i]||sites[0];localStorage.setItem('site_idx',i);$('header-title').innerText=activeSite.name;$('header-domain').innerText=getCleanDomain(activeSite.base);$('setting-active-feed').innerText=`${activeSite.name} (${activeSite.label})`;activeHomeGenre='all';renderHomeGenreBar();closeDrawer();renderProviders();renderSkeletonRows();loadHomeData(activeSite.cat||'trending',true,false);showToast(`Switched to ${activeSite.label}`)}
 
 function nkPushOverlay(){try{if(!(history.state&&history.state.nkOverlay))history.pushState({nkOverlay:true},'')}catch(e){}}
 function nkDropOverlay(){if(nkBackNav||$('details-view').classList.contains('open')||$('seeall-view').classList.contains('open')||$('drawer').classList.contains('open'))return;try{if(history.state&&history.state.nkOverlay){nkBackNav=true;history.back();setTimeout(()=>nkBackNav=false,400)}}catch(e){}}
@@ -1466,121 +926,34 @@ function getEndpoints(s){
   const L=l=>({recent:u('discover/movie',`with_original_language=${l}&${rel}`),movies:u('discover/movie',`with_original_language=${l}&${pop}`),series:u('discover/tv',`with_original_language=${l}&${pop}`)}),G=(m,t)=>({recent:u('discover/movie',`with_genres=${m}&${rel}`),movies:u('discover/movie',`with_genres=${m}&${pop}`),series:u('discover/tv',`with_genres=${t}&${pop}`)});
   return({bengali:L('bn'),hindi:L('hi'),bollywood:{recent:u('discover/movie',`with_original_language=hi&with_genres=35&${rel}`),movies:u('discover/movie',`with_original_language=hi&with_genres=35&${pop}`),series:u('discover/tv',`with_original_language=hi&${pop}`)},indian:{recent:u('discover/movie',`with_origin_country=IN&${rel}`),movies:u('discover/movie',`with_origin_country=IN&${pop}`),series:u('discover/tv',`with_origin_country=IN&${pop}`)},hollywood:{recent:u('movie/now_playing','region=US'),movies:u('movie/upcoming','region=US'),series:u('tv/on_the_air')},action:G(28,10759),kdrama:L('ko'),series:{recent:u('tv/on_the_air'),movies:u('movie/popular'),series:u('tv/top_rated')},scifi:G(878,10765),horror:G(27,9648),comedy:G(35,35),adventure:G(12,10759),turkish:L('tr'),crime:G(80,80),drama:G(18,18),anime:L('ja'),romance:G(10749,18),top:{recent:u('movie/top_rated'),movies:u('movie/top_rated','page=2'),series:u('tv/top_rated')}})[s.cat]||{recent:u('trending/movie/day'),movies:u('movie/popular'),series:u('tv/popular')};
 }
-/* v15.7 — loading kabhi atke nahi: har request par timeout, purani request cancel, fail ho toh aage badho */
-let nkHomeAbort=null;
-async function nkFetchJson(url,ms=9000,signal){
-  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),ms);
-  const onAbort=()=>ctl.abort();
-  if(signal){if(signal.aborted)ctl.abort();else signal.addEventListener('abort',onAbort,{once:true})}
-  try{const r=await fetch(url,{signal:ctl.signal});return await r.json()}
-  finally{clearTimeout(tm);if(signal)signal.removeEventListener('abort',onAbort)}
-}
-async function fetchList(url,fb,sn,signal){const c=a=>(a||[]).filter(x=>x&&x.poster_path).map(x=>normalizeItem(x,sn));let l=[];try{l=c((await nkFetchJson(url,9000,signal)).results)}catch(e){if(signal&&signal.aborted)throw e}if(l.length<8&&fb){try{const s=new Set(l.map(x=>x.title));c((await nkFetchJson(fb,7000,signal)).results).forEach(x=>{if(!s.has(x.title)){s.add(x.title);l.push(x)}})}catch(e){if(signal&&signal.aborted)throw e}}return l}
-/* v12.8.4 — Sections auto-update system (Recent / Movies / Web Series)
-   - Page khulte hi cached content turant, fresh data background mein (SWR)
-   - Movies: nayi release front par; Series: naye episode + nayi series front par
-   - Recent: latest movies + series combined, date ke hisaab se
-   - Har 10 min background check (sirf tab visible ho), tab wapas aane par bhi
-   - Data same ho toh re-render nahi (scroll/hero reset nahi hoga) */
-let nkHomeSeq=0,nkHomeSig='',nkLastHomeFetch=0,nkLastTouch=0,nkAutoStarted=false,nkHeroDragging=false;const nkEpDateCache={};
-document.addEventListener('touchstart',()=>{nkLastTouch=Date.now()},{passive:true});
-document.addEventListener('mousedown',()=>{nkLastTouch=Date.now()});
-function nkDateStr(daysAgo){const d=new Date(Date.now()-daysAgo*864e5);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-/* v15.6 — NEW badge sirf sach mein naye content par: release date ya verified naya-episode date pichhle 14 din mein ho. Date na mile toh badge nahi; purana isNew flag/fake rdate badge nahi dega. */
-function isNewItem(it){if(!it)return false;const chk=d=>{if(!d)return false;const t=new Date(d+'T00:00:00').getTime();if(!t)return false;const age=Date.now()-t;return age>=-864e5&&age<=14*864e5};return chk(it.date)||chk(it.epDate)}
-function nkFreshUrl(url,kind){
-  try{const x=new URL(url),today=getTodayStr(),p=new URLSearchParams();
-    ['api_key','with_original_language','with_genres','with_origin_country'].forEach(k=>{const v=x.searchParams.get(k);if(v)p.set(k,v)});
-    if(kind==='movie'){p.set('sort_by','primary_release_date.desc');p.set('primary_release_date.gte',nkDateStr(120));p.set('primary_release_date.lte',today);p.set('vote_count.gte','25');return`${TMDB_BASE}/discover/movie?${p}`}
-    if(kind==='tvNew'){p.set('sort_by','first_air_date.desc');p.set('first_air_date.gte',nkDateStr(180));p.set('first_air_date.lte',today);p.set('vote_count.gte','8');return`${TMDB_BASE}/discover/tv?${p}`}
-    p.set('sort_by','popularity.desc');p.set('air_date.gte',nkDateStr(14));p.set('air_date.lte',today);p.set('vote_count.gte','15');return`${TMDB_BASE}/discover/tv?${p}`}
-  catch(e){return url}
-}
-function nkMerge(fresh,base,freshLimit){const seen=new Set(),out=[];const push=it=>{const k=(it.media||'')+'|'+String(it.title||'').toLowerCase();if(it.title&&!seen.has(k)){seen.add(k);out.push(it);return true}return false};let fc=0;for(const it of fresh){if(fc>=freshLimit)break;if(push(it))fc++}base.forEach(push);return out.slice(0,14)}
-/* v12.8.5 — Recent = recently updated SAB kuch (movies + web series, latest pehle).
-   Hero posters SIRF isi Recent list ke top titles se aate hain, aur kahin se nahi (Nomaan rule). */
-function nkRecentList(fresh,base){const seen=new Set(),out=[],cutoff=nkDateStr(180),today=getTodayStr();const push=it=>{const k=(it.media||'')+'|'+String(it.title||'').toLowerCase();if(it.title&&it.img&&!seen.has(k)){seen.add(k);out.push(it)}};[...fresh].sort((a,b)=>(b.rdate||b.date||'').localeCompare(a.rdate||a.date||'')).forEach(push);base.filter(x=>x.date&&x.date>=cutoff&&x.date<=today).sort((a,b)=>b.date.localeCompare(a.date)).forEach(it=>{if(!it.rdate)it.rdate=it.date;push(it)});return out.slice(0,14)}
-function nkSig(d){return d.map(l=>l.map(x=>(x.media||'')+'|'+x.title+'|'+(x.rdate||x.date||'')+'|'+(x.epDate||'')+'|'+(x.quality||'')+'|'+(x.rating||'')).join(',')).join(';;')}
-async function loadHomeData(cat,force=false,silent=false,_retry=0){
-  const k=`${activeSite.label}_${cat}_${activeHomeGenre}`;
-  let cached=homeCache[k];
-  if(!cached){const pc=lsGet('nk_home_cache_v1',{})||{};if(pc[k]&&pc[k].d){cached=pc[k];homeCache[k]=cached}
-    else{const anyK=Object.keys(pc).filter(x=>pc[x]&&pc[x].d&&pc[x].d[0]&&pc[x].d[0].length).sort((a,b)=>(pc[b].ts||0)-(pc[a].ts||0))[0];
-      if(anyK&&!nkHomeSig){const cs0=nkSig(pc[anyK].d);renderHomeUI(...pc[anyK].d);nkHomeSig=cs0}}}
-  let shownCache=false;
-  if(cached&&cached.d&&cached.d[0]&&cached.d[0].length){
-    const cs=nkSig(cached.d);
-    if(cs!==nkHomeSig){renderHomeUI(...cached.d);nkHomeSig=cs}
-    shownCache=true;
-    if(!force&&Date.now()-cached.ts<120000)return;
-  }
-  const seq=++nkHomeSeq;
-  if(nkHomeAbort)try{nkHomeAbort.abort()}catch(e){}
-  nkHomeAbort=new AbortController();const sig=nkHomeAbort.signal;
-  try{
-    const u=getEndpoints(activeSite),fb=`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}`,safe=p=>p.catch(()=>[]);
-    const pBase=[safe(fetchList(u.recent,fb,activeSite.name,sig)),safe(fetchList(u.movies,fb,activeSite.name,sig)),safe(fetchList(u.series,fb,activeSite.name,sig))];
-    const pFresh=[safe(fetchList(nkFreshUrl(u.movies,'movie'),'',activeSite.name,sig)),safe(fetchList(nkFreshUrl(u.series,'tvNew'),'',activeSite.name,sig)),safe(fetchList(nkFreshUrl(u.series,'tvEp'),'',activeSite.name,sig))];
-    /* progressive: Recent aate hi dikhao, baaki lists ka wait mat karo */
-    if(!silent&&!shownCache)pBase[0].then(lR0=>{if(seq!==nkHomeSeq||!lR0.length)return;const d0=[nkRecentList([],lR0),[],[]];if(d0[0].length&&nkSig(d0)!==nkHomeSig){renderHomeUI(...d0);nkHomeSig=nkSig(d0)}});
-    const[lR,lM,lS]=await Promise.all(pBase);
-    if(seq!==nkHomeSeq)return;
-    if(!silent&&!shownCache&&(lR.length||lM.length||lS.length)){
-      const d0=[nkRecentList([],lR),lM.slice(0,14),lS.slice(0,14)];
-      if(d0[0].length){const s0=nkSig(d0);if(s0!==nkHomeSig){renderHomeUI(...d0);nkHomeSig=s0}}
-    }
-    const[lMF,lSN,lSE]=await Promise.all(pFresh);
-    if(!lR.length&&!lM.length&&!lMF.length)throw new Error('empty');
-    lMF.forEach(it=>{it.rdate=it.date});lSN.forEach(it=>{it.rdate=it.date});
-    lSE.forEach(it=>{const c=nkEpDateCache[it.id];it.epDate=(c&&c!=='none')?c:'';it.isNew=!!it.epDate;it.rdate=it.epDate||nkDateStr(7)});
-    const build=()=>{const freshRecent=[...lMF,...lSN,...lSE].filter(x=>x.rdate||x.date);return[nkRecentList(freshRecent,lR),nkMerge(lMF,lM,8),nkMerge([...lSE,...lSN],lS,10)]};
-    const save=d=>{homeCache[k]={ts:Date.now(),d};nkLastHomeFetch=Date.now();try{const pc=lsGet('nk_home_cache_v1',{});pc[k]=homeCache[k];const ks=Object.keys(pc);while(ks.length>20)delete pc[ks.shift()];lsSet('nk_home_cache_v1',pc)}catch(e){}};
-    const d=build();save(d);
-    if(seq===nkHomeSeq){
-      const s2=nkSig(d);
-      if(s2!==nkHomeSig){
-        const applyHome=()=>{if(seq!==nkHomeSeq||nkSig(d)===nkHomeSig)return;if(nkHeroDragging){setTimeout(applyHome,1500);return}renderHomeUI(...d);nkHomeSig=s2};
-        if(silent&&Date.now()-nkLastTouch<6000)setTimeout(applyHome,7000);
-        else applyHome();
-      }
-      $('setting-last-updated').innerText=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-    }
-    const needEp=lSE.slice(0,12).filter(it=>it.id&&nkEpDateCache[it.id]===undefined);
-    if(needEp.length)Promise.all(needEp.map(async it=>{try{const dd=await nkFetchJson(`${TMDB_BASE}/tv/${it.id}?api_key=${TMDB_API_KEY}`,6000),today=getTodayStr(),last=dd.last_episode_to_air?.air_date||dd.last_air_date||'',next=dd.next_episode_to_air?.air_date||'';it.epDate=(last&&last>=nkDateStr(14)&&last<=today)?last:'';it.isNew=!!it.epDate;it.rdate=it.epDate||last||it.date||'';nkEpDateCache[it.id]=it.epDate||'none'}catch(e){}})).then(()=>{if(seq!==nkHomeSeq)return;const d2=build(),s3=nkSig(d2);save(d2);if(s3!==nkHomeSig&&!nkHeroDragging){renderHomeUI(...d2);nkHomeSig=s3}});
-  }catch(e){
-    if(seq!==nkHomeSeq)return;
-    if(!cached&&_retry<2){if(!silent)showToast('Network slow — dobara try kar raha hoon');setTimeout(()=>{if(seq===nkHomeSeq)loadHomeData(cat,true,silent,_retry+1)},2500)}
-    else if(!silent&&!cached){showToast('Load nahi hua — net check karke app dobara kholo');const ht=$('hero-title');if(ht&&ht.innerText==='Loading titles...')ht.innerText='Load nahi hua, dobara try karo'}
-  }
+async function fetchList(url,fb,sn){const c=a=>(a||[]).filter(x=>x&&x.poster_path).map(x=>normalizeItem(x,sn));let l=c((await(await fetch(url)).json()).results);if(l.length<8&&fb){const s=new Set(l.map(x=>x.title));c((await(await fetch(fb)).json()).results).forEach(x=>{if(!s.has(x.title)){s.add(x.title);l.push(x)}})}return l}
+async function loadHomeData(cat,force=false,silent=false){
+  const k=`${activeSite.label}_${cat}_${activeHomeGenre}`;if(!force&&homeCache[k]&&Date.now()-homeCache[k].ts<45000){renderHomeUI(...homeCache[k].d);return}
+  try{const u=getEndpoints(activeSite),fb=`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}`,[l1,l2,l3]=await Promise.all([fetchList(u.recent,fb,activeSite.name),fetchList(u.movies,fb,activeSite.name),fetchList(u.series,fb,activeSite.name)]),uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x.title)&&s.add(x.title)).slice(0,14)},d=[uniq(l1),uniq(l2),uniq(l3)];homeCache[k]={ts:Date.now(),d};renderHomeUI(...d);$('setting-last-updated').innerText=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){if(!silent)showToast('Network slow — retrying')}
 }
 function manualRefreshHome(){showToast('Refreshing...');loadHomeData(activeSite.cat||'trending',true,false).then(()=>showToast('Updated Live'))}
-function startHomeAutoUpdate(){
-  clearInterval(homeAutoTimer);
-  const tick=()=>{if(document.visibilityState!=='visible')return;if($('details-view').classList.contains('open')||$('seeall-view').classList.contains('open')||$('drawer').classList.contains('open'))return;loadHomeData(activeSite.cat||'trending',true,true)};
-  homeAutoTimer=setInterval(tick,600000);
-  if(!nkAutoStarted){nkAutoStarted=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-nkLastHomeFetch>600000)tick()})}
-}
+function startHomeAutoUpdate(){clearInterval(homeAutoTimer);homeAutoTimer=setInterval(()=>{if(document.visibilityState==='visible')loadHomeData(activeSite.cat||'trending',true,true)},180000)}
 
 function addRecentlyViewed(it){if(!it||!it.title)return;recentViewed=[it,...recentViewed.filter(x=>x.title!==it.title)].slice(0,12);lsSet('nk_recent_viewed_v1',recentViewed);renderRecentlyViewed()}
 function clearRecentlyViewed(){recentViewed=[];lsSet('nk_recent_viewed_v1',[]);renderRecentlyViewed();showToast('Cleared Continue')}
 function renderRecentlyViewed(){const w=$('recent-viewed-wrap');if(!recentViewed.length){w.style.display='none';return}w.style.display='block';registerItems(recentViewed);$('list-continue').innerHTML=recentViewed.map(buildCardHTML).join('')}
 
-function buildCardHTML(it,i){const q=normQ(it.quality),sv=savedMovies.some(m=>m.title===it.title),t=esc(it.title);return`<div class="card tap" data-open-title="${t}" style="animation-delay:${Math.min(i*22,200)}ms"><div class="card-img-wrap" style="background:${gradForTitle(it.title)}"><div class="card-initials">${getInitials(it.title)}</div>${it.img?`<img src="${it.img}" alt="${t}" loading="${i<6?'eager':'lazy'}" ${i<3?'fetchpriority="high"':''} decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src+(this.src.includes('?')?'&':'?')+'r=1'}else this.style.opacity='0'">`:''}<button class="card-save-btn ${sv?'saved':''}" type="button" data-save-title="${t}"><svg class="ic" viewBox="0 0 24 24" fill="${sv?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button><span class="quality-badge ${q==='4K'?'q-4k':''}">${q}</span>${isNewItem(it)?'<span class="new-badge">NEW</span>':''}<span class="card-rating">${SVG_STAR} ${it.rating||'7.2'}</span></div><div class="card-title">${t}</div><div class="card-sub">${it.year} · ${esc(it.genre)}</div></div>`}
-function renderHomeUI(r,m,s){registerItems(r);registerItems(m);registerItems(s);if(!r.length)return;const rows=['list-recent','list-movies','list-series'],sc=rows.map(id=>$(id)?$(id).scrollLeft:0),curT=heroSlides[heroIndex]?.title;heroSlides=r.filter(x=>x.img).slice(0,5);/* hero = sirf Recent ke top 5 */const ni=heroSlides.findIndex(x=>x.title===curT);heroIndex=ni>=0?ni:Math.min(heroIndex,heroSlides.length-1);renderHeroStage();startHeroAuto();$('list-recent').innerHTML=r.map(buildCardHTML).join('');$('list-movies').innerHTML=m.map(buildCardHTML).join('');$('list-series').innerHTML=s.map(buildCardHTML).join('');rows.forEach((id,i)=>{if($(id))$(id).scrollLeft=sc[i]});$('quick-chips').innerHTML=heroSlides.map(x=>`<button class="quick-chip tap" type="button" data-hist-q="${esc(x.title)}">${esc(x.title)}</button>`).join('');if($('view-saved').classList.contains('active'))loadSaved()}
+function buildCardHTML(it,i){const q=normQ(it.quality),sv=savedMovies.some(m=>m.title===it.title),t=esc(it.title);return`<div class="card tap" data-open-title="${t}" style="animation-delay:${Math.min(i*22,200)}ms"><div class="card-img-wrap" style="background:${gradForTitle(it.title)}"><div class="card-initials">${getInitials(it.title)}</div>${it.img?`<img src="${it.img}" loading="lazy" decoding="async" onerror="this.style.opacity='0'">`:''}<button class="card-save-btn ${sv?'saved':''}" type="button" data-save-title="${t}"><svg class="ic" viewBox="0 0 24 24" fill="${sv?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button><span class="quality-badge ${q==='4K'?'q-4k':''}">${q}</span><span class="card-rating">${SVG_STAR} ${it.rating||'7.2'}</span></div><div class="card-title">${t}</div><div class="card-sub">${it.year} · ${esc(it.genre)}</div></div>`}
+function renderHomeUI(r,m,s){registerItems(r);registerItems(m);registerItems(s);if(!r.length)return;heroSlides=r.slice(0,5);heroIndex=Math.min(heroIndex,heroSlides.length-1);renderHeroStage();startHeroAuto();$('list-recent').innerHTML=r.map(buildCardHTML).join('');$('list-movies').innerHTML=m.map(buildCardHTML).join('');$('list-series').innerHTML=s.map(buildCardHTML).join('');$('quick-chips').innerHTML=heroSlides.map(x=>`<button class="quick-chip tap" type="button" data-hist-q="${esc(x.title)}">${esc(x.title)}</button>`).join('');if($('view-saved').classList.contains('active'))loadSaved()}
 function heroDiff(i){let d=i-heroIndex;if(d>Math.floor(heroSlides.length/2))d-=heroSlides.length;if(d<-Math.floor(heroSlides.length/2))d+=heroSlides.length;return{diff:d,cls:{0:'center','-1':'left',1:'right','-2':'far-left',2:'far-right'}[d]||'hidden'}}
 function syncHeroSaveBtn(){const b=$('hero-save-btn'),s=heroSlides[heroIndex];if(!b||!s)return;const on=savedMovies.some(m=>m.title===s.title);b.classList.toggle('saved',on);b.querySelector('svg')?.setAttribute('fill',on?'currentColor':'none')}
 function toggleSaveHero(){if(heroSlides[heroIndex]){saveMovieObj(heroSlides[heroIndex]);syncHeroSaveBtn()}}
 function renderHeroStage(){
   if(!heroSlides.length)return;const s=heroSlides[heroIndex],q=normQ(s.quality);
-  $('hero-backdrop').style.backgroundImage=(s.backdrop||s.img)?`url("${String(s.backdrop||s.img).replace('/w780/','/w500/')}")`:'none';$('hero-title').innerText=s.title;$('hero-genre-pill').innerText=String(s.genre||'DRAMA').toUpperCase();$('hero-year-pill').innerText=s.year||'2025';$('hero-quality-pill').innerText=q;syncHeroSaveBtn();
+  $('hero-backdrop').style.backgroundImage=(s.backdrop||s.img)?`url("${s.backdrop||s.img}")`:'none';$('hero-title').innerText=s.title;$('hero-genre-pill').innerText=String(s.genre||'DRAMA').toUpperCase();$('hero-year-pill').innerText=s.year||'2025';$('hero-quality-pill').innerText=q;syncHeroSaveBtn();
   const st=$('hero-stage'),sig=heroSlides.map(m=>m.title).join('|');
-  if(st.dataset.sig!==sig){st.dataset.sig=sig;heroSlides.forEach(m=>{const u=String(m.backdrop||m.img||'').replace('/w780/','/w500/');if(u){const im=new Image();im.decoding='async';im.src=u}});st.innerHTML=heroSlides.map((m,i)=>{const{diff,cls}=heroDiff(i),mq=normQ(m.quality);return`<div class="hero-slide-card ${cls}" data-hero-idx="${i}" data-hero-diff="${diff}" style="background:${gradForTitle(m.title)}"><div class="hero-initials">${getInitials(m.title)}</div>${m.img?`<img src="${m.img}" alt="${esc(m.title)}" fetchpriority="${diff===0?'high':'low'}" decoding="async" onerror="this.style.opacity='0'">`:''}<span class="quality-badge ${mq==='4K'?'q-4k':''}">${mq}</span><span class="hero-rating-chip">${SVG_STAR} ${m.rating}</span><span class="hero-year-chip">${m.year||'2025'}</span></div>`}).join('')}
+  if(st.dataset.sig!==sig){st.dataset.sig=sig;st.innerHTML=heroSlides.map((m,i)=>{const{diff,cls}=heroDiff(i),mq=normQ(m.quality);return`<div class="hero-slide-card ${cls}" data-hero-idx="${i}" data-hero-diff="${diff}" style="background:${gradForTitle(m.title)}"><div class="hero-initials">${getInitials(m.title)}</div>${m.img?`<img src="${m.img}" decoding="async" onerror="this.style.opacity='0'">`:''}<span class="quality-badge ${mq==='4K'?'q-4k':''}">${mq}</span><span class="hero-rating-chip">${SVG_STAR} ${m.rating}</span><span class="hero-year-chip">${m.year||'2025'}</span></div>`}).join('')}
   else st.querySelectorAll('.hero-slide-card').forEach((c,i)=>{const{diff,cls}=heroDiff(i);c.classList.remove('hidden','center','left','right','far-left','far-right');c.classList.add(cls);c.dataset.heroDiff=diff;c.style.transform=''});
   const dt=$('hero-dots');if(dt.dataset.c!==String(heroSlides.length)){dt.dataset.c=String(heroSlides.length);dt.innerHTML=heroSlides.map((_,i)=>`<span class="hero-dot" data-dot-idx="${i}"></span>`).join('')}dt.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===heroIndex));
 }
 function goHeroSlide(i){heroIndex=((i%heroSlides.length)+heroSlides.length)%heroSlides.length;renderHeroStage();startHeroAuto()}
-function startHeroAuto(){clearInterval(heroAutoTimer);if(!prefs.heroAuto)return;heroAutoTimer=setInterval(()=>{if(nkHeroDragging||document.visibilityState!=='visible'||prefs.reducedMotion||window.scrollY>640||!$('view-home').classList.contains('active')||$('details-view').classList.contains('open'))return;if(heroSlides.length>1){heroIndex=(heroIndex+1)%heroSlides.length;renderHeroStage()}},4800)}
-(function(){const h=$('hero-section'),st=$('hero-stage');let sx=0,sy=0,dr=false,t0=0,ax=null,card=null,raf=0,lastDx=0;h.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;dr=true;ax=null;t0=Date.now();card=st.querySelector('.hero-slide-card.center')}},{passive:true});h.addEventListener('touchmove',e=>{if(!dr)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(!ax){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;ax=Math.abs(dx)>Math.abs(dy)?'x':'y';if(ax==='y'){dr=false;return}nkHeroDragging=true;if(card)card.style.transition='none';st.style.transition='none'}lastDx=dx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(dr){if(card)card.style.transform=`translateX(${lastDx*0.42}px) rotateY(${-lastDx*0.09}deg) rotate(${lastDx*0.02}deg) scale(1.04)`;st.style.transform=`translateX(${lastDx*0.16}px)`}})},{passive:true});const end=e=>{nkHeroDragging=false;if(!dr)return;dr=false;if(raf){cancelAnimationFrame(raf);raf=0}if(card)card.style.transition='';st.style.transition='transform .38s cubic-bezier(.22,.9,.28,1)';st.style.transform='';const dx=e.changedTouches[0].clientX-sx;card=null;if(ax==='x'&&Math.abs(dx)>42&&Date.now()-t0<650)goHeroSlide(heroIndex+(dx<0?1:-1));else renderHeroStage()};h.addEventListener('touchend',end,{passive:true});h.addEventListener('touchcancel',end,{passive:true})})();
+function startHeroAuto(){clearInterval(heroAutoTimer);if(!prefs.heroAuto)return;heroAutoTimer=setInterval(()=>{if(!$('view-home').classList.contains('active')||$('details-view').classList.contains('open'))return;if(heroSlides.length>1){heroIndex=(heroIndex+1)%heroSlides.length;renderHeroStage()}},4800)}
+(function(){const h=$('hero-section'),st=$('hero-stage');let sx=0,sy=0,dr=false,t0=0,ax=null;h.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;dr=true;ax=null;t0=Date.now()}},{passive:true});h.addEventListener('touchmove',e=>{if(!dr)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(!ax){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;ax=Math.abs(dx)>Math.abs(dy)?'x':'y';if(ax==='y'){dr=false;return}}const c=st.querySelector('.hero-slide-card.center');if(c)c.style.transform=`translateX(${dx*0.42}px) rotateY(${-dx*0.09}deg)`},{passive:true});h.addEventListener('touchend',e=>{if(!dr)return;dr=false;const dx=e.changedTouches[0].clientX-sx;if(ax==='x'&&Math.abs(dx)>42&&Date.now()-t0<650)goHeroSlide(heroIndex+(dx<0?1:-1));else renderHeroStage()},{passive:true})})();
 function openHeroDetails(){if(heroSlides[heroIndex])openDetails(heroSlides[heroIndex])}
 
 function initAutoRoaming(){
@@ -1630,7 +1003,7 @@ async function fetchDetailsExtras(it){
   try{const d=await(await fetch(`${TMDB_BASE}/${kind}/${it.id}?api_key=${TMDB_API_KEY}&append_to_response=similar,credits`)).json();if(!currentDetail||currentDetail.title!==snap)return;
     const ex=[];if(kind==='movie'&&d.runtime)ex.push(`${Math.floor(d.runtime/60)}h ${d.runtime%60}m`);if(kind==='tv'&&d.number_of_seasons)ex.push(`${d.number_of_seasons} Season${d.number_of_seasons>1?'s':''}`);if(d.status)ex.push(d.status);if(d.original_language)ex.push(d.original_language.toUpperCase());$('det-extra-info').innerText=ex.join(' · ');
     if(kind==='tv'){const c=Math.min(Math.max(1,d.number_of_seasons||1),20);$('det-season-row').innerHTML=Array.from({length:c},(_,i)=>`<button class="det-src-pill tap ${i===0?'active':''}" data-s="${i+1}" type="button" onclick="selectSeason(${i+1})">S${i+1}</button>`).join('');syncDetailEpUI();$('det-season-card').style.display='block'}
-    const cast=(d.credits?.cast||[]).slice(0,10);if(cast.length){$('det-cast-row').innerHTML=cast.map(c=>`<div class="cast-card"><div class="cast-img">${c.profile_path?`<img src="${CAST_IMG+c.profile_path}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="this.style.display='none'">`:getInitials(c.name)}</div><div class="cast-name">${esc(c.name)}</div><div class="cast-role">${esc(c.character||'')}</div></div>`).join('');$('det-cast-card').style.display='block'}
+    const cast=(d.credits?.cast||[]).slice(0,10);if(cast.length){$('det-cast-row').innerHTML=cast.map(c=>`<div class="cast-card"><div class="cast-img">${c.profile_path?`<img src="${CAST_IMG+c.profile_path}" loading="lazy" onerror="this.style.display='none'">`:getInitials(c.name)}</div><div class="cast-name">${esc(c.name)}</div><div class="cast-role">${esc(c.character||'')}</div></div>`).join('');$('det-cast-card').style.display='block'}
     if(d.overview&&(!it.overview||d.overview.length>it.overview.length)){$('det-overview').innerText=d.overview;$('det-more-btn').style.display=d.overview.length>135?'inline-block':'none'}
     const sim=(d.similar?.results||[]).filter(x=>x&&x.poster_path).slice(0,10).map(x=>normalizeItem(x,activeSite.name));if(sim.length){registerItems(sim);$('det-similar-row').innerHTML=sim.map(buildCardHTML).join('');$('det-similar-card').style.display='block'}
   }catch(e){}
@@ -1658,7 +1031,7 @@ function loadSaved(){
   if($('saved-stats'))$('saved-stats').innerHTML=`<div class="stat-pill"><b>${savedMovies.length}</b><span>Total</span></div><div class="stat-pill"><b style="color:#a8f0ff">${cnt.plan}</b><span>Plan</span></div><div class="stat-pill"><b style="color:var(--warn)">${cnt.watching}</b><span>Watching</span></div><div class="stat-pill"><b style="color:var(--ok)">${cnt.watched}</b><span>Watched</span></div>`;
   let l=savedMovies.filter(m=>{const st=m.status||'plan';return(!q||m.title.toLowerCase().includes(q))&&(savedFilter==='all'||(savedFilter==='4K'?normQ(m.quality)==='4K':(['plan','watching','watched'].includes(savedFilter)?st===savedFilter:m.type===savedFilter)))});
   if(savedSort==='rating')l.sort((a,b)=>Number(b.rating||0)-Number(a.rating||0));else if(savedSort==='title')l.sort((a,b)=>a.title.localeCompare(b.title));else if(savedSort==='year')l.sort((a,b)=>Number(b.year||0)-Number(a.year||0));
-  $('saved-items').innerHTML=l.length?l.map(m=>{const t=esc(m.title),q2=normQ(m.quality),st=m.status||'plan',mt=titleMeta[metaKey(m.title)],myR=mt?.rating?` · My ★${mt.rating}`:'',epS=mt?.ep?Object.entries(mt.ep).filter(([,v])=>v>0).map(([s,e])=>`S${s}E${e}`).pop():'';return`<div class="saved-item tap" data-open-title="${t}" data-saved-hold="${t}"><div class="saved-thumb" style="background:${gradForTitle(m.title)}"><span>${getInitials(m.title)}</span>${m.img?`<img src="${m.img}" alt="${esc(m.title)}" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1" onerror="this.style.opacity='0'">`:''}</div><div class="saved-info"><strong>${t}</strong><div class="saved-meta-row"><span>${m.year||'2025'} · ★ ${m.rating||'7.2'}${myR}</span><span class="saved-q-pill">${q2}</span>${epS?`<span class="saved-q-pill">${epS}</span>`:''}<button class="status-pill ${st}" type="button" data-status-title="${t}">${STATUS_LABELS[st]}</button></div></div><button class="cut-btn tap" type="button" data-remove-title="${t}">${SVG_X}</button></div>`}).join(''):(savedMovies.length?`<div class="saved-empty">No matches.</div>`:`<div class="empty-state"><div class="empty-ic"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div><h3>Your watchlist is empty</h3><p>Bookmark any movie or web series to track it here.</p><button class="empty-cta tap" type="button" onclick="switchView('home')">Explore Movies</button></div>`);
+  $('saved-items').innerHTML=l.length?l.map(m=>{const t=esc(m.title),q2=normQ(m.quality),st=m.status||'plan',mt=titleMeta[metaKey(m.title)],myR=mt?.rating?` · My ★${mt.rating}`:'',epS=mt?.ep?Object.entries(mt.ep).filter(([,v])=>v>0).map(([s,e])=>`S${s}E${e}`).pop():'';return`<div class="saved-item tap" data-open-title="${t}" data-saved-hold="${t}"><div class="saved-thumb" style="background:${gradForTitle(m.title)}"><span>${getInitials(m.title)}</span>${m.img?`<img src="${m.img}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1" onerror="this.style.opacity='0'">`:''}</div><div class="saved-info"><strong>${t}</strong><div class="saved-meta-row"><span>${m.year||'2025'} · ★ ${m.rating||'7.2'}${myR}</span><span class="saved-q-pill">${q2}</span>${epS?`<span class="saved-q-pill">${epS}</span>`:''}<button class="status-pill ${st}" type="button" data-status-title="${t}">${STATUS_LABELS[st]}</button></div></div><button class="cut-btn tap" type="button" data-remove-title="${t}">${SVG_X}</button></div>`}).join(''):(savedMovies.length?`<div class="saved-empty">No matches.</div>`:`<div class="empty-state"><div class="empty-ic"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div><h3>Your watchlist is empty</h3><p>Bookmark any movie or web series to track it here.</p><button class="empty-cta tap" type="button" onclick="switchView('home')">Explore Movies</button></div>`);
   document.querySelectorAll('[data-saved-hold]').forEach(el=>{let tm=null;const st=()=>{el.classList.add('holding');tm=setTimeout(()=>{el.classList.remove('holding');suppressCardClick=true;navigator.vibrate?.(35);removeSavedMovie(el.dataset.savedHold);setTimeout(()=>suppressCardClick=false,300)},600)},cn=()=>{clearTimeout(tm);el.classList.remove('holding')};el.addEventListener('touchstart',st,{passive:true});el.addEventListener('touchend',cn,{passive:true});el.addEventListener('touchmove',cn,{passive:true})});
 }
 
@@ -1670,7 +1043,7 @@ function resetSeeAllFilters(){activeFilters={type:'all',industry:'all',genre:'al
 function renderFilterChips(){const f=(id,a,g)=>$(id).innerHTML=a.map(x=>`<div class="filter-chip tap ${activeFilters[g]===x.key?'active':''}" onclick="setSeeAllFilter('${g}','${x.key}')">${x.name}</div>`).join('');f('filter-type-row',FILTER_TYPES,'type');f('filter-industry-row',FILTER_INDUSTRIES,'industry');f('filter-genre-row',FILTER_GENRES,'genre');f('filter-year-row',FILTER_YEARS,'year')}
 function setSeeAllFilter(g,k){activeFilters[g]=k;seeAllPage=1;updateFilterBadge();renderFilterChips();fetchSeeAll(true)}
 function buildSeeAllUrl(pg){const td=FILTER_TYPES.find(x=>x.key===activeFilters.type)||{},tv=(td.media||(seeAllBaseType==='series'?'tv':'movie'))==='tv',p=[`api_key=${TMDB_API_KEY}`,`page=${pg}`,'sort_by=popularity.desc','vote_count.gte=10'],gd=FILTER_GENRES.find(x=>x.key===activeFilters.genre),gs=[];if(gd&&activeFilters.genre!=='all'){const g=tv?gd.tv:gd.movie;if(g)gs.push(g)}if(td.genre&&!gs.includes(td.genre))gs.push(td.genre);if(gs.length)p.push(`with_genres=${gs.join(',')}`);const lg=FILTER_INDUSTRIES.find(x=>x.key===activeFilters.industry)?.lang||td.lang;if(lg)p.push(`with_original_language=${lg}`);const y=activeFilters.year,dk=tv?'first_air_date':'primary_release_date';if(y==='2010s')p.push(`${dk}.gte=2010-01-01`,`${dk}.lte=2019-12-31`);else if(y==='2000s')p.push(`${dk}.gte=2000-01-01`,`${dk}.lte=2009-12-31`);else if(y!=='all')p.push(tv?`first_air_date_year=${y}`:`primary_release_year=${y}`);return`${TMDB_BASE}/discover/${tv?'tv':'movie'}?${p.join('&')}`}
-async function fetchSeeAll(rs=false){if(seeAllLoading)return;seeAllLoading=true;const g=$('seeall-grid'),b=$('seeall-load-more');if(rs){seeAllItems=[];g.innerHTML=Array.from({length:6}).map(()=>`<div><div class="skeleton" style="width:100%;aspect-ratio:2/3;border-radius:var(--card-r);margin-bottom:7px"></div><div class="sk-line skeleton"></div></div>`).join('');b.style.display='none'}else b.innerText='Loading...';try{const d=await(await fetch(buildSeeAllUrl(seeAllPage))).json(),res=(d.results||[]).filter(x=>x.poster_path).map(x=>normalizeItem(x,activeSite.name));if(rs)g.innerHTML='';registerItems(res);seeAllItems.push(...res);if(!res.length&&seeAllPage===1){g.innerHTML=`<div class="seeall-empty">No results found.</div>`;b.style.display='none'}else{g.insertAdjacentHTML('beforeend',res.map(it=>{const t=esc(it.title),q=normQ(it.quality),sv=savedMovies.some(m=>m.title===it.title);return`<div class="seeall-card tap" data-open-title="${t}"><div class="seeall-img-wrap" style="background:${gradForTitle(it.title)}"><div class="card-initials">${getInitials(it.title)}</div><img src="${it.img}" alt="${t}" loading="lazy" decoding="async" onerror="this.style.opacity='0'"><button class="card-save-btn ${sv?'saved':''}" type="button" data-save-title="${t}"><svg class="ic" viewBox="0 0 24 24" fill="${sv?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button><span class="quality-badge ${q==='4K'?'q-4k':''}">${q}</span>${isNewItem(it)?'<span class="new-badge">NEW</span>':''}<span class="card-rating">${SVG_STAR} ${it.rating}</span></div><p>${t}</p><small>${it.year} · ${esc(it.genre)}</small></div>`}).join(''));$('seeall-sub').innerText=`${activeSite.label} · ${g.querySelectorAll('.seeall-card').length} titles`;b.innerText='Load More Titles';b.style.display=seeAllPage<Math.min(d.total_pages||1,15)?'block':'none'}}catch(e){if(rs)g.innerHTML=`<div class="seeall-empty">Unable to load.</div>`}finally{seeAllLoading=false}}
+async function fetchSeeAll(rs=false){if(seeAllLoading)return;seeAllLoading=true;const g=$('seeall-grid'),b=$('seeall-load-more');if(rs){seeAllItems=[];g.innerHTML=Array.from({length:6}).map(()=>`<div><div class="skeleton" style="width:100%;aspect-ratio:2/3;border-radius:var(--card-r);margin-bottom:7px"></div><div class="sk-line skeleton"></div></div>`).join('');b.style.display='none'}else b.innerText='Loading...';try{const d=await(await fetch(buildSeeAllUrl(seeAllPage))).json(),res=(d.results||[]).filter(x=>x.poster_path).map(x=>normalizeItem(x,activeSite.name));if(rs)g.innerHTML='';registerItems(res);seeAllItems.push(...res);if(!res.length&&seeAllPage===1){g.innerHTML=`<div class="seeall-empty">No results found.</div>`;b.style.display='none'}else{g.insertAdjacentHTML('beforeend',res.map(it=>{const t=esc(it.title),q=normQ(it.quality),sv=savedMovies.some(m=>m.title===it.title);return`<div class="seeall-card tap" data-open-title="${t}"><div class="seeall-img-wrap" style="background:${gradForTitle(it.title)}"><div class="card-initials">${getInitials(it.title)}</div><img src="${it.img}" loading="lazy" onerror="this.style.opacity='0'"><button class="card-save-btn ${sv?'saved':''}" type="button" data-save-title="${t}"><svg class="ic" viewBox="0 0 24 24" fill="${sv?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button><span class="quality-badge ${q==='4K'?'q-4k':''}">${q}</span><span class="card-rating">${SVG_STAR} ${it.rating}</span></div><p>${t}</p><small>${it.year} · ${esc(it.genre)}</small></div>`}).join(''));$('seeall-sub').innerText=`${activeSite.label} · ${g.querySelectorAll('.seeall-card').length} titles`;b.innerText='Load More Titles';b.style.display=seeAllPage<Math.min(d.total_pages||1,15)?'block':'none'}}catch(e){if(rs)g.innerHTML=`<div class="seeall-empty">Unable to load.</div>`}finally{seeAllLoading=false}}
 function loadMoreSeeAll(){seeAllPage++;fetchSeeAll(false)}
 
 const histLoad=()=>lsGet('nk_hist2',[]),histSave=h=>lsSet('nk_hist2',h);
@@ -1680,10 +1053,10 @@ function toggleHistory(){historyOpen=!historyOpen;$('history-toggle').classList.
 function clearSearchHistory(){histSave([]);renderSearchHistory();showToast('History cleared')}
 function confirmClearHistory(){openModal('Clear History','Delete all search history?',clearSearchHistory,'Clear')}
 function handleSearchInput(){const q=$('search-input').value.trim();$('search-clear-btn').style.display=q?'flex':'none';clearTimeout(liveSearchTimer);if(!q){searchActive=false;lastSearchQuery='';lastTopMatch=null;searchTab='all';$('search-tabs').classList.remove('show');$('search-results').innerHTML='';$('tmdb-suggest-wrap').classList.remove('show');$('quick-chips-wrap').style.display='block';return}if(q.length>=2)liveSearchTimer=setTimeout(()=>fetchLiveTmdbSuggest(q),340)}
-async function fetchLiveTmdbSuggest(q){const sq=++liveSearchSeq;try{const d=await(await fetch(`${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`)).json();if(sq!==liveSearchSeq)return;const l=(d.results||[]).filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).slice(0,10).map(x=>normalizeItem(x,activeSite.name));if(!l.length){$('tmdb-suggest-wrap').classList.remove('show');lastTopMatch=null;return}registerItems(l);lastTopMatch=l[0];tmdbQueryCache.set(q.toLowerCase(),l[0]);$('tmdb-suggest-row').innerHTML=l.map(m=>`<div class="sug-card tap" data-open-title="${esc(m.title)}"><div class="sug-img"><img src="${m.img}" alt="${esc(m.title)}" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div><div class="t">${esc(m.title)}</div><span>${m.year} · ★${m.rating}</span></div>`).join('');$('tmdb-suggest-wrap').classList.add('show')}catch(e){}}
+async function fetchLiveTmdbSuggest(q){const sq=++liveSearchSeq;try{const d=await(await fetch(`${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`)).json();if(sq!==liveSearchSeq)return;const l=(d.results||[]).filter(x=>(x.media_type==='movie'||x.media_type==='tv')&&x.poster_path).slice(0,10).map(x=>normalizeItem(x,activeSite.name));if(!l.length){$('tmdb-suggest-wrap').classList.remove('show');lastTopMatch=null;return}registerItems(l);lastTopMatch=l[0];tmdbQueryCache.set(q.toLowerCase(),l[0]);$('tmdb-suggest-row').innerHTML=l.map(m=>`<div class="sug-card tap" data-open-title="${esc(m.title)}"><div class="sug-img"><img src="${m.img}" onerror="this.style.opacity='0'"></div><div class="t">${esc(m.title)}</div><span>${m.year} · ★${m.rating}</span></div>`).join('');$('tmdb-suggest-wrap').classList.add('show')}catch(e){}}
 function clearGlobalSearch(){$('search-input').value='';handleSearchInput();$('search-input').focus()}
 function copyText(s){s=String(s||'');if(!s)return;try{const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}catch(e){}navigator.clipboard?.writeText(s).catch(()=>{})}
-function toggleTopSearch(){const on=$('top-search-wrap').classList.toggle('active');$('src-meta').style.display=on?'none':'';$('top-search-toggle-btn').classList.toggle('active',on);if(on){$('top-search-input').placeholder=`Search on ${activeSite.label}...`;$('top-search-input').focus()}else $('top-search-clear').style.display='none'}
+function toggleTopSearch(){const on=$('top-search-wrap').classList.toggle('active');$('src-meta').style.display=on?'none':'flex';$('top-search-toggle-btn').classList.toggle('active',on);if(on){$('top-search-input').placeholder=`Search on ${activeSite.label}...`;$('top-search-input').focus()}else $('top-search-clear').style.display='none'}
 function handleTopSearchInput(){$('top-search-clear').style.display=$('top-search-input').value?'flex':'none'}
 function clearTopSearch(){$('top-search-input').value='';$('top-search-clear').style.display='none';$('top-search-input').focus()}
 function executeTopSingleSiteSearch(){const q=$('top-search-input').value.trim();if(!q)return;saveSearchHistory(q);openSiteForQueryOrItem(activeSite,q,null)}
@@ -1723,7 +1096,7 @@ function initBottomNavSwipe(){
   n.addEventListener('click',e=>{if(suppressNavClick){e.preventDefault();e.stopPropagation()}},true);
   window.addEventListener('resize',()=>nkNavSetBlob(VIEWS.indexOf(currentView),false));
 }
-function switchView(v){if(!VIEWS.includes(v))v='home';currentView=v;nkNavSyncActive(v,true);requestAnimationFrame(()=>requestAnimationFrame(()=>{VIEWS.forEach(x=>$('view-'+x)?.classList.toggle('active',x===v));window.scrollTo(0,0);$('app-header').classList.toggle('scrolled',v!=='home')}));setTimeout(()=>{if(v==='saved')loadSaved();if(v==='search'){renderSearchHistory();updateSettingsHero();if(searchActive)renderSearchResults(lastSearchQuery)}if(v==='settings'){renderCustomSitesList();updateSettingsHero()}if(v==='home')loadHomeData(activeSite.cat||'trending',false,false)},380)}
+function switchView(v){if(!VIEWS.includes(v))v='home';currentView=v;VIEWS.forEach(x=>$('view-'+x)?.classList.toggle('active',x===v));nkNavSyncActive(v,true);window.scrollTo(0,0);$('app-header').classList.toggle('scrolled',v!=='home');if(v==='saved')loadSaved();if(v==='search'){renderSearchHistory();updateSettingsHero();if(searchActive)renderSearchResults(lastSearchQuery)}if(v==='settings'){renderCustomSitesList();updateSettingsHero()}if(v==='home')loadHomeData(activeSite.cat||'trending',false,false)}
 
 document.addEventListener('DOMContentLoaded',()=>{
   rebuildSites();applyPrefs();if(prefs.customA1&&prefs.customA2){$('pick-a1').value=prefs.customA1;$('pick-a2').value=prefs.customA2;applyCustomColors()}else applyTheme(localStorage.getItem('nk_theme')||'cyan');
@@ -1732,39 +1105,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   window.addEventListener('scroll',()=>{const y=window.scrollY;$('back-top-btn').classList.toggle('show',y>280);if(currentView==='home')$('app-header').classList.toggle('scrolled',y>48)},{passive:true});
   $('details-view').addEventListener('scroll',function(){$('det-head').classList.toggle('scrolled',this.scrollTop>40)},{passive:true});
 });
-
-/* NK Flix v2.0.0 — PWA install fix, update notice, offline help (1 Jan 2027) */
-const NK_VERSION='15.7';
-(function(){
-  // Offline bar (Retry ke saath) — net jaye toh khaali screen nahi aayegi
-  const bar=document.createElement('div');
-  bar.id='nk-offline-bar';
-  bar.setAttribute('role','alert');
-  bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%) translateY(-140%);top:calc(12px + env(safe-area-inset-top,0px));z-index:900;background:linear-gradient(135deg,rgba(40,14,22,.97),rgba(24,10,16,.97));border:1px solid rgba(255,85,120,.5);color:#fff;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;transition:transform .3s;max-width:92vw;box-shadow:0 14px 34px rgba(0,0,0,.7)';
-  bar.innerHTML='<span>Internet band hai — app offline chal raha hai</span><button type="button" id="nk-offline-retry" style="border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:5px 12px;font-weight:800;cursor:pointer">Retry</button>';
-  document.body.appendChild(bar);
-  const syncOffline=()=>{bar.style.transform=navigator.onLine?'translateX(-50%) translateY(-140%)':'translateX(-50%) translateY(0)'};
-  window.addEventListener('offline',syncOffline);
-  window.addEventListener('online',()=>{syncOffline();showToast('Internet wapas aa gaya');if(typeof loadHomeData==='function')loadHomeData(activeSite.cat||'trending',true,true)});
-  bar.querySelector('#nk-offline-retry').addEventListener('click',()=>{if(navigator.onLine){syncOffline();if(typeof loadHomeData==='function')loadHomeData(activeSite.cat||'trending',true,false)}else showToast('Abhi bhi offline ho')});
-  syncOffline();
-  // Keyboard se bottom nav (accessibility)
-  document.querySelectorAll('.nav-item').forEach(el=>{el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}})});
-  // PWA: service worker register + naya update notice
-  if('serviceWorker' in navigator){
-    window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js').then(reg=>{
-        if(reg.waiting&&navigator.serviceWorker.controller)showToast('Naya update available hai — app dobara kholo');
-        reg.addEventListener('updatefound',()=>{
-          const nw=reg.installing;if(!nw)return;
-          nw.addEventListener('statechange',()=>{
-            if(nw.state==='installed'&&navigator.serviceWorker.controller)showToast('Naya update available hai — app dobara kholo');
-          });
-        });
-      }).catch(()=>{});
-    });
-  }
-})();
 </script>
 </body>
 </html>
