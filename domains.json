@@ -6,7 +6,7 @@
     "type": "wp",
     "cat": "bengali",
     "status": "ok",
-    "checkedAt": 1798209492
+    "checkedAt": 1798912772
   },
   {
     "name": "RogMovies",
@@ -15,7 +15,7 @@
     "type": "wp",
     "cat": "hindi",
     "status": "ok",
-    "checkedAt": 1798209491
+    "checkedAt": 1798912771
   },
   {
     "name": "YoMovies",
@@ -24,7 +24,7 @@
     "type": "wp",
     "cat": "bollywood",
     "status": "ok",
-    "checkedAt": 1798209491
+    "checkedAt": 1798912770
   },
   {
     "name": "PRMovies",
@@ -33,7 +33,7 @@
     "type": "wp",
     "cat": "indian",
     "status": "ok",
-    "checkedAt": 1798209491
+    "checkedAt": 1798912771
   },
   {
     "name": "Cinevood",
@@ -42,7 +42,7 @@
     "type": "wp",
     "cat": "new",
     "status": "ok",
-    "checkedAt": 1798209491
+    "checkedAt": 1798912771
   },
   {
     "name": "HDPlay4u",
@@ -51,7 +51,7 @@
     "type": "wp",
     "cat": "action",
     "status": "ok",
-    "checkedAt": 1798209491
+    "checkedAt": 1798912770
   },
   {
     "name": "CinoTV",
@@ -60,7 +60,7 @@
     "type": "ott",
     "cat": "trending",
     "status": "ok",
-    "checkedAt": 1798209491
+    "checkedAt": 1798912770
   },
   {
     "name": "MwsGuy",
@@ -69,7 +69,7 @@
     "type": "wp",
     "cat": "series",
     "status": "ok",
-    "checkedAt": 1798209493
+    "checkedAt": 1798912771
   },
   {
     "name": "HiStream",
@@ -78,7 +78,7 @@
     "type": "ott",
     "cat": "histream",
     "status": "ok",
-    "checkedAt": 1798209492
+    "checkedAt": 1798912772
   },
   {
     "name": "Ghostflix",
@@ -87,7 +87,7 @@
     "type": "ott",
     "cat": "action",
     "status": "ok",
-    "checkedAt": 1798209492
+    "checkedAt": 1798912771
   },
   {
     "name": "Chillflix",
@@ -96,7 +96,7 @@
     "type": "ott",
     "cat": "trending",
     "status": "ok",
-    "checkedAt": 1798209491
+    "checkedAt": 1798912771
   },
   {
     "name": "FlyStream",
@@ -105,7 +105,7 @@
     "type": "ott",
     "cat": "scifi",
     "status": "ok",
-    "checkedAt": 1798209492
+    "checkedAt": 1798912771
   },
   {
     "name": "Zoryva X",
@@ -114,7 +114,7 @@
     "type": "ott",
     "cat": "adventure",
     "status": "ok",
-    "checkedAt": 1798209502
+    "checkedAt": 1798912771
   },
   {
     "name": "CinemaOS",
@@ -123,7 +123,7 @@
     "type": "ott",
     "cat": "series",
     "status": "ok",
-    "checkedAt": 1798209491
+    "checkedAt": 1798912771
   },
   {
     "name": "SonixHub",
@@ -132,7 +132,7 @@
     "type": "ott",
     "cat": "drama",
     "status": "ok",
-    "checkedAt": 1798209492
+    "checkedAt": 1798912772
   },
   {
     "name": "Yoflix",
@@ -141,7 +141,7 @@
     "type": "ott",
     "cat": "comedy",
     "status": "ok",
-    "checkedAt": 1798209493
+    "checkedAt": 1798912772
   },
   {
     "name": "Movy",
@@ -149,8 +149,8 @@
     "path": "",
     "type": "copy",
     "cat": "top",
-    "status": "ok",
-    "checkedAt": 1798209492
+    "status": "manual",
+    "checkedAt": 1798912771
   },
   {
     "name": "Cinejoy",
@@ -159,7 +159,7 @@
     "type": "ott",
     "cat": "new",
     "status": "ok",
-    "checkedAt": 1798209493
+    "checkedAt": 1798912772
   },
   {
     "name": "Nxsha",
@@ -168,6 +168,6 @@
     "type": "ott",
     "cat": "top",
     "status": "ok",
-    "checkedAt": 1798873156
+    "checkedAt": 1798912772
   }
 ]
