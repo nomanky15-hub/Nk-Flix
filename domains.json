@@ -160,5 +160,14 @@
     "cat": "new",
     "status": "ok",
     "checkedAt": 1798209493
+  },
+  {
+    "name": "Nxsha",
+    "base": "https://web.nxsha.app",
+    "path": "/search?q=",
+    "type": "ott",
+    "cat": "top",
+    "status": "ok",
+    "checkedAt": 1798873156
   }
 ]

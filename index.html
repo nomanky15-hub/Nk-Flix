@@ -435,7 +435,7 @@ body.hero-compact .hero{min-height:262px;padding-top:calc(96px + var(--safe-top)
 .nav-blob-pos.stretching .nav-blob-lens{transform:scaleX(1.15) scaleY(.92)}
 
 
-/* v12.5: health check hata, Search All display hata, glass fast */
+/* v12.6: Nxsha Source 19 add */
 .new-badge{position:absolute;bottom:8px;right:8px;z-index:4;height:20px;padding:0 7px;border-radius:7px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:1px solid rgba(255,255,255,.52);box-shadow:0 3px 12px rgba(var(--accent-rgb),.45);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.4px;display:inline-flex;align-items:center;white-space:nowrap}
 body.card-overlay .new-badge{bottom:42px}
 .header,.header.scrolled,body.header-pill .header,body.header-pill .header.scrolled{background:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.045)),color-mix(in srgb,var(--bg) 38%,transparent);border:1px solid rgba(255,255,255,.24);box-shadow:0 8px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.63),inset 0 -1px 0 rgba(255,255,255,.09);-webkit-backdrop-filter:blur(min(calc(var(--glass-blur)*.8),18px)) saturate(min(calc(var(--glass-sat)*.9),190%));backdrop-filter:blur(min(calc(var(--glass-blur)*.8),18px)) saturate(min(calc(var(--glass-sat)*.9),190%))}
@@ -520,7 +520,7 @@ body.card-overlay .new-badge{bottom:42px}
 </div>
 
 <div id="view-search" class="page-view">
-  <div class="page-head"><h1 class="page-title">Search all</h1><span class="page-count-badge" id="search-site-badge">18 Sites</span></div>
+  <div class="page-head"><h1 class="page-title">Search all</h1><span class="page-count-badge" id="search-site-badge">19 Sites</span></div>
   <div class="search-shell">
     <svg class="ic ic-sm" style="color:#8fa6c4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
     <input type="text" id="search-input" placeholder="Movie or Web Series name..." oninput="handleSearchInput()" onkeypress="if(event.key==='Enter')executeSearchAllSites()" autocomplete="off">
@@ -555,8 +555,8 @@ body.card-overlay .new-badge{bottom:42px}
   <h1 class="page-title" style="margin-bottom:14px">Settings</h1>
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
-    <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.5</span>
+    <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">19 Sources · 0 Saved · Cyan</p></div>
+    <span class="settings-ver-pill">v12.6</span>
   </div>
   <div class="panel-card">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -733,7 +733,8 @@ const DEFAULT_SITES=[
 {name:"Source 15",label:"SonixHub",base:"https://sonixhub.net",mirrors:["https://sonixhub.net"],path:"/search?q=",cat:"drama",quality:"1080p",manual:false},
 {name:"Source 16",label:"Yoflix",base:"https://yupflix.org",mirrors:["https://yupflix.org"],path:"/search?q=",cat:"anime",quality:"1080p",manual:false},
 {name:"Source 17",label:"Movy",base:"https://www.movy.sc",mirrors:["https://www.movy.sc"],path:"",cat:"top",quality:"4K",manual:false,tmdbRoute:true},
-{name:"Source 18",label:"Cinejoy",base:"https://cinejoy.pk",mirrors:["https://cinejoy.pk"],path:"/search?q=",cat:"romance",quality:"1080p",manual:false}];
+{name:"Source 18",label:"Cinejoy",base:"https://cinejoy.pk",mirrors:["https://cinejoy.pk"],path:"/search?q=",cat:"romance",quality:"1080p",manual:false},
+{name:"Source 19",label:"Nxsha",base:"https://web.nxsha.app",mirrors:["https://web.nxsha.app"],path:"/search?q=",cat:"top",quality:"1080p",manual:false}];
 const FILTER_TYPES=[{key:'all',name:'All Types'},{key:'movies',name:'Movies',media:'movie'},{key:'series',name:'Web Series',media:'tv'},{key:'reality',name:'Reality',media:'tv',genre:10764},{key:'anime',name:'Anime',media:'tv',genre:16,lang:'ja'},{key:'kids',name:'Kids',media:'tv',genre:10762},{key:'documentary',name:'Docs',media:'movie',genre:99}];
 const FILTER_INDUSTRIES=[{key:'all',name:'All'},{key:'hi',name:'Bollywood',lang:'hi'},{key:'en',name:'Hollywood',lang:'en'},{key:'te',name:'Tollywood',lang:'te'},{key:'ta',name:'Kollywood',lang:'ta'},{key:'ko',name:'K-Drama',lang:'ko'}];
 const FILTER_GENRES=[{key:'all',name:'All Genres'},{key:'action',name:'Action',movie:28,tv:10759},{key:'drama',name:'Drama',movie:18,tv:18},{key:'romance',name:'Romance',movie:10749,tv:18},{key:'scifi',name:'Sci-Fi',movie:878,tv:10765},{key:'horror',name:'Horror',movie:27,tv:9648},{key:'thriller',name:'Thriller',movie:53,tv:9648},{key:'comedy',name:'Comedy',movie:35,tv:35}];
@@ -1035,7 +1036,7 @@ function executeTopSingleSiteSearch(){const q=$('top-search-input').value.trim()
 function renderSearchResults(q){$('search-results').innerHTML=sites.map((s,i)=>{const m=!isDirectSite(s);return`<div class="provider-result-card tap" data-site-idx="${i}" data-site-query="${esc(q)}"><div class="prov-badge-sq${m?' manual':''}">${esc(s.label.slice(0,2).toUpperCase())}</div><div class="prov-result-info"><strong>${esc(s.label)}</strong><span>${m?`Tap to copy "${esc(q)}"`:(s.tmdbRoute?`Direct TMDB Match · ${esc(getCleanDomain(s.base))}`:esc(getCleanDomain(s.base)))}</span></div><span class="prov-action-pill${m?' manual':''}">${m?'Copy':'Open ↗'}</span></div>`}).join('')||`<div class="saved-empty">No sites found</div>`}
 function executeSearchAllSites(){const q=$('search-input').value.trim();if(!q){showToast('Type a movie or series name');return}if(lastTopMatch&&lastTopMatch.title.toLowerCase()!==q.toLowerCase())lastTopMatch=null;saveSearchHistory(q);searchActive=true;lastSearchQuery=q;$('quick-chips-wrap').style.display='none';renderSearchResults(q);fetchLiveTmdbSuggest(q)}
 
-function buildBackupObj(){return{app:'NK Flix',version:'12.5',theme:currentTheme,prefs,savedMovies,customSites,favSites,titleMeta,history:histLoad(),glass:{blur:localStorage.getItem('nk_glass_blur'),alpha:localStorage.getItem('nk_glass_alpha'),border:localStorage.getItem('nk_glass_border'),sat:localStorage.getItem('nk_glass_sat'),glow:localStorage.getItem('nk_glass_glow')}}}
+function buildBackupObj(){return{app:'NK Flix',version:'12.6',theme:currentTheme,prefs,savedMovies,customSites,favSites,titleMeta,history:histLoad(),glass:{blur:localStorage.getItem('nk_glass_blur'),alpha:localStorage.getItem('nk_glass_alpha'),border:localStorage.getItem('nk_glass_border'),sat:localStorage.getItem('nk_glass_sat'),glow:localStorage.getItem('nk_glass_glow')}}}
 function exportBackup(){const bl=new Blob([JSON.stringify(buildBackupObj(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='nk-flix-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast('Backup exported!')}
 function copyBackupCode(){copyText(JSON.stringify(buildBackupObj()));showToast('Backup copied!')}
 function importBackup(ev){const f=ev.target.files?.[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.prefs)prefs={...DEFAULT_PREFS,...d.prefs};if(Array.isArray(d.savedMovies))savedMovies=d.savedMovies;if(Array.isArray(d.customSites))customSites=d.customSites;if(Array.isArray(d.favSites))favSites=d.favSites;if(d.titleMeta&&typeof d.titleMeta==='object')titleMeta=d.titleMeta;if(Array.isArray(d.history))histSave(d.history);if(d.theme)localStorage.setItem('nk_theme',d.theme);if(d.glass)Object.entries(d.glass).forEach(([k,v])=>{if(v!=null)localStorage.setItem('nk_glass_'+k,v)});lsSet('nk_prefs_v10',prefs);lsSet('saved_movies_v2',savedMovies);lsSet('nk_custom_sites_v1',customSites);lsSet('nk_fav_sites_v1',favSites);saveTitleMeta();location.reload()}catch(e){showToast('Invalid JSON')}};fr.readAsText(f)}
