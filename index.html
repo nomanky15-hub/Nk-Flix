@@ -23,7 +23,7 @@
   --glass-blur:14px;--glass-bg:rgba(255,255,255,.06);--glass-border:rgba(255,255,255,.16);
   --glass-sat:200%;--liquid-glow:.42;
   --nk-spec:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.06);
-  --card-w:144px;--card-h:206px;--card-r:18px;--card-gap:14px;
+  --card-w:158px;--card-h:226px;--card-r:18px;--card-gap:14px;
   --card-border-a:.16;--card-shadow-a:.60;--ui-fs:1;--title-fs:1;
   --font-head:'Syne',sans-serif;--font-body:'Outfit',sans-serif;
   --safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);
@@ -437,12 +437,12 @@ body.hero-compact .hero{min-height:262px;padding-top:calc(96px + var(--safe-top)
 .nav-blob-pos.stretching .nav-blob-lens{transform:scaleX(1.15) scaleY(.92)}
 
 
-/* v12.2: poster NEW badge + menu/nav/header liquid glass merge (sirf ye surfaces) */
+/* v12.3: poster size bada + menu/nav/header liquid glass 50% zyada (sirf ye surfaces) */
 .new-badge{position:absolute;bottom:8px;right:8px;z-index:4;height:20px;padding:0 7px;border-radius:7px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:1px solid rgba(255,255,255,.52);box-shadow:0 3px 12px rgba(var(--accent-rgb),.45);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.4px;display:inline-flex;align-items:center;white-space:nowrap}
 body.card-overlay .new-badge{bottom:42px}
-.header,.header.scrolled,body.header-pill .header,body.header-pill .header.scrolled{background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),color-mix(in srgb,var(--bg) 62%,transparent);border:1px solid var(--glass-border);box-shadow:0 12px 30px rgba(0,0,0,.40),var(--nk-spec);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
-.drawer{background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
-.bottom-nav{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),color-mix(in srgb,var(--bg) 62%,transparent);border-color:var(--glass-border);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+.header,.header.scrolled,body.header-pill .header,body.header-pill .header.scrolled{background:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.045)),color-mix(in srgb,var(--bg) 52%,transparent);border:1px solid rgba(255,255,255,.24);box-shadow:0 12px 30px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.63),inset 0 -1px 0 rgba(255,255,255,.09);-webkit-backdrop-filter:blur(min(calc(var(--glass-blur)*1.5),34px)) saturate(calc(var(--glass-sat)*1.5));backdrop-filter:blur(min(calc(var(--glass-blur)*1.5),34px)) saturate(calc(var(--glass-sat)*1.5))}
+.drawer{background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),color-mix(in srgb,var(--bg) 72%,transparent);border-right:1px solid rgba(255,255,255,.24);box-shadow:18px 0 48px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.63);-webkit-backdrop-filter:blur(min(calc(var(--glass-blur)*1.5),34px)) saturate(calc(var(--glass-sat)*1.5));backdrop-filter:blur(min(calc(var(--glass-blur)*1.5),34px)) saturate(calc(var(--glass-sat)*1.5))}
+.bottom-nav{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.045)),color-mix(in srgb,var(--bg) 52%,transparent);border-color:rgba(255,255,255,.24);box-shadow:0 20px 44px rgba(0,0,0,.84),0 0 33px rgba(var(--accent-rgb),.3),inset 0 1px 0 rgba(255,255,255,.57);-webkit-backdrop-filter:blur(min(calc(var(--glass-blur)*1.5),34px)) saturate(calc(var(--glass-sat)*1.5));backdrop-filter:blur(min(calc(var(--glass-blur)*1.5),34px)) saturate(calc(var(--glass-sat)*1.5))}
 </style>
 </head>
 <body>
@@ -563,7 +563,7 @@ body.card-overlay .new-badge{bottom:42px}
   <div class="settings-hero-card">
     <div class="settings-app-icon">NK</div>
     <div class="settings-app-info"><h2>NK Flix Studio</h2><p id="settings-hero-sub">18 Sources · 0 Saved · Cyan</p></div>
-    <span class="settings-ver-pill">v12.2</span>
+    <span class="settings-ver-pill">v12.3</span>
   </div>
   <div class="panel-card open">
     <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-head-left"><div class="acc-ic"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div><div><div class="acc-title">Appearance &amp; Themes</div><div class="acc-sub">20 presets, AMOLED mode &amp; custom colors</div></div></div><svg class="ic ic-sm acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -819,7 +819,7 @@ function resetLookOnly(){prefs.visualStyle='glass';prefs.cardStyle='classic';pre
 function applyPrefs(){
   const r=document.documentElement.style,bg=BG_PRESETS[prefs.bgMode]||BG_PRESETS.navy;
   r.setProperty('--bg',bg.bg);r.setProperty('--bg-top',bg.top);r.setProperty('--bg-mid',bg.mid);
-  const [cw,ch]={sm:[122,174],md:[144,206],lg:[168,240]}[prefs.cardSize]||[144,206];
+  const [cw,ch]={sm:[134,192],md:[158,226],lg:[185,264]}[prefs.cardSize]||[158,226];
   r.setProperty('--card-w',cw+'px');r.setProperty('--card-h',ch+'px');r.setProperty('--card-r',(prefs.cardRadius||18)+'px');
   const sc=(prefs.uiScale||100)/100;r.setProperty('--ui-fs',String(sc));r.setProperty('--title-fs',String(Math.min(1.12,Math.max(.9,sc))));
   const bb=(prefs.borderBoost??16)/100;r.setProperty('--card-border-a',bb.toFixed(2));r.setProperty('--card-shadow-a',Math.min(.88,bb+.44).toFixed(2));
@@ -1078,7 +1078,7 @@ function updateSearchTabs(){const av=sites.filter(isDirectSite).length;$('tab-co
 function renderSearchResults(q){const b={available:[],manual:[]};sites.forEach((s,i)=>b[isDirectSite(s)?'available':'manual'].push({s,i}));const sh=searchTab==='all'?['available','manual']:[searchTab];$('search-results').innerHTML=sh.map(k=>{const l=b[k];if(!l.length)return'';const m=k==='manual';return`<div class="search-section-wrap"><div class="search-section-bar${m?' manual':''}"><div class="search-section-title">${m?'Manual Copy Sites':'Direct Search'}</div><span class="search-section-count">${l.length}</span></div>${l.map(({s,i})=>`<div class="provider-result-card tap" data-site-idx="${i}" data-site-query="${esc(q)}"><div class="prov-badge-sq${m?' manual':''}">${esc(s.label.slice(0,2).toUpperCase())}</div><div class="prov-result-info"><strong>${esc(s.label)}</strong><span>${m?`Tap to copy "${esc(q)}"`:(s.tmdbRoute?`Direct TMDB Match · ${esc(getCleanDomain(s.base))}`:esc(getCleanDomain(s.base)))}</span></div><span class="prov-action-pill${m?' manual':''}">${m?'Copy':'Open ↗'}</span></div>`).join('')}</div>`}).join('')||`<div class="saved-empty">No sites found</div>`;updateSearchTabs()}
 function executeSearchAllSites(){const q=$('search-input').value.trim();if(!q){showToast('Type a movie or series name');return}if(lastTopMatch&&lastTopMatch.title.toLowerCase()!==q.toLowerCase())lastTopMatch=null;saveSearchHistory(q);searchActive=true;lastSearchQuery=q;searchTab='all';$('search-tabs').classList.add('show');$('quick-chips-wrap').style.display='none';renderSearchResults(q);fetchLiveTmdbSuggest(q);showToast(`Searching ${sites.length} sites`)}
 
-function buildBackupObj(){return{app:'NK Flix',version:'12.2',theme:currentTheme,prefs,savedMovies,customSites,favSites,titleMeta,history:histLoad(),glass:{blur:localStorage.getItem('nk_glass_blur'),alpha:localStorage.getItem('nk_glass_alpha'),border:localStorage.getItem('nk_glass_border'),sat:localStorage.getItem('nk_glass_sat'),glow:localStorage.getItem('nk_glass_glow')}}}
+function buildBackupObj(){return{app:'NK Flix',version:'12.3',theme:currentTheme,prefs,savedMovies,customSites,favSites,titleMeta,history:histLoad(),glass:{blur:localStorage.getItem('nk_glass_blur'),alpha:localStorage.getItem('nk_glass_alpha'),border:localStorage.getItem('nk_glass_border'),sat:localStorage.getItem('nk_glass_sat'),glow:localStorage.getItem('nk_glass_glow')}}}
 function exportBackup(){const bl=new Blob([JSON.stringify(buildBackupObj(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='nk-flix-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast('Backup exported!')}
 function copyBackupCode(){copyText(JSON.stringify(buildBackupObj()));showToast('Backup copied!')}
 function importBackup(ev){const f=ev.target.files?.[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.prefs)prefs={...DEFAULT_PREFS,...d.prefs};if(Array.isArray(d.savedMovies))savedMovies=d.savedMovies;if(Array.isArray(d.customSites))customSites=d.customSites;if(Array.isArray(d.favSites))favSites=d.favSites;if(d.titleMeta&&typeof d.titleMeta==='object')titleMeta=d.titleMeta;if(Array.isArray(d.history))histSave(d.history);if(d.theme)localStorage.setItem('nk_theme',d.theme);if(d.glass)Object.entries(d.glass).forEach(([k,v])=>{if(v!=null)localStorage.setItem('nk_glass_'+k,v)});lsSet('nk_prefs_v10',prefs);lsSet('saved_movies_v2',savedMovies);lsSet('nk_custom_sites_v1',customSites);lsSet('nk_fav_sites_v1',favSites);saveTitleMeta();location.reload()}catch(e){showToast('Invalid JSON')}};fr.readAsText(f)}
