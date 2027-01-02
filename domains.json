@@ -1,164 +1,38 @@
-[
-  {
-    "name": "",
-    "base": "https://jqke4b.movielinkbd.cx",
-    "path": "/search?q=",
-    "type": "wp",
-    "cat": "bengali",
-    "status": "ok",
-    "checkedAt": 1798209492
-  },
-  {
-    "name": "RogMovies",
-    "base": "https://rogmovies.beauty",
-    "path": "/?s=",
-    "type": "wp",
-    "cat": "hindi",
-    "status": "ok",
-    "checkedAt": 1798209491
-  },
-  {
-    "name": "YoMovies",
-    "base": "https://yomovies.org.im",
-    "path": "/?s=",
-    "type": "wp",
-    "cat": "bollywood",
-    "status": "ok",
-    "checkedAt": 1798209491
-  },
-  {
-    "name": "PRMovies",
-    "base": "https://prmovies.style",
-    "path": "/?s=",
-    "type": "wp",
-    "cat": "indian",
-    "status": "ok",
-    "checkedAt": 1798209491
-  },
-  {
-    "name": "Cinevood",
-    "base": "https://new4.cinevood.plus",
-    "path": "/search.html?q=",
-    "type": "wp",
-    "cat": "new",
-    "status": "ok",
-    "checkedAt": 1798209491
-  },
-  {
-    "name": "HDPlay4u",
-    "base": "https://hdplay4u.tv",
-    "path": "/?q=",
-    "type": "wp",
-    "cat": "action",
-    "status": "ok",
-    "checkedAt": 1798209491
-  },
-  {
-    "name": "CinoTV",
-    "base": "https://www.cinotv.online",
-    "path": "/#/search/",
-    "type": "ott",
-    "cat": "trending",
-    "status": "ok",
-    "checkedAt": 1798209491
-  },
-  {
-    "name": "MwsGuy",
-    "base": "https://v4-mwsguy.blogspot.com",
-    "path": "/p/search.html#",
-    "type": "wp",
-    "cat": "series",
-    "status": "ok",
-    "checkedAt": 1798209493
-  },
-  {
-    "name": "HiStream",
-    "base": "https://histream.lol",
-    "path": "/search?q=",
-    "type": "ott",
-    "cat": "histream",
-    "status": "ok",
-    "checkedAt": 1798209492
-  },
-  {
-    "name": "Ghostflix",
-    "base": "https://ghostflix.st",
-    "path": "/browse?q=",
-    "type": "ott",
-    "cat": "action",
-    "status": "ok",
-    "checkedAt": 1798209492
-  },
-  {
-    "name": "Chillflix",
-    "base": "https://www.chillflix.lol",
-    "path": "/search?q=",
-    "type": "ott",
-    "cat": "trending",
-    "status": "ok",
-    "checkedAt": 1798209491
-  },
-  {
-    "name": "FlyStream",
-    "base": "https://flystream.net",
-    "path": "/search?q=",
-    "type": "ott",
-    "cat": "scifi",
-    "status": "ok",
-    "checkedAt": 1798209492
-  },
-  {
-    "name": "Zoryva X",
-    "base": "https://zoryva.me",
-    "path": "/search?q=",
-    "type": "ott",
-    "cat": "adventure",
-    "status": "ok",
-    "checkedAt": 1798209502
-  },
-  {
-    "name": "CinemaOS",
-    "base": "https://cinemaos.me",
-    "path": "/search?q=",
-    "type": "ott",
-    "cat": "series",
-    "status": "ok",
-    "checkedAt": 1798209491
-  },
-  {
-    "name": "SonixHub",
-    "base": "https://sonixhub.net",
-    "path": "/search?q=",
-    "type": "ott",
-    "cat": "drama",
-    "status": "ok",
-    "checkedAt": 1798209492
-  },
-  {
-    "name": "Yoflix",
-    "base": "https://yupflix.org",
-    "path": "/search?q=",
-    "type": "ott",
-    "cat": "comedy",
-    "status": "ok",
-    "checkedAt": 1798209493
-  },
-  {
-    "name": "Movy",
-    "base": "https://www.movy.sc",
-    "path": "",
-    "type": "copy",
-    "cat": "top",
-    "status": "ok",
-    "checkedAt": 1798209492
-  },
-  {
-    "name": "Cinejoy",
-    "base": "https://cinejoy.pk",
-    "path": "/search?q=",
-    "type": "ott",
-    "cat": "new",
-    "status": "ok",
-    "checkedAt": 1798209493
-  }
-]
+name: Auto Update Domains
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-update-domains
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update domains
+        run: python3 scripts/update_domains.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "nkflix-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add domains.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: auto update domains.json"
+            git push
+          fi
